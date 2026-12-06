@@ -2,9 +2,9 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-<link rel="icon" type="image/svg+xml"
-href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237A1C1C'/%3E%3Cpath d='M32 10V54M16 24H48' stroke='%23E3C365' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<
+<link rel="icon" type="image/png" href="./assets/images/logo.png">
+<link rel="apple-touch-icon" href="./assets/images/logo.png">
   <title>Đền Thánh Quốc Gia Sở Kiện | Trung Tâm Hành Hương Các Thánh Tử Đạo Việt Nam</title>
   <meta name="description"
   content="Đền Thánh Quốc Gia Sở Kiện - Trung tâm Hành hương Các Thánh Tử đạo Việt Nam. Tìm hiểu lịch sử, hạnh các Thánh, giờ lễ và hướng dẫn hành hương.">
@@ -70,9 +70,36 @@ href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 
       background-size: 28px 28px;
       background-position: 0 0, 14px 14px;
     }
-    .hero-gradient {
-      background: linear-gradient(135deg, rgba(65, 12, 12, 0.94) 0%, rgba(122, 28, 28, 0.88) 55%, rgba(44, 24, 16, 0.95) 100%);
-    }
+
+.hero-gradient {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(55, 8, 8, 0.92) 0%,
+      rgba(65, 12, 12, 0.72) 45%,
+      rgba(31, 26, 23, 0.25) 100%
+    ),
+    url("./assets/images/banner.jpg");
+
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+@media (max-width: 767px) {
+  .hero-gradient {
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(55, 8, 8, 0.70),
+        rgba(55, 8, 8, 0.90)
+      ),
+      url("./assets/images/banner.jpg");
+
+    background-position: center center;
+  }
+}
+
     .card-sacred {
       background: #FFFFFF;
       border: 1px solid #E4DCCB;
@@ -249,12 +276,14 @@ href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 
         <div class="flex items-center justify-between h-16 sm:h-20">
           <!-- Emblem & Brand -->
           <a href="#home" onclick="navigateVisitor('home')" class="flex items-center gap-3 group">
-            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-crimson flex items-center justify-center text-gold border-2 border-gold shadow-md group-hover:scale-105 transition">
-              <!-- Basilica & Cross SVG Emblem -->
-              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M12 2v6M9 5h6M6 21V11l6-4 6 4v10M4 21h16M10 21v-5a2 2 0 0 1 4 0v5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
+            
+      <div class="w-12 h-12 sm:w-16 sm:h-16 flex items-center justify-center shrink-0">
+         <img
+            src="./assets/images/logo.png"
+            alt="Logo Đền Thánh Quốc Gia Sở Kiện"
+            class="w-full h-full object-contain"
+          />
+      </div>
             <div>
               <div class="font-display font-bold text-base sm:text-xl text-crimson tracking-tight leading-tight" data-i18n="site_title">
                 ĐỀN THÁNH QUỐC GIA SỞ KIỆN
