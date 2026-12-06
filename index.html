@@ -426,6 +426,128 @@
     }
 }
 
+/* ==================================
+   CONG CU CHINH SUA HINH ANH QUILL
+   ================================== */
+
+#article-rich-editor .ql-editor img {
+    cursor: pointer;
+    max-width: 100%;
+    height: auto;
+}
+
+#quill-image-tools {
+    border: 1px solid #C59B27;
+    background: #FAF7F2;
+    border-radius: 12px;
+}
+
+#quill-image-tools button {
+    transition: background-color 0.2s;
+}
+
+#quill-image-tools button:hover {
+    background-color: #EADDBD;
+    color: #7A1C1C;
+}
+
+/* KICH THUOC ANH */
+
+#article-rich-editor img[width="25%"],
+#public-article-content img[width="25%"] {
+    width: 25%;
+}
+
+#article-rich-editor img[width="50%"],
+#public-article-content img[width="50%"] {
+    width: 50%;
+}
+
+#article-rich-editor img[width="75%"],
+#public-article-content img[width="75%"] {
+    width: 75%;
+}
+
+#article-rich-editor img[width="100%"],
+#public-article-content img[width="100%"] {
+    width: 100%;
+}
+
+/* CAN CHINH ANH */
+
+#article-rich-editor img[data-image-align="left"],
+#public-article-content img[data-image-align="left"] {
+    display: block;
+    margin-left: 0;
+    margin-right: auto;
+}
+
+#article-rich-editor img[data-image-align="center"],
+#public-article-content img[data-image-align="center"] {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#article-rich-editor img[data-image-align="right"],
+#public-article-content img[data-image-align="right"] {
+    display: block;
+    margin-left: auto;
+    margin-right: 0;
+}
+
+/* CHU THICH HINH ANH */
+
+#public-article-content figure {
+    margin: 20px 0;
+}
+
+#public-article-content figcaption {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #78716C;
+    font-style: italic;
+    text-align: center;
+    margin-top: 8px;
+}
+
+#public-article-content figure img {
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+/* CHU THICH ANH BAI VIET */
+
+#public-article-content .article-image-caption {
+    display: block;
+    font-family: inherit;
+    font-size: 14px;
+    font-style: italic;
+    font-weight: normal;
+    color: #78716C;
+    text-align: center;
+    line-height: 1.6;
+    margin-top: 6px;
+    margin-bottom: 20px;
+    overflow-wrap: anywhere;
+}
+
+#public-article-content img[data-image-caption] {
+    margin-bottom: 6px;
+}
+
+#article-rich-editor .ql-editor img:hover {
+    outline: 2px solid #C59B27;
+    outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+
+    #public-article-content .article-image-caption {
+        font-size: 12px;
+    }
+}
+
   </style>
  
 <!-- SUPABASE CONNECTION -->
@@ -2302,6 +2424,48 @@ async function loadPublicArticles() {
     }
 }
 
+// HIEN THI CHU THICH HINH ANH
+
+function renderArticleImageCaptions(container) {
+
+    container.querySelectorAll(
+        'img[data-image-caption]'
+    ).forEach(image => {
+
+        const caption = image.getAttribute(
+            'data-image-caption'
+        )?.trim();
+
+        if (!caption) return;
+
+        const note = document.createElement('span');
+
+        note.className = 'article-image-caption';
+
+        note.textContent = caption;
+
+        const width = image.getAttribute('width');
+
+        const align = image.getAttribute(
+            'data-image-align'
+        ) || 'center';
+
+        note.style.width =
+            ['25%', '50%', '75%', '100%'].includes(width)
+                ? width
+                : '100%';
+
+        note.style.marginLeft =
+            align === 'left' ? '0' : 'auto';
+
+        note.style.marginRight =
+            align === 'right' ? '0' : 'auto';
+
+        image.after(note);
+
+    });
+}
+
 // MO NOI DUNG CHI TIET BAI VIET
 
 
@@ -2321,7 +2485,7 @@ if (article.content_html) {
     contentBox.innerHTML = sanitizeArticleHtml(
         article.content_html
     );
-
+renderArticleImageCaptions(contentBox);
     contentBox.classList.remove(
         'whitespace-pre-wrap'
     );
@@ -2794,6 +2958,78 @@ function removeArticleImage() {
 }
 
 // =====================================
+// MO RONG DINH DANG HINH ANH QUILL
+// =====================================
+
+function registerArticleImageFormat() {
+
+    const BaseImage = Quill.import('formats/image');
+
+    class ArticleImage extends BaseImage {
+
+        static formats(node) {
+
+            const formats = super.formats(node);
+
+            const align = node.getAttribute(
+                'data-image-align'
+            );
+
+            const caption = node.getAttribute(
+                'data-image-caption'
+            );
+
+            if (align) {
+                formats['imageAlign'] = align;
+            }
+
+            if (caption) {
+                formats['imageCaption'] = caption;
+            }
+
+            return formats;
+        }
+
+        format(name, value) {
+
+            const attributes = {
+                imageAlign: 'data-image-align',
+                imageCaption: 'data-image-caption'
+            };
+
+            if (attributes[name]) {
+
+                if (value) {
+
+                    this.domNode.setAttribute(
+                        attributes[name],
+                        value
+                    );
+
+                } else {
+
+                    this.domNode.removeAttribute(
+                        attributes[name]
+                    );
+
+                }
+
+            } else {
+
+                super.format(name, value);
+
+            }
+        }
+    }
+
+    Quill.register(
+        'formats/image',
+        ArticleImage,
+        true
+    );
+}
+
+// =====================================
 // QUILL - TRINH SOAN THAO CHUYEN NGHIEP
 // =====================================
 
@@ -2816,11 +3052,16 @@ function sanitizeArticleHtml(html) {
                 'a', 'img', 'sub', 'sup'
             ],
 
-            ALLOWED_ATTR: [
-                'href', 'src', 'alt',
-                'title', 'class', 'style',
-                'target', 'rel', 'data-list'
-            ],
+            
+ALLOWED_ATTR: [
+    'href', 'src', 'alt',
+    'title', 'class', 'style',
+    'target', 'rel', 'data-list',
+    'width',
+    'data-image-align',
+    'data-image-caption'
+],
+
 
             ALLOW_DATA_ATTR: false,
 
@@ -2862,6 +3103,42 @@ function sanitizeArticleHtml(html) {
         if (['left', 'center', 'right', 'justify'].includes(align)) {
             el.style.textAlign = align;
         }
+
+// KIEM TRA THUOC TINH HINH ANH
+
+if (el.tagName === 'IMG') {
+
+    const width = el.getAttribute('width');
+
+    if (!['25%', '50%', '75%', '100%'].includes(width)) {
+        el.removeAttribute('width');
+    }
+
+    const align = el.getAttribute('data-image-align');
+
+    if (!['left', 'center', 'right'].includes(align)) {
+        el.removeAttribute('data-image-align');
+    }
+
+    const caption = el.getAttribute(
+        'data-image-caption'
+    );
+
+    if (caption) {
+
+        el.setAttribute(
+            'data-image-caption',
+            caption.trim().slice(0, 300)
+        );
+    }
+
+} else {
+
+    el.removeAttribute('width');
+    el.removeAttribute('data-image-align');
+    el.removeAttribute('data-image-caption');
+
+}
 
         if (el.tagName === 'A' || el.tagName === 'IMG') {
 
@@ -3128,10 +3405,177 @@ async function uploadQuillImages(files, index) {
     }
 }
 
+// =====================================
+// CONG CU CHINH SUA HINH ANH
+// =====================================
+
+let selectedQuillImage = null;
+
+// KIEM TRA ANH DANG CHON
+
+function getSelectedQuillImageIndex() {
+
+    if (!articleQuill ||
+        !selectedQuillImage ||
+        !articleQuill.root.contains(selectedQuillImage)) {
+        return -1;
+    }
+
+    const blot = Quill.find(selectedQuillImage);
+
+    return blot
+        ? articleQuill.getIndex(blot)
+        : -1;
+}
+
+// MO BANG CONG CU
+
+function openQuillImageTools(image) {
+
+    if (quillImagesUploading ||
+        articleImageUploading) return;
+
+    selectedQuillImage = image;
+
+    document.getElementById(
+        'quill-image-caption'
+    ).value =
+        image.getAttribute('data-image-caption') || '';
+
+    document.getElementById(
+        'quill-image-alt'
+    ).value =
+        image.getAttribute('alt') || '';
+
+    const tools = document.getElementById(
+        'quill-image-tools'
+    );
+
+    tools.classList.remove('hidden');
+
+    tools.scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest'
+    });
+}
+
+// DONG BANG CONG CU
+
+function closeQuillImageTools() {
+
+    selectedQuillImage = null;
+
+    document.getElementById(
+        'quill-image-tools'
+    ).classList.add('hidden');
+}
+
+// THAY DOI KICH THUOC
+
+function resizeQuillImage(percent) {
+
+    const index = getSelectedQuillImageIndex();
+
+    if (index < 0 ||
+        ![25, 50, 75, 100].includes(percent)) return;
+
+    articleQuill.formatText(
+        index,
+        1,
+        'width',
+        percent + '%',
+        'user'
+    );
+
+    articleQuill.formatText(
+        index,
+        1,
+        'height',
+        false,
+        'user'
+    );
+
+    syncArticleContent();
+}
+
+// CAN CHINH ANH
+
+function alignQuillImage(align) {
+
+    const index = getSelectedQuillImageIndex();
+
+    if (index < 0 ||
+        !['left', 'center', 'right'].includes(align)) return;
+
+    articleQuill.formatText(
+        index,
+        1,
+        'imageAlign',
+        align,
+        'user'
+    );
+
+    syncArticleContent();
+}
+
+// LUU CHU THICH VA ALT TEXT
+
+function saveQuillImageDetails() {
+
+    const index = getSelectedQuillImageIndex();
+
+    if (index < 0) return;
+
+    const caption = document.getElementById(
+        'quill-image-caption'
+    ).value.trim().slice(0, 300);
+
+    const alt = document.getElementById(
+        'quill-image-alt'
+    ).value.trim().slice(0, 300);
+
+    articleQuill.formatText(
+        index,
+        1,
+        {
+            imageCaption: caption || false,
+            alt: alt || false
+        },
+        'user'
+    );
+
+    syncArticleContent();
+
+    closeQuillImageTools();
+}
+
+// XOA ANH KHOI NOI DUNG
+
+function deleteQuillImage() {
+
+    const index = getSelectedQuillImageIndex();
+
+    if (index < 0) return;
+
+    if (!confirm(
+        'Bạn có muốn xóa ảnh này khỏi bài viết?'
+    )) return;
+
+    articleQuill.deleteText(
+        index,
+        1,
+        'user'
+    );
+
+    closeQuillImageTools();
+
+    syncArticleContent();
+}
+
 function initArticleEditor() {
 
     if (articleQuill) return articleQuill;
-
+    registerArticleImageFormat();
     articleQuill = new Quill(
         '#article-rich-editor',
         {
@@ -3189,6 +3633,21 @@ function initArticleEditor() {
 articleQuill.getModule('toolbar').addHandler(
     'image',
     selectQuillImages
+);
+
+// NHAN DIEN ANH DUOC CHON
+
+articleQuill.root.addEventListener(
+    'click',
+    function(event) {
+
+        if (event.target.tagName === 'IMG') {
+
+            openQuillImageTools(event.target);
+
+        }
+
+    }
 );
 
     return articleQuill;
@@ -3310,6 +3769,7 @@ document.getElementById(
 
 
 initArticleEditor();
+closeQuillImageTools();
 
 const editingArticle = id
     ? cmsArticles.find(a => a.id === id)
@@ -4520,6 +4980,168 @@ document.getElementById('article-editor-dialog')
 </div>
 
                 <div id="article-rich-editor"></div>
+
+<!-- CONG CU CHINH SUA HINH ANH -->
+
+<div id="quill-image-tools"
+    class="hidden border border-gold rounded-xl p-4 bg-parchment space-y-4">
+
+    <div class="flex items-center justify-between">
+
+        <h4 class="font-bold text-crimson">
+            <i class="fa-solid fa-image mr-2"></i>
+            Điều chỉnh hình ảnh
+        </h4>
+
+        <button type="button"
+            onclick="closeQuillImageTools()"
+            class="text-crimson font-bold">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+    </div>
+
+    <!-- KICH THUOC -->
+
+    <div>
+
+        <label class="block text-sm font-bold mb-2">
+            Kích thước ảnh
+        </label>
+
+        <div class="grid grid-cols-4 gap-2">
+
+            <button type="button"
+                onclick="resizeQuillImage(25)"
+                class="border rounded-lg py-2 bg-white">
+                25%
+            </button>
+
+            <button type="button"
+                onclick="resizeQuillImage(50)"
+                class="border rounded-lg py-2 bg-white">
+                50%
+            </button>
+
+            <button type="button"
+                onclick="resizeQuillImage(75)"
+                class="border rounded-lg py-2 bg-white">
+                75%
+            </button>
+
+            <button type="button"
+                onclick="resizeQuillImage(100)"
+                class="border rounded-lg py-2 bg-white">
+                100%
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- CAN CHINH -->
+
+    <div>
+
+        <label class="block text-sm font-bold mb-2">
+            Căn chỉnh hình ảnh
+        </label>
+
+        <div class="grid grid-cols-3 gap-2">
+
+            <button type="button"
+                onclick="alignQuillImage('left')"
+                class="border rounded-lg p-2 bg-white">
+
+                <i class="fa-solid fa-align-left"></i>
+                Trái
+
+            </button>
+
+            <button type="button"
+                onclick="alignQuillImage('center')"
+                class="border rounded-lg p-2 bg-white">
+
+                <i class="fa-solid fa-align-center"></i>
+                Giữa
+
+            </button>
+
+            <button type="button"
+                onclick="alignQuillImage('right')"
+                class="border rounded-lg p-2 bg-white">
+
+                <i class="fa-solid fa-align-right"></i>
+                Phải
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- CHU THICH -->
+
+    <div>
+
+        <label for="quill-image-caption"
+            class="block text-sm font-bold mb-2">
+            Chú thích hình ảnh
+        </label>
+
+        <input type="text"
+            id="quill-image-caption"
+            maxlength="300"
+            placeholder="Nhập chú thích bên dưới ảnh..."
+            class="w-full border rounded-lg p-3">
+
+    </div>
+
+    <!-- MO TA ANH -->
+
+    <div>
+
+        <label for="quill-image-alt"
+            class="block text-sm font-bold mb-2">
+            Mô tả hình ảnh (Alt text)
+        </label>
+
+        <input type="text"
+            id="quill-image-alt"
+            maxlength="300"
+            placeholder="Mô tả nội dung hình ảnh..."
+            class="w-full border rounded-lg p-3">
+
+    </div>
+
+    <!-- CAC NUT THAO TAC -->
+
+    <div class="flex flex-wrap gap-2">
+
+        <button type="button"
+            onclick="saveQuillImageDetails()"
+            class="flex-1 bg-crimson text-white rounded-lg p-3 font-bold text-sm">
+
+            <i class="fa-solid fa-check mr-1"></i>
+            Áp dụng
+
+        </button>
+
+        <button type="button"
+            onclick="deleteQuillImage()"
+            class="bg-red-50 text-red-700 rounded-lg p-3 font-bold text-sm">
+
+            <i class="fa-solid fa-trash mr-1"></i>
+            Xóa ảnh
+
+        </button>
+
+    </div>
+
+</div>
+
 
 <p id="quill-upload-status"
     role="status"
