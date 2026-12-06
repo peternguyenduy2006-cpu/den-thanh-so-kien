@@ -1825,6 +1825,63 @@ body:has(#tts-player-bar:not(.hidden)) {
 
 }
 
+/* VIDEO VA DU LIEU MO RONG HANH THANH */
+
+.martyr-video-preview {
+    margin-top: 12px;
+    color: #7A1C1C;
+    font-size: 13px;
+}
+
+.martyr-video-preview iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 10px;
+    background: #171717;
+}
+
+.martyr-collection-section {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid #ded5c3;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.martyr-collection-item {
+    padding: 14px;
+    border: 1px solid #ded5c3;
+    border-radius: 10px;
+    background: #FAF7F2;
+}
+
+.martyr-gallery-preview {
+    display: block;
+    width: 100%;
+    max-height: 280px;
+    object-fit: contain;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    background: #eee7dc;
+}
+
+@media (max-width: 767px) {
+
+    .martyr-collection-section {
+        padding: 10px;
+    }
+
+    .martyr-collection-item {
+        padding: 10px;
+    }
+
+}
+
   </style>
  
 <!-- SUPABASE CONNECTION -->
@@ -9640,6 +9697,9 @@ martyrBiographyOriginal = '';
         initMartyrQuill(item);
 
 addMartyrMediaButtons();
+setupMartyrVideoPreview();
+
+setupMartyrCollections(item);
 
     } catch (error) {
 
@@ -9666,7 +9726,9 @@ function closeMartyrEditor() {
         dialog.close();
 
     }
-
+document.getElementById(
+    'martyr-video-preview'
+)?.replaceChildren();
     martyrEditorOriginal = null;
 
 }
@@ -10008,6 +10070,88 @@ if (martyrQuill) {
             }
 
         }
+
+// LUU DU LIEU MO RONG
+
+for (const [key, config] of
+    Object.entries(martyrCollectionConfig)) {
+
+    const entries = martyrExtraData[key] || [];
+
+    for (const entry of entries) {
+
+        for (const [field, label, type] of
+            config.fields) {
+
+            if (
+                type === 'url' &&
+                entry[field] &&
+                !getLibrarySafeUrl(entry[field])
+            ) {
+
+                throw new Error(
+                    config.title + ': ' +
+                    label + ' không hợp lệ.'
+                );
+
+            }
+
+        }
+
+        const requiredField = {
+
+            gallery: 'url',
+
+            timeline: 'title',
+
+            pilgrimage_places: 'name',
+
+            sources: 'title'
+
+        }[key];
+
+        if (!String(
+            entry[requiredField] || ''
+        ).trim()) {
+
+            throw new Error(
+                config.title +
+                ': Có mục chưa nhập đủ thông tin.'
+            );
+
+        }
+
+        if (
+            payload.status === 'published' &&
+            key === 'gallery' &&
+            (!entry.credit || !entry.license)
+        ) {
+
+            throw new Error(
+                'Cần ghi rõ nguồn và quyền ' +
+                'sử dụng của từng ảnh trong album.'
+            );
+
+        }
+
+    }
+
+    payload[key] = entries;
+
+}
+
+// KIEM TRA VIDEO YOUTUBE
+
+if (
+    payload.video_url &&
+    !getMartyrYoutubeId(payload.video_url)
+) {
+
+    throw new Error(
+        'Đường dẫn video YouTube không hợp lệ.'
+    );
+
+}
 
         payload.verified_at =
             payload.is_verified
@@ -10463,6 +10607,35 @@ function selectMartyrMedia(item, url) {
         'martyr-editor-dialog'
     ).open) return;
 
+// THEM ANH VAO ALBUM VI THANH
+
+if (martyrMediaTarget === 'gallery') {
+
+    martyrExtraData.gallery.push({
+
+        url: url,
+
+        caption:
+            item.caption ||
+            item.title ||
+            '',
+
+        credit: '',
+
+        license: ''
+
+    });
+
+    renderMartyrCollection('gallery');
+
+    document.getElementById(
+        'martyr-media-dialog'
+    ).close();
+
+    return;
+
+}
+
     if (martyrMediaTarget === 'biography') {
 
         if (!martyrQuill) return;
@@ -10518,6 +10691,484 @@ function selectMartyrMedia(item, url) {
 
 }
 
+// =====================================
+// VIDEO YOUTUBE - HANH CAC THANH
+// =====================================
+
+function getMartyrYoutubeId(value) {
+
+    try {
+
+        const url = new URL(value);
+
+        if (url.protocol !== 'https:') {
+            return null;
+        }
+
+        const host = url.hostname.toLowerCase();
+
+        let id = null;
+
+        if (host === 'youtu.be') {
+
+            id = url.pathname.split('/')[1];
+
+        } else if ([
+
+            'youtube.com',
+            'www.youtube.com',
+            'm.youtube.com',
+            'www.youtube-nocookie.com'
+
+        ].includes(host)) {
+
+            if (url.pathname === '/watch') {
+
+                id = url.searchParams.get('v');
+
+            } else if (
+                /^\/(embed|shorts|live)\//.test(
+                    url.pathname
+                )
+            ) {
+
+                id = url.pathname.split('/')[2];
+
+            }
+
+        }
+
+        return /^[a-zA-Z0-9_-]{11}$/.test(id || '')
+            ? id
+            : null;
+
+    } catch {
+
+        return null;
+
+    }
+
+}
+
+// TAO KHU VUC XEM TRUOC VIDEO
+
+function setupMartyrVideoPreview() {
+
+    const input = document.getElementById(
+        'martyr-field-video_url'
+    );
+
+    if (!input) return;
+
+    const container = document.createElement('div');
+
+    container.className =
+        'martyr-video-preview';
+
+    container.id = 'martyr-video-preview';
+
+    const button = document.createElement('button');
+
+    button.type = 'button';
+
+    button.className =
+        'w-full border border-gold rounded-lg ' +
+        'p-3 mt-2 text-crimson font-bold text-sm';
+
+    button.textContent = 'Xem trước video';
+
+    button.onclick = renderMartyrVideoPreview;
+
+    input.addEventListener('input', () => {
+
+        container.replaceChildren();
+
+    });
+
+    input.parentElement.append(
+        button,
+        container
+    );
+
+}
+
+// HIEN THI VIDEO
+
+function renderMartyrVideoPreview() {
+
+    const input = document.getElementById(
+        'martyr-field-video_url'
+    );
+
+    const container = document.getElementById(
+        'martyr-video-preview'
+    );
+
+    container.replaceChildren();
+
+    const id = getMartyrYoutubeId(input.value);
+
+    if (!id) {
+
+        container.textContent =
+            'Đường dẫn YouTube chưa hợp lệ.';
+
+        return;
+
+    }
+
+    const iframe = document.createElement('iframe');
+
+    iframe.src =
+        'https://www.youtube-nocookie.com/embed/' + id;
+
+    iframe.title = 'Video hạnh thánh';
+
+    iframe.loading = 'lazy';
+
+    iframe.allow =
+        'accelerometer; autoplay; encrypted-media; ' +
+        'gyroscope; picture-in-picture; fullscreen';
+
+    iframe.allowFullscreen = true;
+
+    container.append(iframe);
+
+}
+
+// =====================================
+// DU LIEU MO RONG HO SO HANH THANH
+// =====================================
+
+let martyrExtraData = {};
+
+const martyrCollectionConfig = {
+
+    gallery: {
+
+        tab: 'media',
+
+        title: 'Album hình ảnh',
+
+        fields: [
+
+            ['url', 'Đường dẫn ảnh', 'url'],
+
+            ['caption', 'Chú thích ảnh', 'text'],
+
+            ['credit', 'Nguồn ảnh', 'text'],
+
+            ['license', 'Quyền sử dụng', 'text']
+
+        ]
+
+    },
+
+    timeline: {
+
+        tab: 'biography',
+
+        title: 'Dòng thời gian cuộc đời',
+
+        fields: [
+
+            ['date', 'Ngày hoặc năm', 'text'],
+
+            ['title', 'Tên sự kiện', 'text'],
+
+            ['description', 'Nội dung', 'textarea']
+
+        ]
+
+    },
+
+    pilgrimage_places: {
+
+        tab: 'spiritual',
+
+        title: 'Địa danh hành hương',
+
+        fields: [
+
+            ['name', 'Tên địa danh', 'text'],
+
+            ['address', 'Địa chỉ', 'text'],
+
+            ['description', 'Ý nghĩa lịch sử', 'textarea'],
+
+            ['url', 'Đường dẫn tham khảo', 'url']
+
+        ]
+
+    },
+
+    sources: {
+
+        tab: 'publish',
+
+        title: 'Danh mục nguồn sử liệu',
+
+        fields: [
+
+            ['title', 'Tên tài liệu', 'text'],
+
+            ['author', 'Tác giả hoặc cơ quan', 'text'],
+
+            ['reference', 'Trang sách hoặc trích dẫn', 'text'],
+
+            ['url', 'Đường dẫn tài liệu', 'url']
+
+        ]
+
+    }
+
+};
+
+// KHOI TAO DU LIEU MO RONG
+
+function setupMartyrCollections(item) {
+
+    martyrExtraData = {};
+
+    Object.entries(martyrCollectionConfig)
+        .forEach(([key, config]) => {
+
+        martyrExtraData[key] = Array.isArray(
+            item?.[key]
+        )
+
+            ? structuredClone(item[key])
+
+            : [];
+
+        const panel = document.getElementById(
+            'martyr-tab-' + config.tab
+        );
+
+        const section = document.createElement(
+            'section'
+        );
+
+        section.className =
+            'martyr-collection-section';
+
+        const title = document.createElement('h4');
+
+        title.className =
+            'text-crimson font-bold text-lg';
+
+        title.textContent = config.title;
+
+        const list = document.createElement('div');
+
+        list.id = 'martyr-collection-' + key;
+
+        list.className = 'space-y-3';
+
+        const add = document.createElement('button');
+
+        add.type = 'button';
+
+        add.className =
+            'w-full border border-gold rounded-lg ' +
+            'p-3 text-crimson font-bold text-sm';
+
+        add.textContent = '+ Thêm mục mới';
+
+        add.onclick = () => {
+
+            const entry = {};
+
+            config.fields.forEach(([field]) => {
+
+                entry[field] = '';
+
+            });
+
+            martyrExtraData[key].push(entry);
+
+            renderMartyrCollection(key);
+
+        };
+
+        section.append(title, list, add);
+
+        if (key === 'gallery') {
+
+            const libraryButton =
+                document.createElement('button');
+
+            libraryButton.type = 'button';
+
+            libraryButton.className = add.className;
+
+            libraryButton.textContent =
+                'Thêm ảnh từ thư viện';
+
+            libraryButton.onclick = () => {
+
+                openMartyrMediaPicker(
+                    'gallery',
+                    'image'
+                );
+
+            };
+
+            section.append(libraryButton);
+
+        }
+
+        panel.append(section);
+
+        renderMartyrCollection(key);
+
+    });
+
+}
+
+// HIEN THI CAC MUC
+
+function renderMartyrCollection(key) {
+
+    const config = martyrCollectionConfig[key];
+
+    const list = document.getElementById(
+        'martyr-collection-' + key
+    );
+
+    list.replaceChildren();
+
+    martyrExtraData[key].forEach((entry, index) => {
+
+        const card = document.createElement('div');
+
+        card.className = 'martyr-collection-item';
+
+        const heading = document.createElement('div');
+
+        heading.className =
+            'flex justify-between items-center mb-3';
+
+        const label = document.createElement('strong');
+
+        label.textContent = 'Mục ' + (index + 1);
+
+        const remove = document.createElement('button');
+
+        remove.type = 'button';
+
+        remove.className = 'text-red-700 text-sm';
+
+        remove.textContent = 'Bỏ mục';
+
+        remove.onclick = () => {
+
+            if (!confirm('Bỏ mục này khỏi hồ sơ?')) {
+                return;
+            }
+
+            martyrExtraData[key].splice(index, 1);
+
+            renderMartyrCollection(key);
+
+        };
+
+        heading.append(label, remove);
+
+        card.append(heading);
+
+        if (key === 'gallery') {
+
+            const imageUrl = getLibrarySafeUrl(
+                entry.url
+            );
+
+            if (imageUrl) {
+
+                const image =
+                    document.createElement('img');
+
+                image.src = imageUrl;
+
+                image.alt = entry.caption || '';
+
+                image.className =
+                    'martyr-gallery-preview';
+
+                card.append(image);
+
+            }
+
+        }
+
+        config.fields.forEach(
+            ([field, title, type]) => {
+
+            const wrapper =
+                document.createElement('div');
+
+            wrapper.className =
+                'martyr-editor-field mb-3';
+
+            const label =
+                document.createElement('label');
+
+            label.textContent = title;
+
+            const input = document.createElement(
+                type === 'textarea'
+                    ? 'textarea'
+                    : 'input'
+            );
+
+            if (type !== 'textarea') {
+
+                input.type = type;
+
+            }
+
+            input.value = entry[field] || '';
+
+            input.oninput = () => {
+
+                entry[field] = input.value.trim();
+
+            };
+
+            wrapper.append(label, input);
+
+            card.append(wrapper);
+
+        });
+
+        list.append(card);
+
+    });
+
+    if (!martyrExtraData[key].length) {
+
+        list.textContent = 'Chưa có dữ liệu.';
+
+    }
+
+}
+document.addEventListener('DOMContentLoaded', () => {
+
+    document.getElementById(
+        'martyr-editor-dialog'
+    )?.addEventListener('close', () => {
+
+        document.getElementById(
+            'martyr-video-preview'
+        )?.replaceChildren();
+
+        document.getElementById(
+            'martyr-media-dialog'
+        )?.close();
+
+    });
+
+});
 function initArticleEditor() {
 
     if (articleQuill) return articleQuill;
