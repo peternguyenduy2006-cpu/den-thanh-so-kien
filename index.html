@@ -907,6 +907,191 @@
     }
 }
 
+/* ==================================
+   GIAO DIEN BAO DIEN TU DEN THANH
+   ================================== */
+
+.news-category-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 4px 0 12px;
+    scrollbar-width: thin;
+}
+
+.news-category-tab {
+    flex-shrink: 0;
+    padding: 9px 18px;
+    border: 1px solid #ded5c3;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #7A1C1C;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.news-category-tab.active {
+    background: #7A1C1C;
+    color: #ffffff;
+    border-color: #7A1C1C;
+}
+
+#public-articles-list.news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.news-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #ded5c3;
+    border-radius: 12px;
+    transition: box-shadow 0.2s;
+}
+
+.news-card:hover {
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+.news-card-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    background: #F5F2EB;
+}
+
+.news-card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 18px;
+    gap: 10px;
+}
+
+.news-card-category {
+    color: #99721C;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+.news-card-title {
+    font-family: Georgia, serif;
+    color: #7A1C1C;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.news-card-meta {
+    color: #78716C;
+    font-size: 12px;
+}
+
+.news-card-summary {
+    color: #57534E;
+    font-size: 14px;
+    line-height: 1.7;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.news-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+.news-card-read {
+    padding: 9px 14px;
+    border-radius: 6px;
+    background: #7A1C1C;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.news-card-listen {
+    padding: 9px 14px;
+    border: 1px solid #ded5c3;
+    border-radius: 6px;
+    color: #7A1C1C;
+    font-size: 13px;
+}
+
+.news-card.news-featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+}
+
+.news-featured .news-card-image {
+    height: 100%;
+    min-height: 280px;
+    object-fit: cover;
+}
+
+.news-featured .news-card-body {
+    justify-content: center;
+    padding: 28px;
+}
+
+.news-featured .news-card-title {
+    font-size: 32px;
+}
+
+@media (max-width: 1023px) {
+
+    #public-articles-list.news-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767px) {
+
+    #public-articles-list.news-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .news-card.news-featured {
+        display: flex;
+    }
+
+    .news-featured .news-card-image {
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+    }
+
+    .news-featured .news-card-body {
+        padding: 16px;
+    }
+
+    .news-featured .news-card-title {
+        font-size: 25px;
+    }
+
+    .news-card-title {
+        font-size: 20px;
+    }
+
+    .news-card-body {
+        padding: 15px;
+    }
+}
+
   </style>
  
 <!-- SUPABASE CONNECTION -->
@@ -1892,6 +2077,48 @@
 
     </div>
 
+<!-- BO LOC TIN TUC -->
+
+<div id="news-filter-bar"
+    class="space-y-4">
+
+    <div class="relative">
+
+        <i class="fa-solid fa-magnifying-glass
+            absolute left-4 top-4 text-gray-400">
+        </i>
+
+        <input type="search"
+            id="news-search"
+            oninput="filterPublicNews()"
+            placeholder="Tìm kiếm tin tức..."
+            class="w-full border border-parchment-border
+            rounded-xl py-3 pl-11 pr-4 bg-white">
+
+    </div>
+
+    <div id="news-category-tabs"
+        class="news-category-tabs">
+
+    </div>
+
+    <div class="flex items-center justify-between">
+
+        <h3 class="font-display text-xl
+            font-bold text-crimson">
+
+            Tin mới nhất
+
+        </h3>
+
+        <span id="news-result-count"
+            class="text-xs text-gray-500">
+        </span>
+
+    </div>
+
+</div>
+
     <div id="public-articles-list"
         class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
@@ -1900,6 +2127,25 @@
         </p>
 
     </div>
+
+<!-- XEM THEM TIN TUC -->
+
+<div class="text-center py-5">
+
+    <button type="button"
+        id="news-load-more"
+        onclick="loadMorePublicNews()"
+        class="hidden border border-gold
+        text-crimson rounded-xl px-6 py-3
+        font-bold hover:bg-parchment">
+
+        Xem thêm tin tức
+
+        <i class="fa-solid fa-chevron-down ml-2"></i>
+
+    </button>
+
+</div>
 
 </div>
       </section>
@@ -2578,11 +2824,371 @@ function createArticleSlug(title) {
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/^-+|-+$/g, '') || 'bai-viet';
 }
+// QUAN LY DU LIEU TIN TUC
+
+let publicNewsArticles = [];
+let publicNewsCategory = null;
+let publicNewsVisibleCount = 7;
+
+const PUBLIC_NEWS_PAGE_SIZE = 6;
+
+let publicNewsLoadVersion = 0;
+
+// =====================================
+// TIM KIEM VA LOC CHUYEN MUC TIN TUC
+// =====================================
+
+function normalizeNewsText(value) {
+
+    return String(value || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .trim();
+}
+
+function renderPublicNewsCategories() {
+
+    const container = document.getElementById(
+        'news-category-tabs'
+    );
+
+    if (!container) return;
+
+    container.replaceChildren();
+
+    const categories = [...new Set(
+        publicNewsArticles
+            .map(article => article.category)
+            .filter(Boolean)
+    )].sort((a, b) =>
+        a.localeCompare(b, 'vi')
+    );
+
+    if (!categories.includes(publicNewsCategory)) {
+        publicNewsCategory = null;
+    }
+
+    [null, ...categories].forEach(category => {
+
+        const button = document.createElement(
+            'button'
+        );
+
+        button.type = 'button';
+
+        button.className = 'news-category-tab';
+
+        button.textContent = category || 'Tất cả';
+
+        const active =
+            publicNewsCategory === category;
+
+        button.classList.toggle('active', active);
+
+        button.setAttribute(
+            'aria-pressed',
+            String(active)
+        );
+
+        button.onclick = () => {
+
+            publicNewsCategory = category;
+
+            publicNewsVisibleCount = 7;
+
+            renderPublicNewsCategories();
+
+            renderPublicNews();
+
+        };
+
+        container.append(button);
+
+    });
+}
+
+// LOC KET QUA TIM KIEM
+
+function getFilteredPublicNews() {
+
+    const keyword = normalizeNewsText(
+        document.getElementById(
+            'news-search'
+        )?.value
+    );
+
+    return publicNewsArticles.filter(article => {
+
+        const matchCategory =
+            publicNewsCategory === null ||
+            article.category === publicNewsCategory;
+
+        const text = normalizeNewsText([
+            article.title,
+            article.summary,
+            article.content,
+            article.category,
+            article.author_name
+        ].join(' '));
+
+        const matchKeyword =
+            !keyword || text.includes(keyword);
+
+        return matchCategory && matchKeyword;
+
+    });
+}
+
+function filterPublicNews() {
+
+    publicNewsVisibleCount = 7;
+
+    renderPublicNews();
+
+}
+
+function loadMorePublicNews() {
+
+    publicNewsVisibleCount += PUBLIC_NEWS_PAGE_SIZE;
+
+    renderPublicNews();
+
+}
+
+// =====================================
+// HIEN THI TIN TUC DANG BAO DIEN TU
+// =====================================
+
+function renderPublicNews() {
+
+    const list = document.getElementById(
+        'public-articles-list'
+    );
+
+    if (!list) return;
+
+    const articles = getFilteredPublicNews();
+
+    const count = document.getElementById(
+        'news-result-count'
+    );
+
+    const moreButton = document.getElementById(
+        'news-load-more'
+    );
+
+    list.replaceChildren();
+
+    list.classList.add('news-grid');
+
+    if (count) {
+        count.textContent =
+            articles.length + ' bài viết';
+    }
+
+    if (moreButton) {
+
+        moreButton.classList.toggle(
+            'hidden',
+            articles.length <= publicNewsVisibleCount
+        );
+
+    }
+
+    if (!articles.length) {
+
+        const empty = document.createElement('p');
+
+        empty.className =
+            'col-span-full text-center text-gray-500 py-10';
+
+        empty.textContent =
+            'Không tìm thấy bài viết phù hợp.';
+
+        list.append(empty);
+
+        return;
+    }
+
+    articles
+        .slice(0, publicNewsVisibleCount)
+        .forEach((article, index) => {
+
+            const card = createPublicNewsCard(
+                article,
+                index === 0
+            );
+
+            list.append(card);
+
+        });
+}
+
+// TAO THE TIN TUC
+
+function createPublicNewsCard(article, featured) {
+
+    const card = document.createElement('article');
+
+    card.className = 'news-card';
+
+    if (featured) {
+        card.classList.add('news-featured');
+    }
+
+    // ANH DAI DIEN
+
+    const image = document.createElement('img');
+
+    image.className = 'news-card-image';
+
+    image.alt = article.title || 'Tin tức Đền Thánh';
+
+    image.loading = featured ? 'eager' : 'lazy';
+
+    const fallbackImage =
+        './assets/images/banner.jpg';
+
+    image.src = fallbackImage;
+
+    try {
+
+        const url = new URL(article.image_url);
+
+        if (url.protocol === 'https:') {
+            image.src = url.href;
+        }
+
+    } catch {
+        // Su dung anh mac dinh
+    }
+
+    image.onerror = () => {
+
+        image.onerror = null;
+
+        image.src = fallbackImage;
+
+    };
+
+    // NOI DUNG THE TIN
+
+    const body = document.createElement('div');
+
+    body.className = 'news-card-body';
+
+    const category = document.createElement('span');
+
+    category.className = 'news-card-category';
+
+    category.textContent =
+        article.category || 'Tin tức';
+
+    const title = document.createElement('h3');
+
+    title.className = 'news-card-title';
+
+    title.textContent =
+        article.title || 'Bài viết';
+
+    const meta = document.createElement('p');
+
+    meta.className = 'news-card-meta';
+
+    const date = article.published_at
+        ? new Date(
+            article.published_at
+        ).toLocaleDateString('vi-VN', {
+            timeZone: 'Asia/Ho_Chi_Minh'
+        })
+        : '';
+
+    meta.textContent = [
+        article.author_name || 'Ban Truyền thông',
+        date
+    ].filter(Boolean).join(' • ');
+
+    const summary = document.createElement('p');
+
+    summary.className = 'news-card-summary';
+
+    summary.textContent =
+        article.summary ||
+        String(article.content || '').slice(0, 220);
+
+    // NUT DOC CHI TIET
+
+    const actions = document.createElement('div');
+
+    actions.className = 'news-card-actions';
+
+    const readButton = document.createElement(
+        'button'
+    );
+
+    readButton.type = 'button';
+
+    readButton.className = 'news-card-read';
+
+    readButton.textContent = 'Đọc chi tiết';
+
+    readButton.onclick = () => {
+
+        openPublicArticle(article);
+
+    };
+
+    // NUT NGHE TIN
+
+    const listenButton = document.createElement(
+        'button'
+    );
+
+    listenButton.type = 'button';
+
+    listenButton.className = 'news-card-listen';
+
+    listenButton.textContent = 'Nghe tin';
+
+    listenButton.onclick = () => {
+
+        if (typeof playTTS === 'function') {
+
+            playTTS(
+                article.content ||
+                article.summary ||
+                article.title
+            );
+
+        } else {
+
+            alert('Chức năng nghe tin chưa sẵn sàng.');
+
+        }
+    };
+
+    actions.append(readButton, listenButton);
+
+    body.append(
+        category,
+        title,
+        meta,
+        summary,
+        actions
+    );
+
+    card.append(image, body);
+
+    return card;
+
+}
 
 // DOC DANH SACH BAI VIET
 
 // =====================================
-// TIN TUC CONG KHAI - SUPABASE
+// TAI TIN TUC TU SUPABASE
 // =====================================
 
 async function loadPublicArticles() {
@@ -2593,195 +3199,83 @@ async function loadPublicArticles() {
 
     if (!list) return;
 
+    const version = ++publicNewsLoadVersion;
+
     list.textContent = 'Đang tải tin tức...';
 
     try {
 
-        const { data, error } =
-            await supabaseClient
-                .from('articles')
-                
-                .select(
-                    'id, title, summary, content, content_html, category, author_name, image_url, published_at'
-                )
+        const articles = [];
+        const pageSize = 100;
 
-                .eq('status', 'published')
-                .order('published_at', {
-                    ascending: false,
-                    nullsFirst: false
-                })
-                .limit(50);
+        let from = 0;
 
-        if (error) throw error;
+        while (true) {
 
-        list.replaceChildren();
+            const { data, error } =
+                await supabaseClient
+                    .from('articles')
+                    .select(`
+                        id,
+                        title,
+                        summary,
+                        content,
+                        content_html,
+                        category,
+                        author_name,
+                        image_url,
+                        published_at
+                    `)
+                    .eq('status', 'published')
+                    .order('published_at', {
+                        ascending: false,
+                        nullsFirst: false
+                    })
+                    .order('id', {
+                        ascending: true
+                    })
+                    .range(
+                        from,
+                        from + pageSize - 1
+                    );
 
-        if (!data.length) {
-            list.textContent =
-                'Hiện chưa có bài viết được xuất bản.';
-            return;
-        }
+            if (error) throw error;
 
-        data.forEach(article => {
-
-            const card = document.createElement('article');
-
-            card.className =
-                'card-sacred rounded-2xl overflow-hidden bg-white flex flex-col';
-
-            // ANH DAI DIEN
-
-            if (article.image_url) {
-
-                try {
-
-                    const url = new URL(article.image_url);
-
-                    if (url.protocol === 'https:') {
-
-                        const img =
-                            document.createElement('img');
-
-                        img.src = url.href;
-                        img.alt = article.title;
-                        img.loading = 'lazy';
-
-                        img.className =
-                            'w-full h-48 object-cover';
-
-                        img.onerror = () => img.remove();
-
-                        card.appendChild(img);
-                    }
-
-                } catch {
-                    // Bo qua duong dan anh khong hop le
-                }
+            if (version !== publicNewsLoadVersion) {
+                return;
             }
 
-            const body = document.createElement('div');
+            articles.push(...(data || []));
 
-            body.className = 'p-5 space-y-3';
+            if (!data || data.length < pageSize) {
+                break;
+            }
 
-            // CHUYEN MUC
+            from += pageSize;
+        }
 
-            const category =
-                document.createElement('span');
+        publicNewsArticles = articles;
 
-            category.className =
-                'inline-block text-xs font-bold px-3 py-1 rounded bg-crimson-soft text-crimson';
+        publicNewsVisibleCount = 7;
 
-            category.textContent =
-                article.category || 'Tin tức Đền Thánh';
+        renderPublicNewsCategories();
 
-            // TIEU DE
-
-            const title =
-                document.createElement('h3');
-
-            title.className =
-                'font-display text-xl font-bold text-crimson break-words';
-
-            title.textContent = article.title;
-
-            // TOM TAT
-
-            const summary =
-                document.createElement('p');
-
-            summary.className =
-                'text-sm text-ink-muted break-words';
-
-            summary.textContent =
-                article.summary ||
-                (article.content || '').slice(0, 160);
-
-            // NGAY DANG VA TAC GIA
-
-            const meta =
-                document.createElement('p');
-
-            meta.className =
-                'text-xs text-gray-500';
-
-            const date = article.published_at
-                ? new Date(article.published_at)
-                    .toLocaleDateString('vi-VN', {
-                        timeZone: 'Asia/Ho_Chi_Minh'
-                    })
-                : '';
-
-            meta.textContent = [
-                date,
-                article.author_name
-            ].filter(Boolean).join(' · ');
-
-            // CAC NUT CHUC NANG
-
-            const actions =
-                document.createElement('div');
-
-            actions.className =
-                'flex flex-wrap gap-3 pt-3 border-t';
-
-            // DOC CHI TIET
-
-            const readBtn =
-                document.createElement('button');
-
-            readBtn.type = 'button';
-
-            readBtn.className =
-                'bg-crimson text-white px-4 py-2 rounded-lg text-sm font-bold';
-
-            readBtn.textContent = 'Đọc chi tiết';
-
-            readBtn.onclick = () =>
-                openPublicArticle(article);
-
-            // NGHE TIN
-
-            const listenBtn =
-                document.createElement('button');
-
-            listenBtn.type = 'button';
-
-            listenBtn.className =
-                'border text-crimson px-4 py-2 rounded-lg text-sm font-bold';
-
-            listenBtn.textContent = 'Nghe tin';
-
-            listenBtn.onclick = () =>
-                playTTS(
-                    article.title,
-                    article.content || article.summary || ''
-                );
-
-            actions.append(readBtn, listenBtn);
-
-            body.append(
-                category,
-                title,
-                summary,
-                meta,
-                actions
-            );
-
-            card.appendChild(body);
-
-            list.appendChild(card);
-
-        });
+        renderPublicNews();
 
     } catch (error) {
 
-        console.error(error);
+        if (version !== publicNewsLoadVersion) {
+            return;
+        }
+
+        console.error('Lỗi tải tin tức:', error);
 
         list.textContent =
-            'Không thể tải tin tức. Vui lòng nhấn Làm mới.';
+            'Không thể tải tin tức. Vui lòng thử lại.';
 
     }
 }
+
 
 // HIEN THI CHU THICH HINH ANH
 
