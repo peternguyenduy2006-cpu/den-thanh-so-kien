@@ -186,8 +186,8 @@ href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 
       <div class="flex items-center gap-3">
         <span class="inline-flex items-center gap-1.5 text-gold-light font-medium">
           <i class="fa-solid fa-cross"></i>
-          <span class="hidden sm:inline" data-i18n="shrine_subtitle">Tiểu Vương Cung Thánh Đường Sở Kiện · TGP Hà Nội</span>
-          <span class="sm:hidden">Đền Thánh Sở Kiện</span>
+          <span class="hidden sm:inline" data-i18n="shrine_subtitle">Tiểu Vương Cung Thánh Đường Đức Maria Vô Nhiễm Nguyên Tội - Giáo xứ Sở Kiện - TGP Hà Nội</span>
+          <span class="sm:hidden">Đền Thánh Quốc Gia Sở Kiện</span>
         </span>
         <span class="hidden lg:inline-block text-parchment/40">|</span>
         <span class="hidden lg:inline-flex items-center gap-1.5 text-parchment/80">
@@ -226,7 +226,7 @@ href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 
         <!-- Mode Switcher: Visitor (1-11) vs Admin CMS (12-19) -->
         <button id="mode-switch-btn" onclick="toggleAppMode()" class="flex items-center gap-1.5 bg-gold hover:bg-gold-light text-ink font-bold px-3 py-1 rounded-lg shadow transition">
           <i class="fa-solid fa-shield-halved"></i>
-          <span id="mode-switch-label">Ban Quản Trị (Mục 12–19)</span>
+          <span id="mode-switch-label">Admin</span>
         </button>
       </div>
     </div>
@@ -291,16 +291,16 @@ href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 
       <!-- Mobile Drawer Navigation -->
       <div id="mobile-menu" class="hidden xl:hidden bg-white border-t border-parchment-border px-4 py-3 shadow-lg">
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm font-semibold">
-          <button onclick="navigateVisitor('home'); toggleMobileMenu()" class="p-2.5 rounded-lg text-left hover:bg-parchment-dark flex items-center gap-2"><i class="fa-solid fa-house text-crimson w-4"></i> Trang chủ (1)</button>
-          <button onclick="navigateVisitor('about'); toggleMobileMenu()" class="p-2.5 rounded-lg text-left hover:bg-parchment-dark flex items-center gap-2"><i class="fa-solid fa-church text-crimson w-4"></i> Giới thiệu (2)</button>
-          <button onclick="navigateVisitor('martyrs'); toggleMobileMenu()" class="p-2.5 rounded-lg text-left bg-crimson-soft text-crimson flex items-center gap-2"><i class="fa-solid fa-crown text-gold w-4"></i> Các Thánh Tử đạo (3)</button>
-          <button onclick="navigateVisitor('liturgy'); toggleMobileMenu()" class="p-2.5 rounded-lg text-left hover:bg-parchment-dark flex items-center gap-2"><i class="fa-solid fa-clock text-crimson w-4"></i> Giờ lễ & Phụng vụ (4)</button>
-          <button onclick="navigateVisitor('pilgrimage'); toggleMobileMenu()" class="p-2.5 rounded-lg text-left hover:bg-parchment-dark flex items-center gap-2"><i class="fa-solid fa-route text-crimson w-4"></i> Hành hương (5)</button>
-          <button onclick="navigateVisitor('prayer'); toggleMobileMenu()" class="p-2.5 rounded-lg text-left hover:bg-parchment-dark flex items-center gap-2"><i class="fa-solid fa-hands-praying text-crimson w-4"></i> Cầu nguyện (6)</button>
-          <button onclick="navigateVisitor('media'); toggleMobileMenu()" class="p-2.5 rounded-lg text-left hover:bg-parchment-dark flex items-center gap-2"><i class="fa-solid fa-newspaper text-crimson w-4"></i> Tin & Thư viện (7-8)</button>
-          <button onclick="navigateVisitor('live'); toggleMobileMenu()" class="p-2.5 rounded-lg text-left hover:bg-parchment-dark flex items-center gap-2"><i class="fa-solid fa-video text-red-600 w-4"></i> Trực tuyến (9)</button>
-          <button onclick="openAIChat(); toggleMobileMenu()" class="p-2.5 rounded-lg text-left hover:bg-parchment-dark flex items-center gap-2"><i class="fa-solid fa-robot text-gold-dark w-4"></i> Trợ lý AI (10)</button>
-          <button onclick="navigateVisitor('contact'); toggleMobileMenu()" class="p-2.5 rounded-lg text-left hover:bg-parchment-dark flex items-center gap-2"><i class="fa-solid fa-phone text-crimson w-4"></i> Liên hệ (11)</button>
+          <button onclick="navigateVisitor('home'); toggleMobileMenu()" class="p-2.5 rounded-lg text-left hover:bg-parchment-dark flex items-center gap-2"><i class="fa-solid fa-house text-crimson w-4"></i> Trang chủ</button>
+          <button onclick="navigateVisitor('about'); toggleMobileMenu()" class="p-2.5 rounded-lg text-left hover:bg-parchment-dark flex items-center gap-2"><i class="fa-solid fa-church text-crimson w-4"></i> Giới thiệu</button>
+          <button onclick="navigateVisitor('martyrs'); toggleMobileMenu()" class="p-2.5 rounded-lg text-left bg-crimson-soft text-crimson flex items-center gap-2"><i class="fa-solid fa-crown text-gold w-4"></i> Các Thánh Tử đạo</button>
+          <button onclick="navigateVisitor('liturgy'); toggleMobileMenu()" class="p-2.5 rounded-lg text-left hover:bg-parchment-dark flex items-center gap-2"><i class="fa-solid fa-clock text-crimson w-4"></i> Giờ lễ & Phụng vụ</button>
+          <button onclick="navigateVisitor('pilgrimage'); toggleMobileMenu()" class="p-2.5 rounded-lg text-left hover:bg-parchment-dark flex items-center gap-2"><i class="fa-solid fa-route text-crimson w-4"></i> Hành hương</button>
+          <button onclick="navigateVisitor('prayer'); toggleMobileMenu()" class="p-2.5 rounded-lg text-left hover:bg-parchment-dark flex items-center gap-2"><i class="fa-solid fa-hands-praying text-crimson w-4"></i> Cầu nguyện</button>
+          <button onclick="navigateVisitor('media'); toggleMobileMenu()" class="p-2.5 rounded-lg text-left hover:bg-parchment-dark flex items-center gap-2"><i class="fa-solid fa-newspaper text-crimson w-4"></i> Tin & Thư viện</button>
+          <button onclick="navigateVisitor('live'); toggleMobileMenu()" class="p-2.5 rounded-lg text-left hover:bg-parchment-dark flex items-center gap-2"><i class="fa-solid fa-video text-red-600 w-4"></i> Trực tuyến</button>
+          <button onclick="openAIChat(); toggleMobileMenu()" class="p-2.5 rounded-lg text-left hover:bg-parchment-dark flex items-center gap-2"><i class="fa-solid fa-robot text-gold-dark w-4"></i> Chat AI</button>
+          <button onclick="navigateVisitor('contact'); toggleMobileMenu()" class="p-2.5 rounded-lg text-left hover:bg-parchment-dark flex items-center gap-2"><i class="fa-solid fa-phone text-crimson w-4"></i> Liên hệ</button>
         </div>
       </div>
     </header>
@@ -378,7 +378,7 @@ href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 
             <div class="max-w-3xl space-y-5">
               <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold/20 border border-gold/50 text-gold-light text-xs sm:text-sm font-semibold">
                 <i class="fa-solid fa-dove"></i>
-                <span data-i18n="hero_badge">Trung Tâm Hành Hương Quốc Gia · Kiện Khê, Thanh Liêm, Hà Nam</span>
+                <span data-i18n="hero_badge">Trung Tâm Hành Hương Quốc Gia Kính Các Thánh Tử Đạo Việt Nam - Kiện Khê, Thanh Liêm, Hà Nam</span>
               </div>
 
               <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white" data-i18n="hero_title">
@@ -386,7 +386,7 @@ href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 
               </h1>
 
               <p class="font-bodySerif text-base sm:text-xl text-parchment/90 leading-relaxed" data-i18n="hero_desc">
-                Nơi lưu giữ dấu ấn lịch sử hào hùng của Giáo hội Công giáo Việt Nam, tôn kính Các Thánh Tử đạo Việt Nam và đón tiếp khách hành hương khắp năm châu trong bình an và đức tin.
+               Mảnh đất mang đậm lịch sử hào hùng của Giáo hội Công giáo Việt Nam, tôn kính Các Thánh Tử đạo Việt Nam và đón tiếp khách hành hương khắp năm châu trong bình an và đức tin.
               </p>
 
               <!-- Primary Hero Actions -->
