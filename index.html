@@ -75,36 +75,41 @@
     }
 
 
-.hero-gradient {
-  background-color: #571111;
-  background-image:
-    linear-gradient(
-      90deg,
-      rgba(87, 17, 17, 0.95),
-      rgba(87, 17, 17, 0.45)
-    ),
-    url("./assets/images/banner.jpg");
 
-  background-size: cover, contain;
-  background-position: center, right center;
-  background-repeat: no-repeat;
+.hero-gradient {
+  background: linear-gradient(
+    135deg,
+    #571111 0%,
+    #7A1C1C 55%,
+    #2C1810 100%
+  );
+}
+
+.shrine-banner {
+  width: 100%;
+  background: #FFFFFF;
+  overflow: hidden;
+}
+
+.shrine-banner-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+  object-fit: contain;
+  margin: 0 auto;
 }
 
 @media (max-width: 767px) {
-  .hero-gradient {
-    background-size: cover, contain;
-    background-position: center, center top;
-    background-image:
-      linear-gradient(
-        rgba(87, 17, 17, 0.75),
-        rgba(87, 17, 17, 0.95)
-      ),
-      url("./assets/images/banner.jpg");
+  .shrine-banner-image {
+    max-height: 180px;
+  }
+
+  #sec-home h1 {
+    font-size: 29px;
+    line-height: 1.2;
   }
 }
-
-
-
     .card-sacred {
       background: #FFFFFF;
       border: 1px solid #E4DCCB;
@@ -257,6 +262,27 @@
     font-size: 10px;
     line-height: 1.3;
   }
+}
+
+@media (max-width: 767px) {
+
+  #sec-home .py-14 {
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
+
+  #sec-home .mt-12 {
+    margin-top: 24px;
+  }
+
+  #sec-home h1 {
+    overflow-wrap: break-word;
+  }
+
+  #sec-home .space-y-5 > * + * {
+    margin-top: 14px;
+  }
+
 }
   </style>
 </head>
@@ -446,7 +472,15 @@
       <!-- SECTION 1: TRANG CHỦ (MỤC 1)                                        -->
       <!-- =================================================================== -->
       <section id="sec-home" class="visitor-section space-y-12 pb-16">
-        <!-- Hero Banner -->
+        <!-- Hero Banner -->  
+      <div class="shrine-banner">
+        <img
+          src="./assets/images/banner.jpg"
+          alt="Đền Thánh Quốc Gia Sở Kiện"
+          class="shrine-banner-image"
+        />
+      </div>
+
         <div class="relative overflow-hidden border-b-4 border-gold">
           <!-- Architectural SVG Backdrop -->
           <div class="absolute inset-0 hero-gradient z-10"></div>
