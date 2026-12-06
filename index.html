@@ -1593,6 +1593,166 @@ body:has(#tts-player-bar:not(.hidden)) {
     }
 }
 
+/* CMS - BIEN TAP HANH CAC THANH */
+
+#martyr-editor-dialog {
+    width: calc(100% - 20px);
+    max-width: 1100px;
+    max-height: 94vh;
+    padding: 0;
+    border: 1px solid #C59B27;
+    border-radius: 16px;
+    background: #FAF7F2;
+    overflow: hidden;
+}
+
+#martyr-editor-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+#martyr-editor-form {
+    display: flex;
+    flex-direction: column;
+    max-height: 94vh;
+}
+
+.martyr-editor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px;
+    background: #7A1C1C;
+    color: white;
+}
+
+.martyr-editor-header h3 {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.martyr-editor-header button {
+    font-size: 22px;
+    padding: 5px;
+}
+
+.martyr-editor-tabs {
+    display: flex;
+    gap: 6px;
+    padding: 10px;
+    overflow-x: auto;
+    flex-shrink: 0;
+    border-bottom: 1px solid #ded5c3;
+}
+
+.martyr-editor-tabs button {
+    white-space: nowrap;
+    border: 1px solid #ded5c3;
+    background: white;
+    color: #7A1C1C;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.martyr-editor-tabs button.active {
+    background: #7A1C1C;
+    color: white;
+    border-color: #7A1C1C;
+}
+
+.martyr-editor-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 18px;
+}
+
+.martyr-editor-panel:not(.hidden) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.martyr-editor-field {
+    min-width: 0;
+}
+
+.martyr-editor-field.full-width {
+    grid-column: 1 / -1;
+}
+
+.martyr-editor-field label {
+    display: block;
+    font-weight: 700;
+    font-size: 13px;
+    color: #7A1C1C;
+    margin-bottom: 6px;
+}
+
+.martyr-editor-field input,
+.martyr-editor-field select,
+.martyr-editor-field textarea {
+    width: 100%;
+    padding: 11px;
+    background: white;
+    border: 1px solid #ded5c3;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.martyr-editor-field textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.martyr-editor-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: white;
+    border-top: 1px solid #ded5c3;
+    flex-shrink: 0;
+}
+
+#martyr-editor-status {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+#martyr-save-btn:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+@media (max-width: 767px) {
+
+    #martyr-editor-dialog {
+        width: calc(100% - 10px);
+    }
+
+    .martyr-editor-panel:not(.hidden) {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .martyr-editor-content {
+        padding: 12px;
+    }
+
+    .martyr-editor-header {
+        padding: 12px;
+    }
+
+    .martyr-editor-header h3 {
+        font-size: 16px;
+    }
+
+}
+
   </style>
  
 <!-- SUPABASE CONNECTION -->
@@ -3047,7 +3207,7 @@ body:has(#tts-player-bar:not(.hidden)) {
 
         <button type="button"
             id="martyr-add-btn"
-            disabled
+            onclick="openMartyrEditor()"
             class="bg-crimson text-white
             rounded-xl px-4 py-3 font-bold text-sm">
 
@@ -8909,7 +9069,9 @@ function createCmsMartyrCard(item) {
 
     // TAM KHOA DEN KHI CO TRINH BIEN TAP
 
-    edit.disabled = true;
+    edit.onclick = () => {
+    openMartyrEditor(item.id);
+};
 
     main.append(avatar, info, edit);
 
@@ -8956,6 +9118,863 @@ function createCmsMartyrCard(item) {
     card.append(main, checklist);
 
     return card;
+
+}
+
+// =====================================
+// CAU HINH TRINH BIEN TAP HANH THANH
+// =====================================
+
+const martyrEditorFields = {
+
+    identity: [
+
+        ['name', 'Họ tên đầy đủ', 'text'],
+
+        ['saint_name', 'Tên thánh', 'text'],
+
+        ['other_names', 'Tên gọi khác', 'text'],
+
+        ['birth_year', 'Năm sinh', 'number'],
+
+        ['birth_date', 'Ngày sinh', 'date'],
+
+        ['birthplace', 'Quê quán', 'text'],
+
+        ['nationality', 'Quốc tịch', 'text'],
+
+        ['role', 'Bậc sống', 'role'],
+
+        ['religious_order', 'Dòng tu', 'text'],
+
+        ['diocese', 'Giáo phận', 'text']
+
+    ],
+
+    history: [
+
+        ['death_year', 'Năm tử đạo', 'number'],
+
+        ['death_date', 'Ngày tử đạo', 'date'],
+
+        ['martyrdom_place', 'Nơi tử đạo', 'text'],
+
+        ['martyrdom_method', 'Hình thức tử đạo', 'text'],
+
+        ['historical_period', 'Triều đại', 'text'],
+
+        ['beatification_date', 'Ngày tuyên chân phước', 'date'],
+
+        ['canonization_date', 'Ngày tuyên hiển thánh', 'date'],
+
+        ['feast_day_number', 'Ngày kính', 'number'],
+
+        ['feast_month', 'Tháng kính', 'number'],
+
+        ['liturgical_rank', 'Bậc lễ phụng vụ', 'text'],
+
+        ['feast_note', 'Ghi chú lịch kính', 'textarea']
+
+    ],
+
+    biography: [
+
+        ['summary', 'Tiểu sử tóm tắt', 'textarea'],
+
+        ['biography', 'Hạnh thánh chi tiết', 'textarea'],
+
+        ['spiritual_legacy', 'Di sản đức tin', 'textarea']
+
+    ],
+
+    media: [
+
+        ['image_url', 'Đường dẫn chân dung', 'url'],
+
+        ['image_alt', 'Mô tả chân dung', 'text'],
+
+        ['image_credit', 'Nguồn hình ảnh', 'text'],
+
+        ['image_license', 'Quyền sử dụng ảnh', 'text'],
+
+        ['video_url', 'Video YouTube', 'url'],
+
+        ['video_title', 'Tiêu đề video', 'text'],
+
+        ['audio_url', 'Bản đọc MP3', 'url'],
+
+        ['document_url', 'Tài liệu PDF', 'url']
+
+    ],
+
+    spiritual: [
+
+        ['quote', 'Câu nói của vị thánh', 'textarea'],
+
+        ['prayer', 'Lời cầu nguyện', 'textarea'],
+
+        ['relics', 'Thánh tích', 'textarea'],
+
+        ['patronage', 'Thánh bổn mạng', 'text']
+
+    ],
+
+    publish: [
+
+        ['source_url', 'Nguồn sử liệu chính', 'url'],
+
+        ['status', 'Trạng thái hồ sơ', 'status'],
+
+        ['is_verified', 'Đã xác minh sử liệu', 'boolean'],
+
+        ['is_featured', 'Hiển thị nổi bật', 'boolean']
+
+    ]
+
+};
+
+// =====================================
+// TAO BIEU MAU BIEN TAP HANH THANH
+// =====================================
+
+let martyrEditorSaving = false;
+let martyrEditorOriginal = null;
+
+function buildMartyrEditorFields() {
+
+    Object.entries(martyrEditorFields)
+        .forEach(([tab, fields]) => {
+
+        const panel = document.getElementById(
+            'martyr-tab-' + tab
+        );
+
+        panel.replaceChildren();
+
+        fields.forEach(([key, title, type]) => {
+
+            const wrapper =
+                document.createElement('div');
+
+            wrapper.className =
+                'martyr-editor-field';
+
+            const label =
+                document.createElement('label');
+
+            label.textContent = title;
+
+            label.htmlFor = 'martyr-field-' + key;
+
+            let input;
+
+            if (type === 'textarea') {
+
+                input =
+                    document.createElement('textarea');
+
+                wrapper.classList.add('full-width');
+
+                input.rows = key === 'biography'
+                    ? 15 : 5;
+
+            } else if (
+                ['role', 'status', 'boolean']
+                    .includes(type)
+            ) {
+
+                input = document.createElement(
+                    'select'
+                );
+
+                const options = type === 'role'
+
+                    ? [
+                        ['', 'Chưa xác định'],
+                        ['Giám mục', 'Giám mục'],
+                        ['Linh mục', 'Linh mục'],
+                        ['Tu sĩ', 'Tu sĩ'],
+                        ['Thầy giảng', 'Thầy giảng'],
+                        ['Chủng sinh', 'Chủng sinh'],
+                        ['Giáo dân', 'Giáo dân']
+                    ]
+
+                    : type === 'status'
+
+                        ? [
+                            ['draft', 'Bản nháp'],
+                            ['review', 'Chờ duyệt'],
+                            ['published', 'Xuất bản']
+                        ]
+
+                        : [
+                            ['false', 'Không'],
+                            ['true', 'Có']
+                        ];
+
+                options.forEach(([value, text]) => {
+
+                    const option =
+                        document.createElement('option');
+
+                    option.value = value;
+
+                    option.textContent = text;
+
+                    input.append(option);
+
+                });
+
+            } else {
+
+                input =
+                    document.createElement('input');
+
+                input.type = type;
+
+            }
+
+            input.id = 'martyr-field-' + key;
+
+            input.name = key;
+
+            input.placeholder = title;
+
+            if (key === 'name') {
+
+                input.required = true;
+
+                input.maxLength = 250;
+
+            }
+
+            if (key === 'feast_month') {
+
+                input.min = 1;
+
+                input.max = 12;
+
+            }
+
+            if (key === 'feast_day_number') {
+
+                input.min = 1;
+
+                input.max = 31;
+
+            }
+
+            if (
+                ['birth_year', 'death_year']
+                    .includes(key)
+            ) {
+
+                input.min = 1;
+
+                input.max = 2100;
+
+            }
+
+            if (
+                [
+                    'image_url',
+                    'video_url',
+                    'audio_url',
+                    'document_url',
+                    'source_url'
+                ].includes(key)
+            ) {
+
+                wrapper.classList.add('full-width');
+
+            }
+
+            wrapper.append(label, input);
+
+            panel.append(wrapper);
+
+        });
+
+    });
+
+}
+
+// CHUYEN TAB TRINH BIEN TAP
+
+function switchMartyrTab(tab, button) {
+
+    document.querySelectorAll(
+        '#martyr-editor-dialog .martyr-editor-panel'
+    ).forEach(panel => {
+
+        panel.classList.add('hidden');
+
+    });
+
+    document.querySelectorAll(
+        '#martyr-editor-dialog .martyr-editor-tabs button'
+    ).forEach(item => {
+
+        item.classList.remove('active');
+
+    });
+
+    document.getElementById(
+        'martyr-tab-' + tab
+    )?.classList.remove('hidden');
+
+    button?.classList.add('active');
+
+    const content = document.querySelector(
+        '#martyr-editor-dialog .martyr-editor-content'
+    );
+
+    if (content) {
+        content.scrollTop = 0;
+    }
+
+}
+
+// MO TRINH BIEN TAP HANH THANH
+
+async function openMartyrEditor(id = null) {
+
+    if (!isAdminMode || martyrEditorSaving) {
+        return;
+    }
+
+    try {
+
+        await requireCmsAdmin();
+
+        if (!isAdminMode) return;
+
+        const item = id
+            ? cmsMartyrs.find(m => m.id === id)
+            : null;
+
+        if (id && !item) {
+
+            alert('Không tìm thấy hồ sơ.');
+
+            return;
+
+        }
+
+        martyrEditorOriginal = item;
+
+        buildMartyrEditorFields();
+
+        const form = document.getElementById(
+            'martyr-editor-form'
+        );
+
+        form.reset();
+
+        document.getElementById(
+            'martyr-edit-id'
+        ).value = item?.id || '';
+
+        document.getElementById(
+            'martyr-editor-title'
+        ).textContent = item
+
+            ? 'Thánh ' + item.name
+
+            : 'Thêm hồ sơ vị thánh';
+
+        Object.values(martyrEditorFields)
+            .flat()
+            .forEach(([key, label, type]) => {
+
+            const input = document.getElementById(
+                'martyr-field-' + key
+            );
+
+            if (!input) return;
+
+            let value = item?.[key];
+
+            if (type === 'boolean') {
+
+                value = value === true
+                    ? 'true'
+                    : 'false';
+
+            }
+
+            if (key === 'status') {
+
+                value = value || 'draft';
+
+            }
+
+            if (
+                key === 'canonization_date' &&
+                !item
+            ) {
+
+                value = '1988-06-19';
+
+            }
+
+            if (
+                input.tagName === 'SELECT' &&
+                value &&
+                !Array.from(input.options).some(
+                    option => option.value === String(value)
+                )
+            ) {
+
+                const option =
+                    document.createElement('option');
+
+                option.value = String(value);
+
+                option.textContent = String(value);
+
+                input.append(option);
+
+            }
+
+            input.value = value ?? '';
+
+        });
+
+        document.getElementById(
+            'martyr-editor-status'
+        ).textContent = '';
+
+        switchMartyrTab(
+
+            'identity',
+
+            document.querySelector(
+                '.martyr-editor-tabs button'
+            )
+
+        );
+
+        const dialog = document.getElementById(
+            'martyr-editor-dialog'
+        );
+
+        if (!dialog.open) {
+
+            dialog.showModal();
+
+        }
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert(error.message);
+
+    }
+
+}
+
+// DONG TRINH BIEN TAP
+
+function closeMartyrEditor() {
+
+    if (martyrEditorSaving) return;
+
+    const dialog = document.getElementById(
+        'martyr-editor-dialog'
+    );
+
+    if (dialog.open) {
+
+        dialog.close();
+
+    }
+
+    martyrEditorOriginal = null;
+
+}
+
+// =====================================
+// LUU HO SO HANH THANH VAO SUPABASE
+// =====================================
+
+async function saveCmsMartyr(event) {
+
+    event.preventDefault();
+
+    if (!isAdminMode || martyrEditorSaving) {
+        return;
+    }
+
+    const status = document.getElementById(
+        'martyr-editor-status'
+    );
+
+    const button = document.getElementById(
+        'martyr-save-btn'
+    );
+
+    martyrEditorSaving = true;
+
+    button.disabled = true;
+
+    status.textContent = 'Đang lưu hồ sơ...';
+
+    try {
+
+        await requireCmsAdmin();
+
+        if (!isAdminMode) return;
+
+        const id = document.getElementById(
+            'martyr-edit-id'
+        ).value;
+
+        const payload = {};
+
+        for (const [tab, fields] of
+            Object.entries(martyrEditorFields)) {
+
+            for (const [key, label, type] of fields) {
+
+                const input =
+                    document.getElementById(
+                        'martyr-field-' + key
+                    );
+
+                if (!input.checkValidity()) {
+
+                    switchMartyrTab(
+                        tab,
+                        document.querySelector(
+                            '#martyr-editor-dialog button' +
+                            '[onclick*="switchMartyrTab(\'' +
+                            tab + '\'"]'
+                        )
+                    );
+
+                    input.reportValidity();
+
+                    throw new Error(
+                        'Thông tin không hợp lệ: ' +
+                        label
+                    );
+
+                }
+
+                const value = input.value.trim();
+
+                if (type === 'number') {
+
+                    payload[key] = value
+                        ? Number(value)
+                        : null;
+
+                } else if (type === 'boolean') {
+
+                    payload[key] = value === 'true';
+
+                } else {
+
+                    payload[key] = value || null;
+
+                }
+
+                if (
+                    type === 'url' &&
+                    value &&
+                    !getLibrarySafeUrl(value)
+                ) {
+
+                    throw new Error(
+                        label +
+                        ' phải sử dụng HTTPS.'
+                    );
+
+                }
+
+            }
+
+        }
+
+        // KIEM TRA TEN
+
+        if (!payload.name) {
+
+            throw new Error(
+                'Vui lòng nhập tên vị thánh.'
+            );
+
+        }
+
+        // DONG BO NAM SINH VA NAM TU DAO
+
+        if (payload.birth_date) {
+
+            payload.birth_year = Number(
+                payload.birth_date.slice(0, 4)
+            );
+
+        }
+
+        if (payload.death_date) {
+
+            payload.death_year = Number(
+                payload.death_date.slice(0, 4)
+            );
+
+        }
+
+        if (
+            payload.birth_year &&
+            payload.death_year &&
+            payload.birth_year > payload.death_year
+        ) {
+
+            throw new Error(
+                'Năm sinh không thể sau năm tử đạo.'
+            );
+
+        }
+
+        if (
+            payload.birth_date &&
+            payload.death_date &&
+            payload.birth_date > payload.death_date
+        ) {
+
+            throw new Error(
+                'Ngày sinh không thể sau ngày tử đạo.'
+            );
+
+        }
+
+        // KIEM TRA NGAY KINH
+
+        if (
+            Boolean(payload.feast_month) !==
+            Boolean(payload.feast_day_number)
+        ) {
+
+            throw new Error(
+                'Cần nhập cả ngày và tháng kính.'
+            );
+
+        }
+
+        if (
+            payload.feast_month &&
+            payload.feast_day_number
+        ) {
+
+            const maxDay = new Date(
+                2000,
+                payload.feast_month,
+                0
+            ).getDate();
+
+            if (payload.feast_day_number > maxDay) {
+
+                throw new Error(
+                    'Ngày kính không hợp lệ.'
+                );
+
+            }
+
+            payload.feast_day =
+                String(payload.feast_day_number)
+                    .padStart(2, '0') +
+
+                '/' +
+
+                String(payload.feast_month)
+                    .padStart(2, '0');
+
+        } else {
+
+            payload.feast_day = null;
+
+        }
+
+        // KIEM TRA BAN DOC MP3
+
+        if (
+            payload.audio_url &&
+            !getSafeArticleMediaUrl(
+                payload.audio_url,
+                'audio'
+            )
+        ) {
+
+            throw new Error(
+                'Bản đọc MP3 không hợp lệ.'
+            );
+
+        }
+
+        // KIEM TRA TAI LIEU PDF
+
+        if (
+            payload.document_url &&
+            !getSafeArticleMediaUrl(
+                payload.document_url,
+                'pdf'
+            )
+        ) {
+
+            throw new Error(
+                'Tài liệu PDF không hợp lệ.'
+            );
+
+        }
+
+        // BAO TOAN NOI DUNG HTML CU
+
+        if (
+            payload.biography !==
+            (martyrEditorOriginal?.biography || null)
+        ) {
+
+            payload.biography_html = null;
+
+        }
+
+        // KIEM TRA SU LIEU
+
+        if (
+            payload.is_verified &&
+            !payload.source_url
+        ) {
+
+            throw new Error(
+                'Cần có nguồn sử liệu để xác minh.'
+            );
+
+        }
+
+        // DIEU KIEN XUAT BAN
+
+        if (payload.status === 'published') {
+
+            const required = [
+
+                ['image_url', 'Chân dung'],
+
+                ['image_credit', 'Nguồn hình ảnh'],
+
+                ['image_license', 'Quyền sử dụng ảnh'],
+
+                ['video_url', 'Video hạnh thánh'],
+
+                ['biography', 'Tiểu sử chi tiết'],
+
+                ['death_date', 'Ngày tử đạo'],
+
+                ['feast_day', 'Ngày kính'],
+
+                ['source_url', 'Nguồn sử liệu']
+
+            ];
+
+            const missing = required
+
+                .filter(([key]) => !payload[key])
+
+                .map(([key, label]) => label);
+
+            if (missing.length) {
+
+                throw new Error(
+                    'Chưa đủ điều kiện xuất bản: ' +
+                    missing.join(', ')
+                );
+
+            }
+
+            if (!payload.is_verified) {
+
+                throw new Error(
+                    'Cần xác minh sử liệu trước ' +
+                    'khi xuất bản.'
+                );
+
+            }
+
+            if (!confirm(
+                'Bạn xác nhận đã kiểm chứng ' +
+                'nội dung, ảnh và video của vị thánh?'
+            )) {
+
+                return;
+
+            }
+
+        }
+
+        payload.verified_at =
+            payload.is_verified
+                ? new Date().toISOString()
+                : null;
+
+        payload.updated_at =
+            new Date().toISOString();
+
+        let result;
+
+        if (id) {
+
+            result = await supabaseClient
+                .from('martyrs')
+                .update(payload)
+                .eq('id', id)
+                .select('id')
+                .single();
+
+        } else {
+
+            payload.slug =
+                'martyr-' + crypto.randomUUID();
+
+            result = await supabaseClient
+                .from('martyrs')
+                .insert(payload)
+                .select('id')
+                .single();
+
+        }
+
+        if (result.error) {
+
+            throw result.error;
+
+        }
+
+        if (!isAdminMode) return;
+
+        martyrEditorSaving = false;
+
+        closeMartyrEditor();
+
+        await loadCmsMartyrs();
+
+        alert('Đã lưu hồ sơ thành công.');
+
+    } catch (error) {
+
+        console.error(error);
+
+        status.textContent = error.message;
+
+        status.style.color = '#B91C1C';
+
+    } finally {
+
+        martyrEditorSaving = false;
+
+        button.disabled = false;
+
+    }
 
 }
 
@@ -9587,7 +10606,19 @@ mediaLibraryItems = [];
 cmsMartyrLoadVersion++;
 
 cmsMartyrs = [];
+const martyrDialog = document.getElementById(
+    'martyr-editor-dialog'
+);
 
+if (martyrDialog?.open) {
+    martyrDialog.close();
+}
+
+document.getElementById(
+    'martyr-editor-form'
+)?.reset();
+
+martyrEditorOriginal = null;
 cmsMartyrVisibleCount = 15;
 
 document.getElementById(
@@ -11259,6 +12290,116 @@ document.getElementById('article-editor-dialog')
         </button>
 
     </div>
+
+</dialog>
+
+<!-- CMS - BIEN TAP HANH CAC THANH -->
+
+<dialog id="martyr-editor-dialog">
+
+    <form id="martyr-editor-form"
+        onsubmit="saveCmsMartyr(event)">
+
+        <div class="martyr-editor-header">
+
+            <h3 id="martyr-editor-title">
+                Biên tập hồ sơ hạnh thánh
+            </h3>
+
+            <button type="button"
+                onclick="closeMartyrEditor()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+        <input type="hidden" id="martyr-edit-id">
+
+        <nav class="martyr-editor-tabs">
+
+            <button type="button"
+                onclick="switchMartyrTab('identity', this)">
+                Nhân thân
+            </button>
+
+            <button type="button"
+                onclick="switchMartyrTab('history', this)">
+                Lịch sử
+            </button>
+
+            <button type="button"
+                onclick="switchMartyrTab('biography', this)">
+                Hạnh thánh
+            </button>
+
+            <button type="button"
+                onclick="switchMartyrTab('media', this)">
+                Truyền thông
+            </button>
+
+            <button type="button"
+                onclick="switchMartyrTab('spiritual', this)">
+                Thiêng liêng
+            </button>
+
+            <button type="button"
+                onclick="switchMartyrTab('publish', this)">
+                Xuất bản
+            </button>
+
+        </nav>
+
+        <div class="martyr-editor-content">
+
+            <div id="martyr-tab-identity"
+                class="martyr-editor-panel">
+            </div>
+
+            <div id="martyr-tab-history"
+                class="martyr-editor-panel hidden">
+            </div>
+
+            <div id="martyr-tab-biography"
+                class="martyr-editor-panel hidden">
+            </div>
+
+            <div id="martyr-tab-media"
+                class="martyr-editor-panel hidden">
+            </div>
+
+            <div id="martyr-tab-spiritual"
+                class="martyr-editor-panel hidden">
+            </div>
+
+            <div id="martyr-tab-publish"
+                class="martyr-editor-panel hidden">
+            </div>
+
+        </div>
+
+        <div class="martyr-editor-footer">
+
+            <p id="martyr-editor-status"
+                role="status"
+                class="text-sm">
+            </p>
+
+            <button type="button"
+                onclick="closeMartyrEditor()"
+                class="border rounded-lg px-4 py-3">
+                Đóng
+            </button>
+
+            <button type="submit"
+                id="martyr-save-btn"
+                class="bg-crimson text-white
+                rounded-lg px-5 py-3 font-bold">
+                Lưu hồ sơ
+            </button>
+
+        </div>
+
+    </form>
 
 </dialog>
 
