@@ -761,6 +761,152 @@
     }
 }
 
+/* ==================================
+   CMS - XEM TRUOC BAI VIET
+   ================================== */
+
+#article-preview-dialog {
+    width: 96vw;
+    max-width: 1400px;
+    height: 94vh;
+    max-height: 94vh;
+    padding: 0;
+    border: 1px solid #C59B27;
+    border-radius: 16px;
+    background: #F5F2EB;
+    overflow: hidden;
+}
+
+#article-preview-dialog[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+#article-preview-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.article-preview-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    background: #7A1C1C;
+    color: #ffffff;
+}
+
+.article-preview-toolbar h3 {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.article-preview-toolbar button {
+    padding: 8px;
+    font-size: 20px;
+}
+
+.article-preview-devices {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    background: #FAF7F2;
+    border-bottom: 1px solid #ded5c3;
+}
+
+.article-preview-devices button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 14px;
+    border: 1px solid #ded5c3;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #7A1C1C;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.article-preview-devices button.active {
+    background: #7A1C1C;
+    border-color: #7A1C1C;
+    color: #ffffff;
+}
+
+.article-preview-notice {
+    padding: 8px;
+    text-align: center;
+    font-size: 12px;
+    color: #78716C;
+}
+
+.article-preview-stage {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    justify-content: center;
+    padding: 12px;
+    background: #DEDAD2;
+    overflow: auto;
+}
+
+#article-preview-frame {
+    display: block;
+    flex-shrink: 0;
+    width: 100%;
+    height: 100%;
+    border: 1px solid #d6d3d1;
+    border-radius: 10px;
+    background: #ffffff;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.article-preview-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: 12px 16px;
+    border-top: 1px solid #ded5c3;
+    background: #FAF7F2;
+}
+
+.article-preview-footer button {
+    padding: 12px 18px;
+    background: #7A1C1C;
+    color: #ffffff;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+@media (max-width: 767px) {
+
+    #article-preview-dialog {
+        width: 98vw;
+        height: 96vh;
+        max-height: 96vh;
+    }
+
+    .article-preview-toolbar {
+        padding: 12px;
+    }
+
+    .article-preview-toolbar h3 {
+        font-size: 15px;
+    }
+
+    .article-preview-devices button {
+        font-size: 11px;
+        padding: 8px;
+    }
+
+    .article-preview-stage {
+        padding: 5px;
+        justify-content: safe center;
+    }
+}
+
   </style>
  
 <!-- SUPABASE CONNECTION -->
@@ -4762,6 +4908,523 @@ document.addEventListener('DOMContentLoaded', () => {
 
 });
 
+// =====================================
+// CMS - XEM TRUOC BAI VIET
+// =====================================
+
+function previewCmsArticle() {
+
+    if (!articleQuill || !isAdminMode) return;
+
+    if (
+        articleImageUploading ||
+        quillImagesUploading ||
+        quillMediaUploading
+    ) {
+        alert('Vui lòng đợi tải tệp hoàn tất.');
+        return;
+    }
+
+    const value = id =>
+        document.getElementById(id)?.value.trim() || '';
+
+    const title =
+        value('article-title') || 'Bài viết chưa có tiêu đề';
+
+    const author =
+        value('article-author') || 'Ban Truyền thông';
+
+    const category =
+        value('article-category') || 'Tin tức';
+
+    const summary = value('article-summary');
+
+    const imageUrl = value('article-image');
+
+    const contentHtml = sanitizeArticleHtml(
+        articleQuill.getSemanticHTML()
+    );
+
+    // TAO NOI DUNG XEM TRUOC AN TOAN
+
+    const page = document.createElement('article');
+
+    page.className = 'preview-article';
+
+    const brand = document.createElement('header');
+
+    brand.className = 'preview-brand';
+
+    const logo = document.createElement('img');
+
+    logo.src = new URL(
+        './assets/images/logo.jpg',
+        location.href
+    ).href;
+
+    logo.alt = 'Logo Đền Thánh';
+
+    const brandName = document.createElement('div');
+
+    brandName.textContent =
+        'ĐỀN THÁNH QUỐC GIA SỞ KIỆN';
+
+    brand.append(logo, brandName);
+
+    const breadcrumb = document.createElement('div');
+
+    breadcrumb.className = 'preview-breadcrumb';
+
+    breadcrumb.textContent =
+        'TRANG CHỦ / ' + category.toUpperCase();
+
+    const heading = document.createElement('h1');
+
+    heading.textContent = title;
+
+    const meta = document.createElement('p');
+
+    meta.className = 'preview-meta';
+
+    meta.textContent =
+        author + ' • ' +
+        new Date().toLocaleDateString('vi-VN');
+
+    page.append(
+        brand,
+        breadcrumb,
+        heading,
+        meta
+    );
+
+    // TOM TAT BAI VIET
+
+    if (summary) {
+
+        const summaryBox = document.createElement('p');
+
+        summaryBox.className = 'preview-summary';
+
+        summaryBox.textContent = summary;
+
+        page.append(summaryBox);
+
+    }
+
+    // ANH DAI DIEN
+
+    if (imageUrl) {
+
+        try {
+
+            const url = new URL(imageUrl);
+
+            if (url.protocol === 'https:') {
+
+                const cover = document.createElement('img');
+
+                cover.className = 'preview-cover';
+
+                cover.src = url.href;
+
+                cover.alt = title;
+
+                page.append(cover);
+
+            }
+
+        } catch {
+            // Bo qua duong dan anh khong hop le
+        }
+    }
+
+    // NOI DUNG QUILL
+
+    const content = document.createElement('div');
+
+    content.id = 'public-article-content';
+
+    content.innerHTML = contentHtml;
+
+    renderArticleImageCaptions(content);
+
+    renderArticleMedia(content);
+
+    page.append(content);
+
+    // CHAN MA HTML KHONG AN TOAN
+
+    const frame = document.getElementById(
+        'article-preview-frame'
+    );
+
+    frame.srcdoc = buildArticlePreviewPage(
+        page.outerHTML
+    );
+
+    setArticlePreviewDevice('desktop');
+
+    const dialog = document.getElementById(
+        'article-preview-dialog'
+    );
+
+    if (!dialog.open) {
+        dialog.showModal();
+    }
+}
+
+// CHUYEN DOI KICH THUOC MAN HINH
+
+function setArticlePreviewDevice(device) {
+
+    const frame = document.getElementById(
+        'article-preview-frame'
+    );
+
+    const sizes = {
+        desktop: '100%',
+        tablet: '768px',
+        mobile: '390px'
+    };
+
+    if (!sizes[device]) return;
+
+    frame.style.width = sizes[device];
+
+    document.querySelectorAll(
+        '[data-preview-device]'
+    ).forEach(button => {
+
+        const active =
+            button.dataset.previewDevice === device;
+
+        button.classList.toggle('active', active);
+
+        button.setAttribute(
+            'aria-pressed',
+            String(active)
+        );
+
+    });
+}
+
+// DONG XEM TRUOC
+
+function closeArticlePreview() {
+
+    const dialog = document.getElementById(
+        'article-preview-dialog'
+    );
+
+    document.getElementById(
+        'article-preview-frame'
+    ).srcdoc = '';
+
+    if (dialog.open) {
+        dialog.close();
+    }
+}
+
+// =====================================
+// GIAO DIEN BAI VIET XEM TRUOC
+// =====================================
+
+function buildArticlePreviewPage(html) {
+
+    return `<!DOCTYPE html>
+<html lang="vi">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+    content="width=device-width, initial-scale=1">
+
+<meta http-equiv="Content-Security-Policy"
+    content="default-src 'none';
+    style-src 'unsafe-inline';
+    img-src https:;
+    media-src https://rtsgbaqfjlrfoxfbwlvl.supabase.co;
+    frame-src https://www.youtube-nocookie.com;
+    base-uri 'none';
+    form-action 'none';">
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #ffffff;
+    color: #292524;
+    font-family: Arial, sans-serif;
+}
+
+.preview-article {
+    max-width: 900px;
+    margin: auto;
+    padding: 28px;
+}
+
+.preview-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: #7A1C1C;
+    color: #E4C363;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+.preview-brand img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+.preview-breadcrumb {
+    color: #99721C;
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 25px;
+}
+
+.preview-article > h1 {
+    color: #7A1C1C;
+    font-family: Georgia, serif;
+    font-size: 36px;
+    line-height: 1.35;
+    margin: 16px 0;
+}
+
+.preview-meta {
+    color: #78716C;
+    font-size: 13px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #ded5c3;
+}
+
+.preview-summary {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.7;
+    color: #44403c;
+}
+
+.preview-cover {
+    display: block;
+    max-width: 100%;
+    width: 100%;
+    max-height: 550px;
+    object-fit: contain;
+    border-radius: 8px;
+    margin: 24px auto;
+}
+
+#public-article-content {
+    font-size: 17px;
+    line-height: 1.85;
+    overflow-wrap: anywhere;
+}
+
+#public-article-content p {
+    margin: 0 0 16px;
+}
+
+#public-article-content h1,
+#public-article-content h2,
+#public-article-content h3 {
+    color: #7A1C1C;
+    line-height: 1.4;
+}
+
+#public-article-content h1 {
+    font-size: 28px;
+}
+
+#public-article-content h2 {
+    font-size: 23px;
+}
+
+#public-article-content h3 {
+    font-size: 20px;
+}
+
+#public-article-content img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 20px auto;
+    border-radius: 8px;
+}
+
+img[width="25%"] { width: 25%; }
+img[width="50%"] { width: 50%; }
+img[width="75%"] { width: 75%; }
+img[width="100%"] { width: 100%; }
+
+#public-article-content img[data-image-align="left"] {
+    margin-left: 0;
+    margin-right: auto;
+}
+
+#public-article-content img[data-image-align="center"] {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#public-article-content img[data-image-align="right"] {
+    margin-left: auto;
+    margin-right: 0;
+}
+
+.article-image-caption {
+    display: block;
+    font-size: 14px;
+    color: #78716C;
+    font-style: italic;
+    text-align: center;
+    margin-top: -12px;
+    margin-bottom: 20px;
+}
+
+.ql-align-center { text-align: center; }
+.ql-align-right { text-align: right; }
+.ql-align-justify { text-align: justify; }
+
+blockquote {
+    border-left: 4px solid #C59B27;
+    background: #FAF7F2;
+    margin: 20px 0;
+    padding: 15px 20px;
+    font-style: italic;
+}
+
+a {
+    color: #7A1C1C;
+}
+
+.article-youtube,
+.article-audio,
+.article-pdf {
+    padding: 16px;
+    margin: 24px 0;
+    background: #FAF7F2;
+    border: 1px solid #ded5c3;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.article-media-title {
+    font-weight: 700;
+    color: #7A1C1C;
+}
+
+.article-media-label {
+    font-size: 13px;
+    color: #78716C;
+}
+
+.article-youtube iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 8px;
+}
+
+.article-audio audio {
+    width: 100%;
+    max-width: 100%;
+}
+
+.article-pdf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.article-pdf-actions a {
+    padding: 10px 14px;
+    background: #7A1C1C;
+    color: #ffffff;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+@media (max-width: 767px) {
+
+    .preview-article {
+        padding: 15px;
+    }
+
+    .preview-brand {
+        font-size: 12px;
+        padding: 12px;
+    }
+
+    .preview-brand img {
+        width: 38px;
+        height: 38px;
+    }
+
+    .preview-article > h1 {
+        font-size: 26px;
+    }
+
+    .preview-summary {
+        font-size: 16px;
+    }
+
+    #public-article-content {
+        font-size: 16px;
+        line-height: 1.75;
+    }
+
+    .article-image-caption {
+        font-size: 12px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+${html}
+
+</body>
+</html>`;
+}
+
+// DON NOI DUNG KHI DONG XEM TRUOC
+
+document.addEventListener('DOMContentLoaded', () => {
+
+    const dialog = document.getElementById(
+        'article-preview-dialog'
+    );
+
+    if (!dialog) return;
+
+    dialog.addEventListener('close', () => {
+
+        const frame = document.getElementById(
+            'article-preview-frame'
+        );
+
+        frame.srcdoc = '';
+
+    });
+
+});
+
 function initArticleEditor() {
 
     if (articleQuill) return articleQuill;
@@ -6579,6 +7242,20 @@ document.getElementById('article-editor-dialog')
                     Hủy
                 </button>
 
+<!-- NUT XEM TRUOC BAI VIET -->
+
+<button type="button"
+    id="article-preview-btn"
+    onclick="previewCmsArticle()"
+    class="border border-gold text-crimson
+    bg-parchment rounded-xl px-5 py-3
+    font-bold text-sm">
+
+    <i class="fa-solid fa-eye mr-2"></i>
+    Xem trước
+
+</button>
+
                 <button type="submit"
                     id="article-save-btn"
                     class="px-6 py-3 bg-crimson text-white font-bold rounded-xl">
@@ -6650,6 +7327,95 @@ document.getElementById('article-editor-dialog')
             </button>
 
         </div>
+
+    </div>
+
+</dialog>
+
+<!-- ==================================
+     CUA SO XEM TRUOC BAI VIET CMS
+     ================================== -->
+
+<dialog id="article-preview-dialog">
+
+    <div class="article-preview-toolbar">
+
+        <h3>
+            <i class="fa-solid fa-eye mr-2"></i>
+            Xem trước bài viết
+        </h3>
+
+        <button type="button"
+            onclick="closeArticlePreview()"
+            aria-label="Đóng xem trước">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+    </div>
+
+    <!-- CHON KICH THUOC MAN HINH -->
+
+    <div class="article-preview-devices">
+
+        <button type="button"
+            onclick="setArticlePreviewDevice('desktop')"
+            data-preview-device="desktop">
+
+            <i class="fa-solid fa-desktop"></i>
+            Máy tính
+
+        </button>
+
+        <button type="button"
+            onclick="setArticlePreviewDevice('tablet')"
+            data-preview-device="tablet">
+
+            <i class="fa-solid fa-tablet-screen-button"></i>
+            Máy tính bảng
+
+        </button>
+
+        <button type="button"
+            onclick="setArticlePreviewDevice('mobile')"
+            data-preview-device="mobile">
+
+            <i class="fa-solid fa-mobile-screen-button"></i>
+            Điện thoại
+
+        </button>
+
+    </div>
+
+    <p class="article-preview-notice">
+        Bản xem trước — Chưa xuất bản
+    </p>
+
+    <!-- KHUNG HIEN THI -->
+
+    <div class="article-preview-stage">
+
+        <iframe
+            id="article-preview-frame"
+            title="Xem trước nội dung bài viết"
+            sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads"
+            referrerpolicy="strict-origin-when-cross-origin">
+        </iframe>
+
+    </div>
+
+    <!-- CAC NUT THAO TAC -->
+
+    <div class="article-preview-footer">
+
+        <button type="button"
+            onclick="closeArticlePreview()">
+
+            <i class="fa-solid fa-pen mr-2"></i>
+            Quay lại chỉnh sửa
+
+        </button>
 
     </div>
 
