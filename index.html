@@ -2377,6 +2377,86 @@ if (article.content_html) {
 }
 
 
+// =====================================
+// TAI DANH SACH BAI VIET CMS
+// =====================================
+
+async function loadCmsArticles() {
+
+    const loadVersion = ++cmsArticleLoadVersion;
+
+    const list = document.getElementById(
+        'cms-article-list'
+    );
+
+    if (!list) return;
+
+    list.textContent = 'Đang tải danh sách bài viết...';
+
+    try {
+
+        await requireCmsAdmin();
+
+        const articles = [];
+
+        const pageSize = 100;
+
+        let from = 0;
+
+        while (true) {
+
+            const { data, error } =
+                await supabaseClient
+                    .from('articles')
+                    .select('*')
+                    .order('created_at', {
+                        ascending: false
+                    })
+                    .order('id', {
+                        ascending: true
+                    })
+                    .range(from, from + pageSize - 1);
+
+            if (error) throw error;
+
+            if (
+                loadVersion !== cmsArticleLoadVersion ||
+                !isAdminMode
+            ) return;
+
+            articles.push(...(data || []));
+
+            if (!data || data.length < pageSize) {
+                break;
+            }
+
+            from += pageSize;
+        }
+
+        if (
+            loadVersion !== cmsArticleLoadVersion ||
+            !isAdminMode
+        ) return;
+
+        cmsArticles = articles;
+
+        renderCmsArticles();
+
+    } catch (error) {
+
+        if (
+            loadVersion !== cmsArticleLoadVersion ||
+            !isAdminMode
+        ) return;
+
+        console.error('Loi tai bai viet CMS:', error);
+
+        list.textContent =
+            'Không thể tải bài viết: ' + error.message;
+
+    }
+}
+
 // HIEN THI DANH SACH
 
 function renderCmsArticles() {
