@@ -1465,6 +1465,134 @@ body:has(#tts-player-bar:not(.hidden)) {
     }
 }
 
+/* ==================================
+   CMS - QUAN LY CAC THANH TU DAO
+   ================================== */
+
+.martyr-progress-track {
+    height: 10px;
+    background: #e5dfd4;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#martyr-progress-bar {
+    width: 0%;
+    height: 100%;
+    background: #C59B27;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.cms-martyr-card {
+    padding: 14px;
+    background: #ffffff;
+    border: 1px solid #ded5c3;
+    border-radius: 12px;
+}
+
+.cms-martyr-main {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.cms-martyr-avatar {
+    flex-shrink: 0;
+    width: 76px;
+    height: 96px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #FAF7F2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cms-martyr-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.cms-martyr-avatar i {
+    color: #C59B27;
+    font-size: 30px;
+}
+
+.cms-martyr-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.cms-martyr-name {
+    color: #7A1C1C;
+    font-weight: 700;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+.cms-martyr-meta {
+    color: #78716C;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.cms-martyr-checklist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #eee7dc;
+}
+
+.martyr-field-done,
+.martyr-field-missing {
+    font-size: 11px;
+    padding: 5px 9px;
+    border-radius: 20px;
+}
+
+.martyr-field-done {
+    color: #166534;
+    background: #DCFCE7;
+}
+
+.martyr-field-missing {
+    color: #92400E;
+    background: #FEF3C7;
+}
+
+.cms-martyr-edit {
+    padding: 10px;
+    color: #7A1C1C;
+    border: 1px solid #ded5c3;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+#cms-martyrs button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 767px) {
+
+    .cms-martyr-card {
+        padding: 10px;
+    }
+
+    .cms-martyr-avatar {
+        width: 60px;
+        height: 80px;
+    }
+
+    .cms-martyr-name {
+        font-size: 14px;
+    }
+}
+
   </style>
  
 <!-- SUPABASE CONNECTION -->
@@ -2823,6 +2951,198 @@ body:has(#tts-player-bar:not(.hidden)) {
     </div>
 
 </div>
+
+<!-- ==================================
+     CMS - QUAN LY CAC THANH TU DAO
+     ================================== -->
+
+<section id="cms-martyrs"
+    class="bg-white border border-parchment-border
+    rounded-2xl p-5 space-y-5">
+
+    <div>
+
+        <h2 class="font-display text-2xl
+            font-bold text-crimson">
+
+            <i class="fa-solid fa-cross mr-2"></i>
+            Quản lý hạnh các thánh
+
+        </h2>
+
+        <p class="text-sm text-gray-500 mt-2">
+            Quản lý hồ sơ 117 Thánh Tử đạo Việt Nam.
+        </p>
+
+    </div>
+
+    <!-- THONG KE -->
+
+    <div class="grid grid-cols-3 gap-2">
+
+        <div class="media-stat-card">
+            <i class="fa-solid fa-users"></i>
+            <strong id="martyr-count-total">0</strong>
+            <span>Tổng hồ sơ</span>
+        </div>
+
+        <div class="media-stat-card">
+            <i class="fa-solid fa-globe"></i>
+            <strong id="martyr-count-published">0</strong>
+            <span>Xuất bản</span>
+        </div>
+
+        <div class="media-stat-card">
+            <i class="fa-solid fa-shield-halved"></i>
+            <strong id="martyr-count-verified">0</strong>
+            <span>Xác minh</span>
+        </div>
+
+        <div class="media-stat-card">
+            <i class="fa-solid fa-image"></i>
+            <strong id="martyr-count-images">0</strong>
+            <span>Có chân dung</span>
+        </div>
+
+        <div class="media-stat-card">
+            <i class="fa-solid fa-video"></i>
+            <strong id="martyr-count-videos">0</strong>
+            <span>Có video</span>
+        </div>
+
+        <div class="media-stat-card">
+            <i class="fa-solid fa-book"></i>
+            <strong id="martyr-count-biography">0</strong>
+            <span>Có tiểu sử</span>
+        </div>
+
+    </div>
+
+    <!-- TIEN DO HOAN THIEN -->
+
+    <div class="bg-parchment rounded-xl p-4">
+
+        <div class="flex justify-between mb-2">
+
+            <span class="text-sm font-bold">
+                Tiến độ hồ sơ đủ nội dung
+            </span>
+
+            <strong id="martyr-progress-text"
+                class="text-crimson">0%</strong>
+
+        </div>
+
+        <div class="martyr-progress-track">
+
+            <div id="martyr-progress-bar"></div>
+
+        </div>
+
+    </div>
+
+    <!-- THANH CONG CU -->
+
+    <div class="flex flex-wrap gap-2">
+
+        <button type="button"
+            id="martyr-add-btn"
+            disabled
+            class="bg-crimson text-white
+            rounded-xl px-4 py-3 font-bold text-sm">
+
+            <i class="fa-solid fa-plus mr-1"></i>
+            Thêm hồ sơ
+
+        </button>
+
+        <button type="button"
+            id="martyr-import-btn"
+            disabled
+            class="bg-gold rounded-xl
+            px-4 py-3 font-bold text-sm">
+
+            <i class="fa-solid fa-file-import mr-1"></i>
+            Nhập dữ liệu
+
+        </button>
+
+        <button type="button"
+            onclick="loadCmsMartyrs()"
+            class="border rounded-xl
+            px-4 py-3 font-bold text-sm">
+
+            <i class="fa-solid fa-rotate mr-1"></i>
+            Làm mới
+
+        </button>
+
+    </div>
+
+    <!-- TIM KIEM -->
+
+    <input type="search"
+        id="cms-martyr-search"
+        oninput="renderCmsMartyrs()"
+        placeholder="Tìm tên thánh, quê quán..."
+        class="w-full border rounded-xl p-3">
+
+    <!-- LOC BAC SONG -->
+
+    <select id="cms-martyr-role"
+        onchange="renderCmsMartyrs()"
+        class="w-full border rounded-xl p-3">
+
+        <option value="all">Tất cả bậc sống</option>
+        <option value="Giám mục">Giám mục</option>
+        <option value="Linh mục">Linh mục</option>
+        <option value="Tu sĩ">Tu sĩ</option>
+        <option value="Thầy giảng">Thầy giảng</option>
+        <option value="Chủng sinh">Chủng sinh</option>
+        <option value="Giáo dân">Giáo dân</option>
+
+    </select>
+
+    <!-- LOC CHAT LUONG HO SO -->
+
+    <select id="cms-martyr-filter"
+        onchange="renderCmsMartyrs()"
+        class="w-full border rounded-xl p-3">
+
+        <option value="all">Tất cả hồ sơ</option>
+        <option value="draft">Bản nháp</option>
+        <option value="review">Chờ duyệt</option>
+        <option value="published">Đã xuất bản</option>
+        <option value="missing-image">Thiếu chân dung</option>
+        <option value="missing-video">Thiếu video</option>
+        <option value="missing-bio">Thiếu tiểu sử</option>
+        <option value="missing-feast">Thiếu ngày kính</option>
+        <option value="missing-death">Thiếu ngày tử đạo</option>
+        <option value="missing-audio">Thiếu bản đọc</option>
+        <option value="unverified">Chưa xác minh</option>
+
+    </select>
+
+    <p id="cms-martyr-status"
+        role="status"
+        class="text-sm text-gray-500">
+    </p>
+
+    <div id="cms-martyr-list"
+        class="space-y-3">
+    </div>
+
+    <button type="button"
+        id="cms-martyr-more"
+        onclick="showMoreCmsMartyrs()"
+        class="hidden w-full border border-gold
+        text-crimson font-bold rounded-xl p-3">
+
+        Xem thêm hồ sơ
+
+    </button>
+
+</section>
 
 <!-- ==================================
      CMS - THU VIEN TRUYEN THONG
@@ -8066,6 +8386,579 @@ document.addEventListener('DOMContentLoaded', () => {
 
 });
 
+// =====================================
+// CMS - QUAN LY CAC THANH TU DAO
+// =====================================
+
+let cmsMartyrs = [];
+let cmsMartyrLoadVersion = 0;
+let cmsMartyrVisibleCount = 15;
+
+// KIEM TRA TRUONG DU LIEU
+
+function hasMartyrValue(value) {
+
+    return value !== null &&
+        value !== undefined &&
+        String(value).trim() !== '';
+
+}
+
+function hasMartyrBiography(item) {
+
+    return hasMartyrValue(item.biography) ||
+        hasMartyrValue(item.biography_html);
+
+}
+
+function hasMartyrFeast(item) {
+
+    return Number.isInteger(item.feast_month) &&
+        item.feast_month >= 1 &&
+        item.feast_month <= 12 &&
+        Number.isInteger(item.feast_day_number) &&
+        item.feast_day_number >= 1 &&
+        item.feast_day_number <= 31;
+
+}
+
+function getMartyrCompletion(item) {
+
+    return [
+
+        hasMartyrValue(item.image_url),
+
+        hasMartyrValue(item.video_url),
+
+        hasMartyrBiography(item),
+
+        hasMartyrFeast(item),
+
+        hasMartyrValue(item.death_date),
+
+        hasMartyrValue(item.audio_url),
+
+        hasMartyrValue(item.prayer),
+
+        hasMartyrValue(item.source_url)
+
+    ];
+
+}
+
+// TAI DANH SACH TU SUPABASE
+
+async function loadCmsMartyrs() {
+
+    if (!isAdminMode) return;
+
+    const version = ++cmsMartyrLoadVersion;
+
+    const status = document.getElementById(
+        'cms-martyr-status'
+    );
+
+    const list = document.getElementById(
+        'cms-martyr-list'
+    );
+
+    if (!status || !list) return;
+
+    status.textContent = 'Đang tải hồ sơ...';
+
+    list.replaceChildren();
+
+    try {
+
+        await requireCmsAdmin();
+
+        const items = [];
+        const pageSize = 100;
+        let from = 0;
+
+        while (true) {
+
+            const { data, error } =
+                await supabaseClient
+                    .from('martyrs')
+                    .select('*')
+                    .order('name', {
+                        ascending: true
+                    })
+                    .order('id', {
+                        ascending: true
+                    })
+                    .range(
+                        from,
+                        from + pageSize - 1
+                    );
+
+            if (error) throw error;
+
+            if (
+                !isAdminMode ||
+                version !== cmsMartyrLoadVersion
+            ) return;
+
+            items.push(...(data || []));
+
+            if (!data || data.length < pageSize) {
+                break;
+            }
+
+            from += pageSize;
+
+        }
+
+        cmsMartyrs = items;
+
+        cmsMartyrVisibleCount = 15;
+
+        updateCmsMartyrStats();
+
+        renderCmsMartyrs();
+
+    } catch (error) {
+
+        if (
+            !isAdminMode ||
+            version !== cmsMartyrLoadVersion
+        ) return;
+
+        cmsMartyrs = [];
+
+        updateCmsMartyrStats();
+
+        list.replaceChildren();
+
+        status.textContent =
+            'Không thể tải hồ sơ: ' + error.message;
+
+        console.error(error);
+
+    }
+}
+
+// THONG KE HO SO
+
+function updateCmsMartyrStats() {
+
+    const stats = {
+
+        'martyr-count-total':
+            cmsMartyrs.length,
+
+        'martyr-count-published':
+            cmsMartyrs.filter(
+                m => m.status === 'published'
+            ).length,
+
+        'martyr-count-verified':
+            cmsMartyrs.filter(
+                m => m.is_verified === true
+            ).length,
+
+        'martyr-count-images':
+            cmsMartyrs.filter(
+                m => hasMartyrValue(m.image_url)
+            ).length,
+
+        'martyr-count-videos':
+            cmsMartyrs.filter(
+                m => hasMartyrValue(m.video_url)
+            ).length,
+
+        'martyr-count-biography':
+            cmsMartyrs.filter(
+                hasMartyrBiography
+            ).length
+
+    };
+
+    Object.entries(stats).forEach(([id, value]) => {
+
+        const element = document.getElementById(id);
+
+        if (element) {
+            element.textContent = value;
+        }
+
+    });
+
+    const completed = cmsMartyrs.filter(item =>
+
+        getMartyrCompletion(item).every(Boolean)
+
+    ).length;
+
+    const percent = Math.min(
+        100,
+        Math.round(completed / 117 * 100)
+    );
+
+    document.getElementById(
+        'martyr-progress-text'
+    ).textContent = percent + '%';
+
+    document.getElementById(
+        'martyr-progress-bar'
+    ).style.width = percent + '%';
+
+}
+
+// CHUAN HOA TIM KIEM TIENG VIET
+
+function normalizeMartyrText(value) {
+
+    return String(value || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .trim();
+
+}
+
+// LOC DANH SACH HO SO
+
+function getFilteredCmsMartyrs() {
+
+    const keyword = normalizeMartyrText(
+
+        document.getElementById(
+            'cms-martyr-search'
+        ).value
+
+    );
+
+    const role = document.getElementById(
+        'cms-martyr-role'
+    ).value;
+
+    const filter = document.getElementById(
+        'cms-martyr-filter'
+    ).value;
+
+    return cmsMartyrs.filter(item => {
+
+        const text = normalizeMartyrText([
+
+            item.name,
+            item.saint_name,
+            item.other_names,
+            item.birthplace,
+            item.role,
+            item.diocese,
+            item.nationality
+
+        ].join(' '));
+
+        if (!text.includes(keyword)) {
+            return false;
+        }
+
+        if (
+            role !== 'all' &&
+            item.role !== role
+        ) return false;
+
+        switch (filter) {
+
+            case 'draft':
+            case 'review':
+            case 'published':
+                return item.status === filter;
+
+            case 'missing-image':
+                return !hasMartyrValue(
+                    item.image_url
+                );
+
+            case 'missing-video':
+                return !hasMartyrValue(
+                    item.video_url
+                );
+
+            case 'missing-bio':
+                return !hasMartyrBiography(item);
+
+            case 'missing-feast':
+                return !hasMartyrFeast(item);
+
+            case 'missing-death':
+                return !hasMartyrValue(
+                    item.death_date
+                );
+
+            case 'missing-audio':
+                return !hasMartyrValue(
+                    item.audio_url
+                );
+
+            case 'unverified':
+                return item.is_verified !== true;
+
+            default:
+                return true;
+
+        }
+
+    });
+
+}
+
+// HIEN THI DANH SACH
+
+function renderCmsMartyrs() {
+
+    if (!isAdminMode) return;
+
+    const items = getFilteredCmsMartyrs();
+
+    const list = document.getElementById(
+        'cms-martyr-list'
+    );
+
+    const status = document.getElementById(
+        'cms-martyr-status'
+    );
+
+    const more = document.getElementById(
+        'cms-martyr-more'
+    );
+
+    list.replaceChildren();
+
+    status.textContent =
+        'Tìm thấy ' + items.length + ' hồ sơ.';
+
+    if (!items.length) {
+
+        list.textContent =
+            'Không tìm thấy hồ sơ phù hợp.';
+
+    } else {
+
+        items.slice(
+            0,
+            cmsMartyrVisibleCount
+        ).forEach(item => {
+
+            list.append(
+                createCmsMartyrCard(item)
+            );
+
+        });
+
+    }
+
+    more.classList.toggle(
+        'hidden',
+        items.length <= cmsMartyrVisibleCount
+    );
+
+}
+
+// XEM THEM HO SO
+
+function showMoreCmsMartyrs() {
+
+    cmsMartyrVisibleCount += 15;
+
+    renderCmsMartyrs();
+
+}
+
+// =====================================
+// HIEN THI THE HO SO CAC THANH
+// =====================================
+
+function createCmsMartyrCard(item) {
+
+    const card = document.createElement('article');
+
+    card.className = 'cms-martyr-card';
+
+    const main = document.createElement('div');
+
+    main.className = 'cms-martyr-main';
+
+    // CHAN DUNG
+
+    const avatar = document.createElement('div');
+
+    avatar.className = 'cms-martyr-avatar';
+
+    function showPlaceholder() {
+
+        const icon = document.createElement('i');
+
+        icon.className = 'fa-solid fa-image';
+
+        avatar.replaceChildren(icon);
+
+    }
+
+    const imageUrl = getLibrarySafeUrl(
+        item.image_url
+    );
+
+    if (imageUrl) {
+
+        const image = document.createElement('img');
+
+        image.src = imageUrl;
+
+        image.alt = item.image_alt ||
+            item.name || '';
+
+        image.loading = 'lazy';
+
+        image.onerror = showPlaceholder;
+
+        avatar.append(image);
+
+    } else {
+
+        showPlaceholder();
+
+    }
+
+    // THONG TIN VI THANH
+
+    const info = document.createElement('div');
+
+    info.className = 'cms-martyr-info';
+
+    const name = document.createElement('h4');
+
+    name.className = 'cms-martyr-name';
+
+    name.textContent =
+        'Thánh ' + (item.name || '');
+
+    const meta = document.createElement('p');
+
+    meta.className = 'cms-martyr-meta';
+
+    const years = [
+        item.birth_year || '?',
+        item.death_year || '?'
+    ].join(' – ');
+
+    meta.textContent = [
+
+        item.role || 'Chưa cập nhật bậc sống',
+
+        years,
+
+        item.birthplace || ''
+
+    ].filter(Boolean).join(' · ');
+
+    const feast = document.createElement('p');
+
+    feast.className = 'cms-martyr-meta';
+
+    feast.textContent = hasMartyrFeast(item)
+
+        ? 'Ngày kính: ' +
+            item.feast_day_number + '/' +
+            item.feast_month
+
+        : 'Chưa cập nhật ngày kính';
+
+    const state = document.createElement('p');
+
+    state.className =
+        'text-xs font-bold text-crimson mt-1';
+
+    const labels = {
+
+        draft: 'Bản nháp',
+
+        review: 'Chờ duyệt',
+
+        published: 'Đã xuất bản'
+
+    };
+
+    state.textContent =
+        (labels[item.status] || 'Chưa xác định') +
+        ' · ' +
+        (item.is_verified
+            ? 'Đã xác minh'
+            : 'Chưa xác minh');
+
+    info.append(
+        name,
+        meta,
+        feast,
+        state
+    );
+
+    // NUT CHINH SUA
+
+    const edit = document.createElement('button');
+
+    edit.type = 'button';
+
+    edit.className = 'cms-martyr-edit';
+
+    edit.textContent = 'Chỉnh sửa';
+
+    // TAM KHOA DEN KHI CO TRINH BIEN TAP
+
+    edit.disabled = true;
+
+    main.append(avatar, info, edit);
+
+    // KIEM TRA CHAT LUONG HO SO
+
+    const checklist = document.createElement('div');
+
+    checklist.className = 'cms-martyr-checklist';
+
+    const fields = [
+
+        'Chân dung',
+        'Video',
+        'Tiểu sử',
+        'Ngày kính',
+        'Ngày tử đạo',
+        'Bản đọc',
+        'Lời nguyện',
+        'Nguồn sử liệu'
+
+    ];
+
+    const values = getMartyrCompletion(item);
+
+    fields.forEach((label, index) => {
+
+        const badge = document.createElement('span');
+
+        const done = values[index];
+
+        badge.className = done
+
+            ? 'martyr-field-done'
+
+            : 'martyr-field-missing';
+
+        badge.textContent =
+            (done ? '✓ ' : '○ ') + label;
+
+        checklist.append(badge);
+
+    });
+
+    card.append(main, checklist);
+
+    return card;
+
+}
+
 function initArticleEditor() {
 
     if (articleQuill) return articleQuill;
@@ -8681,6 +9574,7 @@ async function toggleAppMode() {
         renderAdminData();
         loadCmsArticles();
         loadMediaLibrary();
+        loadCmsMartyrs();
         showToast('Đã chuyển sang Bảng Điều Khiển Ban Quản Trị (Mục 12–19)', 'info');
       } else {
         cmsArticleLoadVersion++;
@@ -8689,6 +9583,27 @@ cmsArticles = [];
 mediaLibraryLoadVersion++;
 
 mediaLibraryItems = [];
+
+cmsMartyrLoadVersion++;
+
+cmsMartyrs = [];
+
+cmsMartyrVisibleCount = 15;
+
+document.getElementById(
+    'cms-martyr-list'
+)?.replaceChildren();
+
+updateCmsMartyrStats();
+
+document.getElementById(
+    'cms-martyr-status'
+).textContent = '';
+
+document.getElementById(
+    'cms-martyr-more'
+).classList.add('hidden');
+
 
 document.getElementById(
     'media-library-grid'
