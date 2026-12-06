@@ -1,0 +1,2156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đền Thánh Quốc Gia Sở Kiện | Trung Tâm Hành Hương Các Thánh Tử Đạo Việt Nam</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display, Noto Serif & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crimson: {
+              DEFAULT: '#7A1C1C',
+              dark: '#571111',
+              light: '#9B2929',
+              soft: '#F9EFEF'
+            },
+            gold: {
+              DEFAULT: '#C59B27',
+              dark: '#9E7914',
+              light: '#E3C365',
+              soft: '#FBF7EA'
+            },
+            parchment: {
+              DEFAULT: '#FAF7F2',
+              dark: '#F1ECE1',
+              border: '#E4DCCB'
+            },
+            ink: {
+              DEFAULT: '#1F1A17',
+              muted: '#5C524B'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', '"Noto Serif"', 'serif'],
+            bodySerif: ['"Noto Serif"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #1F1A17;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      scroll-behavior: smooth;
+    }
+    .font-display {
+      font-family: 'Playfair Display', 'Noto Serif', serif;
+    }
+    .gothic-pattern {
+      background-image: radial-gradient(#C59B27 0.75px, transparent 0.75px), radial-gradient(#7A1C1C 0.5px, #FAF7F2 0.5px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, rgba(65, 12, 12, 0.94) 0%, rgba(122, 28, 28, 0.88) 55%, rgba(44, 24, 16, 0.95) 100%);
+    }
+    .card-sacred {
+      background: #FFFFFF;
+      border: 1px solid #E4DCCB;
+      transition: all 0.25s ease;
+    }
+    .card-sacred:hover {
+      border-color: #C59B27;
+      box-shadow: 0 12px 28px -8px rgba(122, 28, 28, 0.12);
+      transform: translateY(-2px);
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1ECE1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C59B27;
+      border-radius: 9999px;
+    }
+    .audio-wave span {
+      display: inline-block;
+      width: 3px;
+      height: 12px;
+      background-color: #C59B27;
+      margin: 0 1.5px;
+      border-radius: 2px;
+      animation: wave 1s infinite ease-in-out;
+    }
+    .audio-wave span:nth-child(2) { animation-delay: 0.15s; }
+    .audio-wave span:nth-child(3) { animation-delay: 0.3s; }
+    .audio-wave span:nth-child(4) { animation-delay: 0.45s; }
+    @keyframes wave {
+      0%, 100% { height: 6px; }
+      50% { height: 18px; }
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+  <!-- ==================== TOP UTILITY BAR (MỤC 20 & 21 + CHUYỂN CHẾ ĐỘ CMS) ==================== -->
+  <div class="bg-crimson-dark text-parchment text-xs border-b border-gold/30 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+      <!-- Left: Sacred Motto & Status -->
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1.5 text-gold-light font-medium">
+          <i class="fa-solid fa-cross"></i>
+          <span class="hidden sm:inline" data-i18n="shrine_subtitle">Tiểu Vương Cung Thánh Đường Sở Kiện · TGP Hà Nội</span>
+          <span class="sm:hidden">Đền Thánh Sở Kiện</span>
+        </span>
+        <span class="hidden lg:inline-block text-parchment/40">|</span>
+        <span class="hidden lg:inline-flex items-center gap-1.5 text-parchment/80">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="liturgical-season-badge">Mùa Vọng · Năm Phụng Vụ</span>
+        </span>
+      </div>
+
+      <!-- Right: Search, 9 Languages Selector, Visitor/Admin Switch -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Quick Search Trigger (Mục 21) -->
+        <button onclick="openSearchModal()" class="flex items-center gap-1.5 bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-lg transition text-parchment" title="Tìm kiếm nhanh (Ctrl+K)">
+          <i class="fa-solid fa-magnifying-glass text-gold-light"></i>
+          <span class="hidden md:inline" data-i18n="search_btn">Tìm kiếm</span>
+        </button>
+
+        <!-- 9 Languages Selector (Mục 20) -->
+        <div class="relative">
+          <label for="lang-select" class="sr-only">Chọn ngôn ngữ</label>
+          <div class="flex items-center bg-white/10 hover:bg-white/20 rounded-lg px-2 py-1 border border-gold/30">
+            <i class="fa-solid fa-globe text-gold-light mr-1.5"></i>
+            <select id="lang-select" onchange="changeLanguage(this.value)" class="bg-transparent text-parchment font-medium focus:outline-none cursor-pointer pr-1">
+              <option value="vi" class="text-ink">Tiếng Việt (VI)</option>
+              <option value="en" class="text-ink">English (EN)</option>
+              <option value="fr" class="text-ink">Français (FR)</option>
+              <option value="it" class="text-ink">Italiano (IT)</option>
+              <option value="es" class="text-ink">Español (ES)</option>
+              <option value="de" class="text-ink">Deutsch (DE)</option>
+              <option value="pt" class="text-ink">Português (PT)</option>
+              <option value="la" class="text-ink">Latina (LA)</option>
+              <option value="pl" class="text-ink">Polski (PL)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Mode Switcher: Visitor (1-11) vs Admin CMS (12-19) -->
+        <button id="mode-switch-btn" onclick="toggleAppMode()" class="flex items-center gap-1.5 bg-gold hover:bg-gold-light text-ink font-bold px-3 py-1 rounded-lg shadow transition">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span id="mode-switch-label">Ban Quản Trị (Mục 12–19)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Language & System Toast Notification -->
+  <div id="toast-container" class="fixed top-14 right-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- ========================================================================================= -->
+  <!--                                 VISITOR MODE (MỤC 1 - 11)                                 -->
+  <!-- ========================================================================================= -->
+  <div id="visitor-app" class="flex-1 flex flex-col">
+
+    <!-- MAIN HEADER & NAVIGATION (MỤC 1-11) -->
+    <header class="bg-parchment/95 backdrop-blur-md border-b border-parchment-border sticky top-[41px] z-40 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex items-center justify-between h-16 sm:h-20">
+          <!-- Emblem & Brand -->
+          <a href="#home" onclick="navigateVisitor('home')" class="flex items-center gap-3 group">
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-crimson flex items-center justify-center text-gold border-2 border-gold shadow-md group-hover:scale-105 transition">
+              <!-- Basilica & Cross SVG Emblem -->
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 2v6M9 5h6M6 21V11l6-4 6 4v10M4 21h16M10 21v-5a2 2 0 0 1 4 0v5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-display font-bold text-base sm:text-xl text-crimson tracking-tight leading-tight" data-i18n="site_title">
+                ĐỀN THÁNH QUỐC GIA SỞ KIỆN
+              </div>
+              <div class="text-[11px] sm:text-xs text-ink-muted font-medium" data-i18n="site_tagline">
+                Trung Tâm Hành Hương Các Thánh Tử Đạo Việt Nam
+              </div>
+            </div>
+          </a>
+
+          <!-- Desktop Navigation Links (1-11) -->
+          <nav class="hidden xl:flex items-center gap-1 text-sm font-semibold">
+            <button onclick="navigateVisitor('home')" data-nav="home" class="nav-pill px-3 py-2 rounded-lg bg-crimson text-white" data-i18n="nav_home">Trang chủ</button>
+            <button onclick="navigateVisitor('about')" data-nav="about" class="nav-pill px-3 py-2 rounded-lg text-ink hover:bg-parchment-dark" data-i18n="nav_about">Giới thiệu</button>
+            <button onclick="navigateVisitor('martyrs')" data-nav="martyrs" class="nav-pill px-3 py-2 rounded-lg text-ink hover:bg-parchment-dark flex items-center gap-1.5">
+              <i class="fa-solid fa-crown text-gold text-xs"></i>
+              <span data-i18n="nav_martyrs">Các Thánh Tử đạo</span>
+            </button>
+            <button onclick="navigateVisitor('liturgy')" data-nav="liturgy" class="nav-pill px-3 py-2 rounded-lg text-ink hover:bg-parchment-dark" data-i18n="nav_liturgy">Giờ lễ</button>
+            <button onclick="navigateVisitor('pilgrimage')" data-nav="pilgrimage" class="nav-pill px-3 py-2 rounded-lg text-ink hover:bg-parchment-dark" data-i18n="nav_pilgrimage">Hành hương</button>
+            <button onclick="navigateVisitor('prayer')" data-nav="prayer" class="nav-pill px-3 py-2 rounded-lg text-ink hover:bg-parchment-dark" data-i18n="nav_prayer">Cầu nguyện</button>
+            <button onclick="navigateVisitor('media')" data-nav="media" class="nav-pill px-3 py-2 rounded-lg text-ink hover:bg-parchment-dark" data-i18n="nav_media">Tin tức & Thư viện</button>
+            <button onclick="navigateVisitor('live')" data-nav="live" class="nav-pill px-3 py-2 rounded-lg text-ink hover:bg-parchment-dark flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-red-600 animate-ping"></span>
+              <span data-i18n="nav_live">Trực tuyến</span>
+            </button>
+            <button onclick="navigateVisitor('contact')" data-nav="contact" class="nav-pill px-3 py-2 rounded-lg text-ink hover:bg-parchment-dark" data-i18n="nav_contact">Liên hệ</button>
+          </nav>
+
+          <!-- Mobile Menu Button -->
+          <button onclick="toggleMobileMenu()" class="xl:hidden p-2.5 rounded-xl border border-parchment-border bg-white text-crimson hover:bg-crimson hover:text-white transition" aria-label="Mở trình đơn">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer Navigation -->
+      <div id="mobile-menu" class="hidden xl:hidden bg-white border-t border-parchment-border px-4 py-3 shadow-lg">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm font-semibold">
+          <button onclick="navigateVisitor('home'); toggleMobileMenu()" class="p-2.5 rounded-lg text-left hover:bg-parchment-dark flex items-center gap-2"><i class="fa-solid fa-house text-crimson w-4"></i> Trang chủ (1)</button>
+          <button onclick="navigateVisitor('about'); toggleMobileMenu()" class="p-2.5 rounded-lg text-left hover:bg-parchment-dark flex items-center gap-2"><i class="fa-solid fa-church text-crimson w-4"></i> Giới thiệu (2)</button>
+          <button onclick="navigateVisitor('martyrs'); toggleMobileMenu()" class="p-2.5 rounded-lg text-left bg-crimson-soft text-crimson flex items-center gap-2"><i class="fa-solid fa-crown text-gold w-4"></i> Các Thánh Tử đạo (3)</button>
+          <button onclick="navigateVisitor('liturgy'); toggleMobileMenu()" class="p-2.5 rounded-lg text-left hover:bg-parchment-dark flex items-center gap-2"><i class="fa-solid fa-clock text-crimson w-4"></i> Giờ lễ & Phụng vụ (4)</button>
+          <button onclick="navigateVisitor('pilgrimage'); toggleMobileMenu()" class="p-2.5 rounded-lg text-left hover:bg-parchment-dark flex items-center gap-2"><i class="fa-solid fa-route text-crimson w-4"></i> Hành hương (5)</button>
+          <button onclick="navigateVisitor('prayer'); toggleMobileMenu()" class="p-2.5 rounded-lg text-left hover:bg-parchment-dark flex items-center gap-2"><i class="fa-solid fa-hands-praying text-crimson w-4"></i> Cầu nguyện (6)</button>
+          <button onclick="navigateVisitor('media'); toggleMobileMenu()" class="p-2.5 rounded-lg text-left hover:bg-parchment-dark flex items-center gap-2"><i class="fa-solid fa-newspaper text-crimson w-4"></i> Tin & Thư viện (7-8)</button>
+          <button onclick="navigateVisitor('live'); toggleMobileMenu()" class="p-2.5 rounded-lg text-left hover:bg-parchment-dark flex items-center gap-2"><i class="fa-solid fa-video text-red-600 w-4"></i> Trực tuyến (9)</button>
+          <button onclick="openAIChat(); toggleMobileMenu()" class="p-2.5 rounded-lg text-left hover:bg-parchment-dark flex items-center gap-2"><i class="fa-solid fa-robot text-gold-dark w-4"></i> Trợ lý AI (10)</button>
+          <button onclick="navigateVisitor('contact'); toggleMobileMenu()" class="p-2.5 rounded-lg text-left hover:bg-parchment-dark flex items-center gap-2"><i class="fa-solid fa-phone text-crimson w-4"></i> Liên hệ (11)</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== GLOBAL TEXT-TO-SPEECH AUDIO BAR (PHẦN B: GIỌNG NÓI) ==================== -->
+    <div id="tts-player-bar" class="hidden bg-ink text-parchment border-b-2 border-gold sticky top-[105px] sm:top-[121px] z-30 shadow-xl transition-all">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row items-center justify-between gap-3">
+        <!-- Info & Wave -->
+        <div class="flex items-center gap-3 w-full md:w-auto">
+          <div id="tts-wave" class="audio-wave flex items-center justify-center w-9 h-9 rounded-lg bg-crimson border border-gold/50 shrink-0">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] uppercase tracking-wider px-2 py-0.5 rounded bg-gold text-ink font-bold">Đọc bài viết</span>
+              <span id="tts-lang-tag" class="text-xs text-gold-light font-medium">Tiếng Việt</span>
+            </div>
+            <p id="tts-title" class="font-serif font-semibold text-sm sm:text-base truncate text-white mt-0.5">Đang chuẩn bị nội dung...</p>
+          </div>
+        </div>
+
+        <!-- Controls: Play/Pause, Stop, Speed, Close -->
+        <div class="flex flex-wrap items-center justify-between md:justify-end gap-2 sm:gap-3 w-full md:w-auto">
+          <div class="flex items-center gap-1.5">
+            <button id="tts-play-pause-btn" onclick="toggleTTSPlayPause()" class="px-3.5 py-1.5 rounded-lg bg-gold hover:bg-gold-light text-ink font-bold text-xs sm:text-sm flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-pause"></i> <span>Tạm dừng</span>
+            </button>
+            <button onclick="stopTTS()" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-stop"></i> <span>Dừng</span>
+            </button>
+          </div>
+
+          <!-- Speed Selector -->
+          <div class="flex items-center gap-1.5 bg-white/10 px-2.5 py-1 rounded-lg text-xs">
+            <span class="text-parchment/70">Tốc độ:</span>
+            <select id="tts-rate" onchange="updateTTSRate(this.value)" class="bg-transparent text-gold-light font-bold focus:outline-none cursor-pointer">
+              <option value="0.75" class="text-ink">0.75x (Chậm)</option>
+              <option value="1" selected class="text-ink">1.0x (Chuẩn)</option>
+              <option value="1.25" class="text-ink">1.25x (Nhanh)</option>
+              <option value="1.5" class="text-ink">1.5x</option>
+            </select>
+          </div>
+
+          <button onclick="closeTTSBar()" class="p-1.5 text-parchment/70 hover:text-white" title="Đóng trình phát">
+            <i class="fa-solid fa-xmark text-base"></i>
+          </button>
+        </div>
+      </div>
+      <!-- Progress Bar -->
+      <div class="w-full bg-white/10 h-1">
+        <div id="tts-progress-bar" class="bg-gold h-1 transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+    <main class="flex-1">
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: TRANG CHỦ (MỤC 1)                                        -->
+      <!-- =================================================================== -->
+      <section id="sec-home" class="visitor-section space-y-12 pb-16">
+        <!-- Hero Banner -->
+        <div class="relative overflow-hidden border-b-4 border-gold">
+          <!-- Architectural SVG Backdrop -->
+          <div class="absolute inset-0 hero-gradient z-10"></div>
+          <div class="absolute inset-0 opacity-20 z-0 flex items-center justify-center">
+            <svg class="w-full h-full object-cover" viewBox="0 0 1200 500" fill="none">
+              <path d="M600 40 L630 140 L720 140 L650 200 L680 300 L600 240 L520 300 L550 200 L480 140 L570 140 Z" stroke="#C59B27" stroke-width="2"/>
+              <path d="M200 500 V240 Q300 120 400 240 V500 M400 500 V180 Q600 30 800 180 V500 M800 500 V240 Q900 120 1000 240 V500" stroke="#E3C365" stroke-width="2.5"/>
+              <circle cx="600" cy="190" r="55" stroke="#C59B27" stroke-width="2"/>
+            </svg>
+          </div>
+
+          <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20 lg:py-24 text-parchment">
+            <div class="max-w-3xl space-y-5">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold/20 border border-gold/50 text-gold-light text-xs sm:text-sm font-semibold">
+                <i class="fa-solid fa-dove"></i>
+                <span data-i18n="hero_badge">Trung Tâm Hành Hương Quốc Gia · Kiện Khê, Thanh Liêm, Hà Nam</span>
+              </div>
+
+              <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white" data-i18n="hero_title">
+                Đền Thánh Quốc Gia Sở Kiện
+              </h1>
+
+              <p class="font-bodySerif text-base sm:text-xl text-parchment/90 leading-relaxed" data-i18n="hero_desc">
+                Nơi lưu giữ dấu ấn lịch sử hào hùng của Giáo hội Công giáo Việt Nam, tôn kính Các Thánh Tử đạo Việt Nam và đón tiếp khách hành hương khắp năm châu trong bình an và đức tin.
+              </p>
+
+              <!-- Primary Hero Actions -->
+              <div class="flex flex-wrap gap-3 pt-2">
+                <button onclick="navigateVisitor('martyrs')" class="px-6 py-3.5 rounded-xl bg-gold hover:bg-gold-light text-ink font-bold text-sm sm:text-base shadow-lg flex items-center gap-2.5 transition">
+                  <i class="fa-solid fa-crown"></i>
+                  <span data-i18n="hero_cta_martyrs">Khám phá Hạnh Các Thánh</span>
+                </button>
+                <button onclick="navigateVisitor('pilgrimage')" class="px-6 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold text-sm sm:text-base backdrop-blur-sm flex items-center gap-2.5 transition">
+                  <i class="fa-solid fa-route"></i>
+                  <span data-i18n="hero_cta_pilgrim">Hướng dẫn Hành hương</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 5 Quick Access Shortcuts (Mục 1: Truy cập nhanh) -->
+            <div class="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+              <button onclick="navigateVisitor('martyrs')" class="group bg-white/10 hover:bg-gold hover:text-ink backdrop-blur-md border border-gold/30 rounded-2xl p-4 text-left transition">
+                <div class="w-10 h-10 rounded-xl bg-gold/20 group-hover:bg-ink/10 flex items-center justify-center text-gold-light group-hover:text-ink mb-3">
+                  <i class="fa-solid fa-book-bible text-lg"></i>
+                </div>
+                <div class="font-bold text-sm sm:text-base">Hạnh các thánh</div>
+                <div class="text-xs opacity-80 mt-0.5">Tra cứu & Nghe tiểu sử</div>
+              </button>
+
+              <button onclick="navigateVisitor('liturgy')" class="group bg-white/10 hover:bg-gold hover:text-ink backdrop-blur-md border border-gold/30 rounded-2xl p-4 text-left transition">
+                <div class="w-10 h-10 rounded-xl bg-gold/20 group-hover:bg-ink/10 flex items-center justify-center text-gold-light group-hover:text-ink mb-3">
+                  <i class="fa-solid fa-clock text-lg"></i>
+                </div>
+                <div class="font-bold text-sm sm:text-base">Giờ lễ & Phụng vụ</div>
+                <div class="text-xs opacity-80 mt-0.5">Lịch lễ, giải tội, chầu</div>
+              </button>
+
+              <button onclick="navigateVisitor('pilgrimage')" class="group bg-white/10 hover:bg-gold hover:text-ink backdrop-blur-md border border-gold/30 rounded-2xl p-4 text-left transition">
+                <div class="w-10 h-10 rounded-xl bg-gold/20 group-hover:bg-ink/10 flex items-center justify-center text-gold-light group-hover:text-ink mb-3">
+                  <i class="fa-solid fa-map-location-dot text-lg"></i>
+                </div>
+                <div class="font-bold text-sm sm:text-base">Hành hương & Chỉ đường</div>
+                <div class="text-xs opacity-80 mt-0.5">Đăng ký đoàn & Sơ đồ</div>
+              </button>
+
+              <button onclick="navigateVisitor('live')" class="group bg-white/10 hover:bg-gold hover:text-ink backdrop-blur-md border border-gold/30 rounded-2xl p-4 text-left transition">
+                <div class="w-10 h-10 rounded-xl bg-gold/20 group-hover:bg-ink/10 flex items-center justify-center text-gold-light group-hover:text-ink mb-3">
+                  <i class="fa-solid fa-tower-broadcast text-lg"></i>
+                </div>
+                <div class="font-bold text-sm sm:text-base">Thánh lễ trực tuyến</div>
+                <div class="text-xs opacity-80 mt-0.5">Phát trực tiếp từ Đền Thánh</div>
+              </button>
+
+              <button onclick="openAIChat()" class="col-span-2 sm:col-span-1 group bg-white/10 hover:bg-gold hover:text-ink backdrop-blur-md border border-gold/30 rounded-2xl p-4 text-left transition">
+                <div class="w-10 h-10 rounded-xl bg-gold/20 group-hover:bg-ink/10 flex items-center justify-center text-gold-light group-hover:text-ink mb-3">
+                  <i class="fa-solid fa-sparkles text-lg"></i>
+                </div>
+                <div class="font-bold text-sm sm:text-base">Trợ lý AI Đền Thánh</div>
+                <div class="text-xs opacity-80 mt-0.5">Hỏi đáp 9 ngôn ngữ</div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Important Notice Banner (Mục 1: Thông báo quan trọng) -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+          <div class="bg-gold-soft border-l-4 border-crimson rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-crimson text-gold flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-bell"></i>
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-crimson">Thông báo quan trọng</span>
+                  <span class="text-xs text-ink-muted">· Cập nhật: 06/12/2026</span>
+                </div>
+                <p class="font-semibold text-ink text-sm sm:text-base mt-0.5">
+                  Lịch đón tiếp các đoàn hành hương dịp cuối năm và Tuần Tĩnh Tâm Mùa Vọng tại Tiểu Vương Cung Thánh Đường Sở Kiện.
+                </p>
+              </div>
+            </div>
+            <button onclick="navigateVisitor('liturgy')" class="px-4 py-2 rounded-xl bg-crimson hover:bg-crimson-dark text-white text-xs sm:text-sm font-semibold shrink-0 transition">
+              Xem chi tiết lịch <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Home Grid: Today's Mass, Featured Martyrs & Upcoming Events -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Column 1: Giờ lễ hôm nay -->
+          <div class="card-sacred rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between border-b border-parchment-border pb-4">
+                <h2 class="font-display text-xl font-bold text-crimson flex items-center gap-2">
+                  <i class="fa-solid fa-clock text-gold"></i> Giờ lễ hôm nay
+                </h2>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-crimson-soft text-crimson">Chúa nhật</span>
+              </div>
+              <ul class="mt-4 space-y-3 text-sm">
+                <li class="flex items-center justify-between p-3 rounded-xl bg-parchment">
+                  <div>
+                    <div class="font-bold text-ink">05:30 · Thánh lễ Sáng</div>
+                    <div class="text-xs text-ink-muted">Nhà thờ Tiểu Vương Cung Thánh Đường</div>
+                  </div>
+                  <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-1 rounded">Đã cử hành</span>
+                </li>
+                <li class="flex items-center justify-between p-3 rounded-xl bg-gold-soft border border-gold/40">
+                  <div>
+                    <div class="font-bold text-crimson">09:30 · Thánh lễ Trọng Thể Hành Hương</div>
+                    <div class="text-xs text-ink-muted">Có phát trực tuyến · Kính Các Thánh Tử đạo</div>
+                  </div>
+                  <span class="text-xs font-bold text-crimson bg-white px-2 py-1 rounded shadow-xs">Sắp diễn ra</span>
+                </li>
+                <li class="flex items-center justify-between p-3 rounded-xl bg-parchment">
+                  <div>
+                    <div class="font-bold text-ink">17:30 · Thánh lễ Chiều</div>
+                    <div class="text-xs text-ink-muted">Nhà thờ Lớn · Giải tội trước lễ 30 phút</div>
+                  </div>
+                  <span class="text-xs text-ink-muted">Chiều nay</span>
+                </li>
+              </ul>
+            </div>
+            <button onclick="navigateVisitor('liturgy')" class="mt-6 w-full py-2.5 rounded-xl border border-crimson text-crimson hover:bg-crimson hover:text-white font-semibold text-sm transition">
+              Xem toàn bộ lịch phụng vụ tuần
+            </button>
+          </div>
+
+          <!-- Column 2: Giới thiệu ngắn & Kiến trúc -->
+          <div class="card-sacred rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between border-b border-parchment-border pb-4">
+                <h2 class="font-display text-xl font-bold text-crimson flex items-center gap-2">
+                  <i class="fa-solid fa-church text-gold"></i> Di sản Đức tin
+                </h2>
+                <button onclick="playTTS('Giới thiệu Đền Thánh Quốc Gia Sở Kiện', shrineIntroSpeechText)" class="text-xs font-bold px-3 py-1 rounded-full bg-gold text-ink hover:bg-gold-light flex items-center gap-1.5 transition">
+                  <i class="fa-solid fa-volume-high"></i> Nghe giới thiệu
+                </button>
+              </div>
+              <div class="mt-4 space-y-3">
+                <div class="rounded-xl bg-gradient-to-br from-crimson to-crimson-dark p-5 text-parchment relative overflow-hidden">
+                  <div class="text-xs uppercase tracking-widest text-gold-light font-semibold">Khởi công năm 1877 · Cung hiến 1882</div>
+                  <div class="font-display text-lg font-bold mt-1">Tiểu Vương Cung Thánh Đường Đức Mẹ Vô Nhiễm Nguyên Tội</div>
+                  <p class="text-xs text-parchment/85 mt-2 leading-relaxed">
+                    Từng là Nhà thờ Chính tòa của Địa phận Tây Đàng Ngoài, nơi lưu giữ nhiều thánh tích quý giá của Các Thánh Tử đạo Việt Nam.
+                  </p>
+                </div>
+                <p class="text-sm text-ink-muted leading-relaxed">
+                  Ngày 24/06/2010, Đức Thánh Cha Bênêđictô XVI đã nâng Nhà thờ Sở Kiện lên hàng Tiểu Vương Cung Thánh Đường, và Hội đồng Giám mục Việt Nam tôn nhận là Trung tâm Hành hương Toàn quốc.
+                </p>
+              </div>
+            </div>
+            <button onclick="navigateVisitor('about')" class="mt-6 w-full py-2.5 rounded-xl border border-crimson text-crimson hover:bg-crimson hover:text-white font-semibold text-sm transition">
+              Tìm hiểu lịch sử & khuôn viên
+            </button>
+          </div>
+
+          <!-- Column 3: Sự kiện & Tin mới -->
+          <div class="card-sacred rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between border-b border-parchment-border pb-4">
+                <h2 class="font-display text-xl font-bold text-crimson flex items-center gap-2">
+                  <i class="fa-solid fa-calendar-days text-gold"></i> Sự kiện sắp tới
+                </h2>
+                <span class="text-xs text-ink-muted">Tháng 12/2026</span>
+              </div>
+              <div class="mt-4 space-y-3.5">
+                <article class="flex gap-3.5 items-start">
+                  <div class="w-12 h-14 rounded-xl bg-crimson text-white flex flex-col items-center justify-center shrink-0">
+                    <span class="text-base font-bold leading-none">08</span>
+                    <span class="text-[10px] uppercase text-gold-light mt-1">Thg 12</span>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-sm text-ink hover:text-crimson cursor-pointer" onclick="navigateVisitor('media')">Đại lễ Đức Mẹ Vô Nhiễm Nguyên Tội - Bổn mạng Đền Thánh</h3>
+                    <p class="text-xs text-ink-muted mt-1">Rước kiệu trọng thể lúc 08:30 và Thánh lễ Đại triều lúc 09:30.</p>
+                  </div>
+                </article>
+
+                <article class="flex gap-3.5 items-start pt-3 border-t border-parchment-border">
+                  <div class="w-12 h-14 rounded-xl bg-parchment-dark text-crimson border border-gold/40 flex flex-col items-center justify-center shrink-0">
+                    <span class="text-base font-bold leading-none">18</span>
+                    <span class="text-[10px] uppercase text-ink-muted mt-1">Thg 12</span>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-sm text-ink hover:text-crimson cursor-pointer" onclick="navigateVisitor('media')">Kỷ niệm ngày tử đạo Thánh Phêrô Trương Văn Đường</h3>
+                    <p class="text-xs text-ink-muted mt-1">Giờ kính viếng Thánh tích và suy niệm chứng tá đức tin.</p>
+                  </div>
+                </article>
+
+                <article class="flex gap-3.5 items-start pt-3 border-t border-parchment-border">
+                  <div class="w-12 h-14 rounded-xl bg-parchment-dark text-crimson border border-gold/40 flex flex-col items-center justify-center shrink-0">
+                    <span class="text-base font-bold leading-none">24</span>
+                    <span class="text-[10px] uppercase text-ink-muted mt-1">Thg 12</span>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-sm text-ink hover:text-crimson cursor-pointer" onclick="navigateVisitor('media')">Canh thức & Thánh lễ Đêm Giáng Sinh 2026</h3>
+                    <p class="text-xs text-ink-muted mt-1">Chương trình diễn nguyện từ 20:00 tại quảng trường Đền Thánh.</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+            <button onclick="navigateVisitor('media')" class="mt-6 w-full py-2.5 rounded-xl border border-crimson text-crimson hover:bg-crimson hover:text-white font-semibold text-sm transition">
+              Xem tất cả tin tức & sự kiện
+            </button>
+          </div>
+        </div>
+
+        <!-- Featured Martyrs Preview Strip -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+          <div class="bg-white border border-parchment-border rounded-3xl p-6 sm:p-8 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Tâm điểm Đền Thánh</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-crimson mt-1">Các Thánh Tử Đạo Gắn Liền Với Sở Kiện</h2>
+              </div>
+              <button onclick="navigateVisitor('martyrs')" class="px-5 py-2.5 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-semibold text-sm flex items-center gap-2 self-start sm:self-auto transition">
+                <span>Tra cứu đầy đủ danh sách</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+            <div id="home-martyrs-preview" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: GIỚI THIỆU ĐỀN THÁNH (MỤC 2)                             -->
+      <!-- =================================================================== -->
+      <section id="sec-about" class="visitor-section hidden max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-10">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-parchment-border pb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Mục 2 · Lịch sử & Di sản</span>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold text-crimson mt-1">Giới Thiệu Đền Thánh Quốc Gia Sở Kiện</h1>
+          </div>
+          <button onclick="playTTS('Lịch sử và Kiến trúc Đền Thánh Quốc Gia Sở Kiện', shrineIntroSpeechText)" class="px-5 py-3 rounded-xl bg-gold hover:bg-gold-light text-ink font-bold text-sm flex items-center gap-2 shadow self-start transition">
+            <i class="fa-solid fa-headphones"></i> Nghe bài giới thiệu toàn trang
+          </button>
+        </div>
+
+        <!-- Tabs inside About -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div class="lg:col-span-2 space-y-6">
+            <div class="card-sacred rounded-2xl p-6 sm:p-8 space-y-4">
+              <h2 class="font-display text-2xl font-bold text-crimson">1. Lịch sử hình thành và phát triển</h2>
+              <p class="font-bodySerif text-ink leading-relaxed">
+                Sở Kiện (xưa gọi là Kẻ Sở) nằm bên dòng sông Đáy hiền hòa, thuộc thị trấn Kiện Khê, huyện Thanh Liêm, tỉnh Hà Nam. Trong suốt thời kỳ bách hại đạo gay gắt thế kỷ XIX, Kẻ Sở là nơi ẩn náu kiên trung của các vị thừa sai, giám mục, linh mục và giáo dân.
+              </p>
+              <p class="font-bodySerif text-ink leading-relaxed">
+                Năm 1877, Đức Cha Paul-François Puginier (Phước) khởi công xây dựng ngôi thánh đường nguy nga theo phong cách Gothic cổ điển và hoàn thành năm 1882. Từ năm 1882 đến 1936, Nhà thờ Sở Kiện giữ vai trò là Nhà thờ Chính tòa của Địa phận Tây Đàng Ngoài (nay là Tổng Giáo phận Hà Nội).
+              </p>
+              <div class="bg-gold-soft border border-gold/40 rounded-xl p-4 text-sm">
+                <div class="font-bold text-crimson mb-1"><i class="fa-solid fa-quote-left mr-1.5"></i> Lời chào của Ban Phụ Trách Đền Thánh</div>
+                <p class="italic text-ink-muted">
+                  "Chào mừng quý khách hành hương trở về với Sở Kiện – mảnh đất thấm máu đào của các bậc tiền nhân anh dũng. Nguyện xin Các Thánh Tử đạo Việt Nam chuyển cầu cho mỗi gia đình được bình an và vững mạnh trong đức tin."
+                </p>
+              </div>
+            </div>
+
+            <div class="card-sacred rounded-2xl p-6 sm:p-8 space-y-4">
+              <h2 class="font-display text-2xl font-bold text-crimson">2. Kiến trúc Gothic & Nghệ thuật thánh</h2>
+              <p class="font-bodySerif text-ink leading-relaxed">
+                Thánh đường dài 67,2 mét, rộng 31,2 mét, cao 23,2 mét với bốn hàng cột gỗ lim nguyên khối quý giá. Hệ thống vòm nhọn Gothic, các ô cửa kính màu diễn tả mầu nhiệm cứu độ cùng cung thánh sơn son thếp vàng mang đậm bản sắc văn hóa Việt Nam tạo nên không gian cầu nguyện linh thiêng độc đáo.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Các địa điểm trong khuôn viên & Tham quan trực tuyến -->
+          <div class="space-y-6">
+            <div class="card-sacred rounded-2xl p-6 space-y-4">
+              <h3 class="font-display text-xl font-bold text-crimson border-b border-parchment-border pb-3">Các địa điểm trong khuôn viên</h3>
+              <ul class="space-y-3 text-sm">
+                <li class="p-3 rounded-xl bg-parchment">
+                  <div class="font-bold text-crimson">Tiểu Vương Cung Thánh Đường</div>
+                  <div class="text-xs text-ink-muted mt-0.5">Nơi cử hành Thánh lễ và đặt hài cốt nhiều vị Thánh Tử đạo.</div>
+                </li>
+                <li class="p-3 rounded-xl bg-parchment">
+                  <div class="font-bold text-crimson">Nhà Truyền Thống & Phòng Thánh Tích</div>
+                  <div class="text-xs text-ink-muted mt-0.5">Lưu giữ gông cùm, xiềng xích, thư từ và hiện vật tử đạo.</div>
+                </li>
+                <li class="p-3 rounded-xl bg-parchment">
+                  <div class="font-bold text-crimson">Tòa Giám Mục Cổ Kẻ Sở</div>
+                  <div class="text-xs text-ink-muted mt-0.5">Di tích lịch sử gắn liền với thời kỳ đầu truyền giáo.</div>
+                </li>
+                <li class="p-3 rounded-xl bg-parchment">
+                  <div class="font-bold text-crimson">Đài Kính Các Thánh Tử Đạo & Quảng Trường</div>
+                  <div class="text-xs text-ink-muted mt-0.5">Không gian tĩnh tâm, đi đàng Thánh Giá ngoài trời.</div>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Tham quan trực tuyến 360 Virtual Tour Card -->
+            <div class="bg-crimson text-parchment rounded-2xl p-6 space-y-3 shadow-md">
+              <div class="flex items-center gap-2 text-gold-light text-xs font-bold uppercase tracking-wider">
+                <i class="fa-solid fa-vr-cardboard"></i> Tham quan trực tuyến
+              </div>
+              <h3 class="font-display text-xl font-bold text-white">Khám phá Không gian 360°</h3>
+              <p class="text-xs text-parchment/85 leading-relaxed">
+                Dành cho khách hành hương ở xa hoặc quốc tế trải nghiệm không gian bên trong Tiểu Vương Cung Thánh Đường và Nhà Truyền Thống.
+              </p>
+              <button onclick="showToast('Đang mở mô phỏng không gian 360° Tiểu Vương Cung Thánh Đường Sở Kiện...', 'info')" class="w-full py-2.5 rounded-xl bg-gold hover:bg-gold-light text-ink font-bold text-sm transition">
+                Bắt đầu tham quan ảo
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: CÁC THÁNH TỬ ĐẠO VIỆT NAM (MỤC 3 - TRỌNG TÂM & GIỌNG NÓI) -->
+      <!-- =================================================================== -->
+      <section id="sec-martyrs" class="visitor-section hidden max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+        <!-- Header -->
+        <div class="bg-white border border-parchment-border rounded-3xl p-6 sm:p-8 shadow-sm">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-2 max-w-3xl">
+              <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-crimson bg-crimson-soft px-3 py-1 rounded-full">
+                <i class="fa-solid fa-crown text-gold-dark"></i> Mục 3 · Trọng Tâm Đền Thánh Quốc Gia
+              </div>
+              <h1 class="font-display text-3xl sm:text-4xl font-bold text-crimson">Các Thánh Tử Đạo Việt Nam</h1>
+              <p class="text-sm sm:text-base text-ink-muted leading-relaxed">
+                Tra cứu tiểu sử, chứng tá đức tin, thánh tích và <strong>nghe đọc Hạnh từng vị thánh bằng giọng nói</strong>. Lễ kính chung toàn thể 117 Thánh Tử đạo Việt Nam được cử hành trọng thể vào ngày <strong>24 tháng 11</strong> hằng năm.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="navigateVisitor('prayer')" class="px-4 py-2.5 rounded-xl bg-crimson-soft text-crimson hover:bg-crimson hover:text-white font-semibold text-sm transition">
+                <i class="fa-solid fa-hands-praying mr-1.5"></i> Kinh kính Các Thánh
+              </button>
+              <button onclick="playTTS('Giới thiệu chung về Các Thánh Tử Đạo Việt Nam', martyrsGeneralSpeechText)" class="px-4 py-2.5 rounded-xl bg-gold text-ink hover:bg-gold-light font-bold text-sm transition">
+                <i class="fa-solid fa-volume-high mr-1.5"></i> Nghe giới thiệu chung
+              </button>
+            </div>
+          </div>
+
+          <!-- Search & Filter Bar (Tìm theo tên, Lọc theo bậc sống, địa phương, ngày lễ) -->
+          <div class="mt-6 pt-6 border-t border-parchment-border grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-ink-muted mb-1">Tìm theo tên vị Thánh</label>
+              <div class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-ink-muted text-xs"></i>
+                <input id="martyr-search-input" oninput="filterMartyrs()" type="text" placeholder="Ví dụ: Trương Văn Thi, Dũng Lạc..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-parchment-border bg-parchment/50 text-sm focus:outline-none focus:border-crimson" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-ink-muted mb-1">Lọc theo bậc sống</label>
+              <select id="martyr-role-filter" onchange="filterMartyrs()" class="w-full px-3 py-2 rounded-xl border border-parchment-border bg-parchment/50 text-sm focus:outline-none focus:border-crimson">
+                <option value="all">Tất cả bậc sống</option>
+                <option value="Giám mục">Giám mục</option>
+                <option value="Linh mục">Linh mục</option>
+                <option value="Thầy giảng">Thầy giảng</option>
+                <option value="Giáo dân">Giáo dân</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-ink-muted mb-1">Lọc theo địa phương</label>
+              <select id="martyr-location-filter" onchange="filterMartyrs()" class="w-full px-3 py-2 rounded-xl border border-parchment-border bg-parchment/50 text-sm focus:outline-none focus:border-crimson">
+                <option value="all">Tất cả địa phương</option>
+                <option value="Sở Kiện - Hà Nam">Sở Kiện - Hà Nam</option>
+                <option value="Hà Nội">Hà Nội</option>
+                <option value="Nam Định">Nam Định</option>
+                <option value="Thái Bình">Thái Bình</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-ink-muted mb-1">Lọc theo tháng lễ kính</label>
+              <select id="martyr-month-filter" onchange="filterMartyrs()" class="w-full px-3 py-2 rounded-xl border border-parchment-border bg-parchment/50 text-sm focus:outline-none focus:border-crimson">
+                <option value="all">Tất cả các tháng</option>
+                <option value="Tháng 11">Tháng 11 (Lễ chung 24/11)</option>
+                <option value="Tháng 12">Tháng 12</option>
+                <option value="Tháng 09">Tháng 09</option>
+                <option value="Tháng 05">Tháng 05</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Martyrs Grid -->
+        <div id="martyrs-list-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Relics & Study Materials Box (Mục 3: Thánh tích, hiện vật & Tài liệu học hỏi) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="card-sacred rounded-2xl p-6 space-y-3">
+            <h3 class="font-display text-xl font-bold text-crimson flex items-center gap-2">
+              <i class="fa-solid fa-box-archive text-gold"></i> Thánh Tích & Hiện Vật Tại Sở Kiện
+            </h3>
+            <p class="text-sm text-ink-muted leading-relaxed">
+              Đền Thánh Sở Kiện vinh dự lưu giữ hài cốt Thánh Phêrô Trương Văn Thi, Thánh Phêrô Trương Văn Đường, Thánh Phêrô Vũ Văn Truật cùng nhiều xiềng xích, gông gỗ và tài liệu gốc của các vị Tử đạo Tây Đàng Ngoài.
+            </p>
+            <button onclick="navigateVisitor('media')" class="text-sm font-bold text-crimson hover:underline">
+              Xem danh mục hiện vật tại Thư viện <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+          </div>
+
+          <div class="card-sacred rounded-2xl p-6 space-y-3">
+            <h3 class="font-display text-xl font-bold text-crimson flex items-center gap-2">
+              <i class="fa-solid fa-graduation-cap text-gold"></i> Tài Liệu Học Hỏi & Chứng Tá Đức Tin
+            </h3>
+            <p class="text-sm text-ink-muted leading-relaxed">
+              Tài liệu giáo lý về tinh thần tử đạo hôm nay, trích lục Tông thư phong thánh của Đức Thánh Cha Gioan Phaolô II (19/06/1988) và các bài suy niệm theo năm phụng vụ.
+            </p>
+            <button onclick="navigateVisitor('media')" class="text-sm font-bold text-crimson hover:underline">
+              Tải tài liệu học hỏi (PDF) <i class="fa-solid fa-download ml-1"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 4: GIỜ LỄ & PHỤNG VỤ (MỤC 4)                                -->
+      <!-- =================================================================== -->
+      <section id="sec-liturgy" class="visitor-section hidden max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-parchment-border pb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Mục 4 · Đời sống Phụng vụ</span>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold text-crimson mt-1">Giờ Lễ & Lịch Phụng Vụ</h1>
+          </div>
+          <div class="text-xs bg-white border border-parchment-border px-3.5 py-2 rounded-xl text-ink-muted">
+            <i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i>
+            Xác nhận bởi Văn phòng Đền Thánh · Cập nhật gần nhất: <strong>06/12/2026</strong>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Ngày thường -->
+          <div class="card-sacred rounded-2xl p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-display text-xl font-bold text-crimson">Ngày Thường (Thứ 2 – Thứ 6)</h2>
+              <i class="fa-solid fa-sun text-gold text-xl"></i>
+            </div>
+            <ul class="space-y-3 text-sm">
+              <li class="p-3 rounded-xl bg-parchment flex justify-between items-center">
+                <span class="font-bold">05:00</span>
+                <span class="text-ink-muted">Kinh Sáng & Thánh lễ I</span>
+              </li>
+              <li class="p-3 rounded-xl bg-parchment flex justify-between items-center">
+                <span class="font-bold">10:00</span>
+                <span class="text-ink-muted">Thánh lễ cho các đoàn hành hương</span>
+              </li>
+              <li class="p-3 rounded-xl bg-parchment flex justify-between items-center">
+                <span class="font-bold">18:00</span>
+                <span class="text-ink-muted">Kinh Tối & Thánh lễ II</span>
+              </li>
+            </ul>
+            <div class="text-xs text-ink-muted pt-2 border-t border-parchment-border">
+              <i class="fa-solid fa-location-dot text-crimson mr-1"></i> Địa điểm: Tiểu Vương Cung Thánh Đường
+            </div>
+          </div>
+
+          <!-- Thứ Bảy & Chúa Nhật -->
+          <div class="card-sacred rounded-2xl p-6 space-y-4 border-2 border-gold">
+            <div class="flex items-center justify-between">
+              <h2 class="font-display text-xl font-bold text-crimson">Thứ Bảy & Chúa Nhật</h2>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-gold text-ink">Ngày Hành Hương</span>
+            </div>
+            <ul class="space-y-3 text-sm">
+              <li class="p-3 rounded-xl bg-parchment flex justify-between items-center">
+                <span class="font-bold">05:30</span>
+                <span class="text-ink-muted">Thánh lễ Sáng Chúa nhật</span>
+              </li>
+              <li class="p-3 rounded-xl bg-crimson-soft text-crimson flex justify-between items-center font-semibold">
+                <span class="font-bold">09:30</span>
+                <span>Thánh lễ Trọng Thể Hành Hương</span>
+              </li>
+              <li class="p-3 rounded-xl bg-parchment flex justify-between items-center">
+                <span class="font-bold">17:30</span>
+                <span class="text-ink-muted">Thánh lễ Chiều (Thứ 7 lễ Vọng)</span>
+              </li>
+            </ul>
+            <div class="text-xs text-crimson font-medium pt-2 border-t border-parchment-border">
+              <i class="fa-solid fa-tower-broadcast mr-1"></i> Thánh lễ 09:30 Chúa nhật được phát trực tiếp
+            </div>
+          </div>
+
+          <!-- Giải tội, Chầu Thánh Thể & Đọc kinh -->
+          <div class="card-sacred rounded-2xl p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-display text-xl font-bold text-crimson">Bí Tích & Cầu Nguyện</h2>
+              <i class="fa-solid fa-hands-praying text-gold text-xl"></i>
+            </div>
+            <ul class="space-y-3 text-sm">
+              <li class="p-3 rounded-xl bg-parchment">
+                <div class="font-bold text-ink">Giờ Giải Tội</div>
+                <div class="text-xs text-ink-muted mt-0.5">Trước các Thánh lễ 30 phút & từ 08:30 – 09:30 Chúa nhật tại Nhà Giải Tội.</div>
+              </li>
+              <li class="p-3 rounded-xl bg-parchment">
+                <div class="font-bold text-ink">Chầu Thánh Thể</div>
+                <div class="text-xs text-ink-muted mt-0.5">19:30 Thứ Năm hằng tuần và 14:30 – 16:30 Chúa nhật.</div>
+              </li>
+              <li class="p-3 rounded-xl bg-parchment">
+                <div class="font-bold text-ink">Kính Viếng Thánh Tích</div>
+                <div class="text-xs text-ink-muted mt-0.5">Mở cửa từ 06:00 đến 20:00 hằng ngày.</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 5: HÀNH HƯƠNG & THAM QUAN (MỤC 5)                           -->
+      <!-- =================================================================== -->
+      <section id="sec-pilgrimage" class="visitor-section hidden max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-10">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-parchment-border pb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Mục 5 · Đón tiếp & Hướng dẫn</span>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold text-crimson mt-1">Hành Hương & Tham Quan Đền Thánh</h1>
+          </div>
+          <button onclick="playTTS('Hướng dẫn chuẩn bị hành hương tại Đền Thánh Quốc Gia Sở Kiện', pilgrimageGuideSpeechText)" class="px-5 py-3 rounded-xl bg-gold hover:bg-gold-light text-ink font-bold text-sm flex items-center gap-2 shadow self-start transition">
+            <i class="fa-solid fa-volume-high"></i> Nghe hướng dẫn hành hương
+          </button>
+        </div>
+
+        <!-- Preparation, Map & Accessibility -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Chuẩn bị hành hương -->
+          <div class="card-sacred rounded-2xl p-6 space-y-4">
+            <h2 class="font-display text-xl font-bold text-crimson flex items-center gap-2">
+              <i class="fa-solid fa-clipboard-check text-gold"></i> Chuẩn Bị Hành Hương
+            </h2>
+            <ul class="space-y-3 text-sm text-ink-muted">
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-clock text-crimson mt-1"></i>
+                <span><strong>Giờ mở cửa:</strong> 05:00 – 21:00 tất cả các ngày trong tuần.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-shirt text-crimson mt-1"></i>
+                <span><strong>Trang phục:</strong> Lịch sự, trang nghiêm phù hợp nơi thánh thiêng.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-wheelchair text-crimson mt-1"></i>
+                <span><strong>Hỗ trợ người khuyết tật:</strong> Có lối dốc xe lăn vào Thánh đường và xe điện hỗ trợ người cao tuổi trong khuôn viên.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-square-parking text-crimson mt-1"></i>
+                <span><strong>Bãi đỗ xe & Tiện ích:</strong> Khu đỗ xe rộng rãi cho xe 45 chỗ, nhà nghỉ chân và nước uống miễn phí.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Sơ đồ khuôn viên tương tác -->
+          <div class="lg:col-span-2 card-sacred rounded-2xl p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-display text-xl font-bold text-crimson flex items-center gap-2">
+                <i class="fa-solid fa-map text-gold"></i> Sơ Đồ Khuôn Viên Đền Thánh (Nhấn vào điểm để xem)
+              </h2>
+              <span class="text-xs text-ink-muted">Kiện Khê, Thanh Liêm, Hà Nam</span>
+            </div>
+
+            <!-- Interactive Campus Map Grid -->
+            <div class="bg-parchment border border-parchment-border rounded-2xl p-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <button onclick="selectCampusSpot('basilica')" class="p-3.5 rounded-xl bg-crimson text-white text-left hover:opacity-95 transition">
+                <div class="text-xs text-gold-light font-bold">Điểm 01</div>
+                <div class="font-bold text-sm mt-1">Tiểu Vương Cung Thánh Đường</div>
+              </button>
+              <button onclick="selectCampusSpot('museum')" class="p-3.5 rounded-xl bg-white border border-parchment-border hover:border-crimson text-left transition">
+                <div class="text-xs text-gold-dark font-bold">Điểm 02</div>
+                <div class="font-bold text-sm text-ink mt-1">Nhà Truyền Thống & Thánh Tích</div>
+              </button>
+              <button onclick="selectCampusSpot('square')" class="p-3.5 rounded-xl bg-white border border-parchment-border hover:border-crimson text-left transition">
+                <div class="text-xs text-gold-dark font-bold">Điểm 03</div>
+                <div class="font-bold text-sm text-ink mt-1">Quảng Trường & Đài Tử Đạo</div>
+              </button>
+              <button onclick="selectCampusSpot('reception')" class="p-3.5 rounded-xl bg-white border border-parchment-border hover:border-crimson text-left transition">
+                <div class="text-xs text-gold-dark font-bold">Điểm 04</div>
+                <div class="font-bold text-sm text-ink mt-1">Nhà Đón Tiếp & Bãi Đỗ Xe</div>
+              </button>
+            </div>
+            <div id="campus-spot-detail" class="p-4 rounded-xl bg-gold-soft border border-gold/40 text-sm text-ink">
+              <strong>Điểm 01 – Tiểu Vương Cung Thánh Đường:</strong> Trung tâm cử hành Phụng vụ, nơi đặt bàn thờ chính và lưu giữ hài cốt Các Thánh Tử đạo. Có lối đi dành riêng cho xe lăn ở cửa hông phía Nam.
+            </div>
+          </div>
+        </div>
+
+        <!-- Đoàn hành hương Registration Form (Mục 5: Đăng ký đoàn hành hương) -->
+        <div class="bg-white border-2 border-gold/50 rounded-3xl p-6 sm:p-8 shadow-sm">
+          <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+            <div class="lg:col-span-2 space-y-4">
+              <span class="text-xs font-bold uppercase tracking-widest text-crimson bg-crimson-soft px-3 py-1 rounded-full">Dành cho Giáo xứ & Hội đoàn</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-crimson">Đăng Ký Đoàn Hành Hương</h2>
+              <p class="text-sm text-ink-muted leading-relaxed">
+                Quý Cha và quý trưởng đoàn vui lòng đăng ký trước để Ban Phụ Trách Đền Thánh sắp xếp giờ lễ riêng, hướng dẫn viên thuyết minh lịch sử, phòng nghỉ chân và hỗ trợ y tế/xe lăn nếu cần.
+              </p>
+              <div class="p-4 rounded-xl bg-parchment text-xs space-y-1.5 text-ink-muted">
+                <div class="font-bold text-ink">Hỗ trợ hành hương quốc tế:</div>
+                <p>Đền Thánh hỗ trợ tài liệu hướng dẫn 9 ngôn ngữ và sắp xếp linh mục đồng tế theo ngôn ngữ đăng ký.</p>
+              </div>
+            </div>
+
+            <form id="pilgrim-form" onsubmit="submitPilgrimForm(event)" class="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-ink mb-1">Tên Giáo xứ / Đoàn hành hương *</label>
+                <input required name="groupName" type="text" placeholder="Ví dụ: Giáo xứ Thái Hà - Hà Nội" class="w-full px-3.5 py-2.5 rounded-xl border border-parchment-border bg-parchment/40 text-sm focus:outline-none focus:border-crimson" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-ink mb-1">Trưởng đoàn / Cha đồng hành *</label>
+                <input required name="leaderName" type="text" placeholder="Họ và tên người liên hệ" class="w-full px-3.5 py-2.5 rounded-xl border border-parchment-border bg-parchment/40 text-sm focus:outline-none focus:border-crimson" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-ink mb-1">Số điện thoại / Email *</label>
+                <input required name="contact" type="text" placeholder="0912 xxx xxx" class="w-full px-3.5 py-2.5 rounded-xl border border-parchment-border bg-parchment/40 text-sm focus:outline-none focus:border-crimson" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-xs font-bold text-ink mb-1">Ngày dự kiến *</label>
+                  <input required name="date" type="date" value="2026-12-13" class="w-full px-3 py-2.5 rounded-xl border border-parchment-border bg-parchment/40 text-sm focus:outline-none focus:border-crimson" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-ink mb-1">Số người *</label>
+                  <input required name="count" type="number" min="1" value="45" class="w-full px-3 py-2.5 rounded-xl border border-parchment-border bg-parchment/40 text-sm focus:outline-none focus:border-crimson" />
+                </div>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-ink mb-1">Nhu cầu hỗ trợ (Dâng lễ riêng, thuyết minh, người cao tuổi...)</label>
+                <textarea name="notes" rows="2" placeholder="Nhập nhu cầu hỗ trợ của đoàn..." class="w-full px-3.5 py-2.5 rounded-xl border border-parchment-border bg-parchment/40 text-sm focus:outline-none focus:border-crimson"></textarea>
+              </div>
+              <div class="sm:col-span-2">
+                <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-bold text-sm shadow transition">
+                  <i class="fa-solid fa-paper-plane mr-1.5"></i> Gửi đăng ký đoàn hành hương
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 6: CẦU NGUYỆN & ĐỜI SỐNG ĐỨC TIN (MỤC 6)                    -->
+      <!-- =================================================================== -->
+      <section id="sec-prayer" class="visitor-section hidden max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+        <div class="border-b border-parchment-border pb-6">
+          <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Mục 6 · Hiệp thông Cầu nguyện</span>
+          <h1 class="font-display text-3xl sm:text-4xl font-bold text-crimson mt-1">Cầu Nguyện & Đời Sống Đức Tin</h1>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <!-- Kinh Kính Các Thánh Tử Đạo Việt Nam (Có nút nghe đọc kinh) -->
+          <div class="lg:col-span-2 card-sacred rounded-2xl p-6 sm:p-8 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-parchment-border pb-4">
+              <h2 class="font-display text-2xl font-bold text-crimson">Kinh Kính Các Thánh Tử Đạo Việt Nam</h2>
+              <button onclick="playTTS('Kinh Kính Các Thánh Tử Đạo Việt Nam', martyrsPrayerText)" class="px-4 py-2 rounded-xl bg-gold hover:bg-gold-light text-ink font-bold text-xs sm:text-sm flex items-center gap-2 transition">
+                <i class="fa-solid fa-volume-high"></i> Nghe đọc kinh
+              </button>
+            </div>
+            <div id="martyrs-prayer-box" class="font-bodySerif text-base sm:text-lg text-ink leading-relaxed space-y-4 bg-parchment/70 p-6 rounded-2xl border border-parchment-border">
+              <p>
+                Lạy Các Thánh Tử đạo Việt Nam, là những bậc tiền nhân anh dũng của chúng con. Các ngài đã đổ máu đào ra để làm chứng cho Đức Tin, và nêu gương sáng ngời về lòng trung thành với Chúa Kitô và Hội Thánh.
+              </p>
+              <p>
+                Xin Các Thánh cầu bầu cùng Chúa cho quê hương Việt Nam chúng con được bình an, thịnh vượng; cho mọi người nhận biết Chúa là Cha giàu lòng thương xót; và cho toàn thể Hội Thánh Việt Nam luôn hiệp nhất, yêu thương và hăng say loan báo Tin Mừng. Amen.
+              </p>
+            </div>
+
+            <!-- Bài suy niệm theo mùa phụng vụ -->
+            <div class="pt-2 space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display text-lg font-bold text-crimson">Suy Niệm Mùa Vọng: Tỉnh Thức Như Các Bậc Tử Đạo</h3>
+                <button onclick="playTTS('Suy niệm Mùa Vọng', adventReflectionText)" class="text-xs font-bold text-crimson hover:underline">
+                  <i class="fa-solid fa-play mr-1"></i> Nghe suy niệm
+                </button>
+              </div>
+              <p class="text-sm text-ink-muted leading-relaxed">
+                Trong đêm tối của thử thách và tù đày tại Kẻ Sở xưa, Các Thánh Tử đạo đã thắp sáng ngọn đèn đức tin bằng lời cầu nguyện liên lỉ và niềm cậy trông vào ngày Chúa đến...
+              </p>
+            </div>
+          </div>
+
+          <!-- Gửi ý nguyện cầu nguyện trực tuyến -->
+          <div class="card-sacred rounded-2xl p-6 space-y-4 h-fit">
+            <div class="w-11 h-11 rounded-xl bg-crimson-soft text-crimson flex items-center justify-center">
+              <i class="fa-solid fa-dove text-xl"></i>
+            </div>
+            <h2 class="font-display text-xl font-bold text-crimson">Gửi Ý Nguyện Cầu Nguyện</h2>
+            <p class="text-xs text-ink-muted leading-relaxed">
+              Ý nguyện của quý vị sẽ được dâng lên trước Bàn thờ Các Thánh Tử đạo trong các Thánh lễ hằng ngày tại Đền Thánh Sở Kiện. Thông tin cá nhân luôn được bảo mật.
+            </p>
+            <form id="intention-form" onsubmit="submitIntentionForm(event)" class="space-y-3">
+              <div>
+                <label class="block text-xs font-bold text-ink mb-1">Tên Thánh & Họ tên (hoặc ẩn danh)</label>
+                <input name="sender" type="text" placeholder="Ví dụ: Maria Nguyễn Thị Lan" class="w-full px-3 py-2 rounded-xl border border-parchment-border bg-parchment/40 text-sm focus:outline-none focus:border-crimson" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-ink mb-1">Loại ý nguyện</label>
+                <select name="category" class="w-full px-3 py-2 rounded-xl border border-parchment-border bg-parchment/40 text-sm focus:outline-none focus:border-crimson">
+                  <option>Cầu cho gia đình bình an</option>
+                  <option>Cầu cho bệnh nhân</option>
+                  <option>Cầu cho linh hồn tổ tiên</option>
+                  <option>Tạ ơn Chúa & Các Thánh Tử đạo</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-ink mb-1">Nội dung ý nguyện *</label>
+                <textarea required name="content" rows="3" placeholder="Xin hiệp ý cầu nguyện cho..." class="w-full px-3 py-2 rounded-xl border border-parchment-border bg-parchment/40 text-sm focus:outline-none focus:border-crimson"></textarea>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-bold text-sm transition">
+                Dâng ý nguyện cầu nguyện
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 7 & 8: TIN TỨC, SỰ KIỆN & THƯ VIỆN (MỤC 7 & 8)              -->
+      <!-- =================================================================== -->
+      <section id="sec-media" class="visitor-section hidden max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-10">
+        <div class="border-b border-parchment-border pb-6">
+          <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Mục 7 & 8 · Truyền thông & Tư liệu</span>
+          <h1 class="font-display text-3xl sm:text-4xl font-bold text-crimson mt-1">Tin Tức, Sự Kiện & Thư Viện Đền Thánh</h1>
+        </div>
+
+        <!-- News & Events -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="card-sacred rounded-2xl p-6 space-y-3">
+            <span class="text-xs font-bold px-2.5 py-1 rounded bg-crimson-soft text-crimson">Tin sinh hoạt</span>
+            <h3 class="font-display text-lg font-bold text-ink">Hơn 3.000 tín hữu hành hương về Sở Kiện dịp đầu tháng</h3>
+            <p class="text-sm text-ink-muted">Các đoàn hành hương từ nhiều giáo phận đã quy tụ tham dự rước kiệu thánh tích và Thánh lễ trọng thể tại quảng trường Đền Thánh.</p>
+            <div class="pt-2 flex items-center justify-between text-xs text-ink-muted">
+              <span>02/12/2026</span>
+              <button onclick="playTTS('Tin sinh hoạt Đền Thánh', 'Hơn 3.000 tín hữu hành hương về Sở Kiện dịp đầu tháng. Các đoàn hành hương từ nhiều giáo phận đã quy tụ tham dự rước kiệu thánh tích và Thánh lễ trọng thể.')" class="font-bold text-crimson hover:underline">
+                <i class="fa-solid fa-volume-high mr-1"></i> Nghe tin
+              </button>
+            </div>
+          </article>
+
+          <article class="card-sacred rounded-2xl p-6 space-y-3">
+            <span class="text-xs font-bold px-2.5 py-1 rounded bg-gold-soft text-gold-dark">Tư liệu lịch sử</span>
+            <h3 class="font-display text-lg font-bold text-ink">Số hóa 120 tư liệu cổ về Địa phận Tây Đàng Ngoài</h3>
+            <p class="text-sm text-ink-muted">Ban Lưu trữ Đền Thánh hoàn tất việc phục chế và số hóa các bản ghi chép lịch sử phục vụ công tác nghiên cứu đức tin.</p>
+            <div class="pt-2 flex items-center justify-between text-xs text-ink-muted">
+              <span>25/11/2026</span>
+              <button onclick="showToast('Đang tải bộ tài liệu số hóa (PDF - 4.2MB)...', 'success')" class="font-bold text-crimson hover:underline">
+                <i class="fa-solid fa-download mr-1"></i> Tải PDF
+              </button>
+            </div>
+          </article>
+
+          <article class="card-sacred rounded-2xl p-6 space-y-3">
+            <span class="text-xs font-bold px-2.5 py-1 rounded bg-emerald-50 text-emerald-700">Thánh nhạc</span>
+            <h3 class="font-display text-lg font-bold text-ink">Tuyển tập Thánh ca Kính Các Thánh Tử Đạo Việt Nam</h3>
+            <p class="text-sm text-ink-muted">Gồm các bài ca nhập lễ, dâng lễ, hiệp lễ và bài ca tôn vinh Các Thánh Tử đạo do Ca đoàn Đền Thánh thể hiện.</p>
+            <div class="pt-2 flex items-center justify-between text-xs text-ink-muted">
+              <span>Âm thanh · MP3</span>
+              <button onclick="showToast('Đang phát bản thánh ca: Bài Ca Các Thánh Tử Đạo Việt Nam', 'info')" class="font-bold text-crimson hover:underline">
+                <i class="fa-solid fa-music mr-1"></i> Nghe thánh ca
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 9: THÁNH LỄ & SINH HOẠT TRỰC TUYẾN (MỤC 9)                  -->
+      <!-- =================================================================== -->
+      <section id="sec-live" class="visitor-section hidden max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+        <div class="border-b border-parchment-border pb-6">
+          <span class="text-xs font-bold uppercase tracking-widest text-red-600">Mục 9 · Hiệp thông Trực tuyến</span>
+          <h1 class="font-display text-3xl sm:text-4xl font-bold text-crimson mt-1">Thánh Lễ & Sinh Hoạt Trực Tuyến</h1>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Simulated Livestream Player -->
+          <div class="lg:col-span-2 bg-ink rounded-3xl overflow-hidden shadow-xl border border-gold/40">
+            <div class="aspect-video bg-gradient-to-br from-crimson-dark via-ink to-black relative flex flex-col items-center justify-center p-6 text-center text-parchment">
+              <div class="absolute top-4 left-4 flex items-center gap-2 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full">
+                <span class="w-2 h-2 rounded-full bg-white animate-ping"></span> TRỰC TIẾP · 09:30 CHÚA NHẬT
+              </div>
+              <div class="w-16 h-16 rounded-full bg-gold/20 border-2 border-gold flex items-center justify-center text-gold mb-4 cursor-pointer hover:scale-110 transition" onclick="showToast('Kết nối luồng phát trực tiếp từ Tiểu Vương Cung Thánh Đường Sở Kiện', 'info')">
+                <i class="fa-solid fa-play text-2xl ml-1"></i>
+              </div>
+              <h2 class="font-display text-xl sm:text-2xl font-bold text-white">Thánh Lễ Hành Hương Kính Các Thánh Tử Đạo Việt Nam</h2>
+              <p class="text-xs sm:text-sm text-parchment/75 mt-2 max-w-md">
+                Truyền hình trực tiếp từ cung thánh Tiểu Vương Cung Thánh Đường Sở Kiện · TGP Hà Nội.
+              </p>
+            </div>
+            <div class="p-4 bg-ink border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs text-parchment/80">
+              <span><i class="fa-solid fa-users text-gold mr-1.5"></i> 1.248 tín hữu đang hiệp thông trực tuyến</span>
+              <div class="flex gap-2">
+                <button onclick="navigateVisitor('prayer')" class="px-3 py-1.5 rounded-lg bg-crimson text-white font-semibold">Gửi ý nguyện lễ này</button>
+                <button onclick="showToast('Đang mở kênh YouTube chính thức Đền Thánh Sở Kiện', 'info')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white">Kênh YouTube chính thức</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lịch phát trực tiếp -->
+          <div class="card-sacred rounded-2xl p-6 space-y-4">
+            <h3 class="font-display text-xl font-bold text-crimson border-b border-parchment-border pb-3">Lịch Phát Trực Tiếp Tuần Này</h3>
+            <ul class="space-y-3 text-sm">
+              <li class="p-3 rounded-xl bg-crimson-soft border border-crimson/20">
+                <div class="font-bold text-crimson">Chúa nhật · 09:30</div>
+                <div class="text-xs text-ink-muted">Thánh lễ Trọng thể Hành hương</div>
+              </li>
+              <li class="p-3 rounded-xl bg-parchment">
+                <div class="font-bold text-ink">Thứ Năm · 19:30</div>
+                <div class="text-xs text-ink-muted">Giờ Chầu Thánh Thể & Cầu nguyện</div>
+              </li>
+              <li class="p-3 rounded-xl bg-parchment">
+                <div class="font-bold text-ink">Thứ Bảy · 17:30</div>
+                <div class="text-xs text-ink-muted">Thánh lễ Vọng Chúa nhật</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 11: LIÊN HỆ (MỤC 11)                                        -->
+      <!-- =================================================================== -->
+      <section id="sec-contact" class="visitor-section hidden max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+        <div class="border-b border-parchment-border pb-6">
+          <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Mục 11 · Kết nối Đền Thánh</span>
+          <h1 class="font-display text-3xl sm:text-4xl font-bold text-crimson mt-1">Liên Hệ & Chỉ Đường</h1>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div class="card-sacred rounded-2xl p-6 sm:p-8 space-y-5">
+            <h2 class="font-display text-2xl font-bold text-crimson">Văn Phòng Đền Thánh Quốc Gia Sở Kiện</h2>
+            <ul class="space-y-4 text-sm">
+              <li class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-lg bg-crimson-soft text-crimson flex items-center justify-center shrink-0"><i class="fa-solid fa-location-dot"></i></div>
+                <div>
+                  <div class="font-bold">Địa chỉ</div>
+                  <div class="text-ink-muted">Thị trấn Kiện Khê, huyện Thanh Liêm, tỉnh Hà Nam, Việt Nam (Cách Hà Nội khoảng 60km về phía Nam theo Quốc lộ 1A).</div>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-lg bg-crimson-soft text-crimson flex items-center justify-center shrink-0"><i class="fa-solid fa-phone"></i></div>
+                <div>
+                  <div class="font-bold">Điện thoại Văn phòng & Đón tiếp đoàn</div>
+                  <div class="text-ink-muted">(+84) 0226 3880 xxx · Đường dây nóng hành hương: 09xx xxx xxx</div>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-lg bg-crimson-soft text-crimson flex items-center justify-center shrink-0"><i class="fa-solid fa-envelope"></i></div>
+                <div>
+                  <div class="font-bold">Email chính thức</div>
+                  <div class="text-ink-muted">vanphong@denthanhsokien.org.vn</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <form onsubmit="event.preventDefault(); showToast('Đã gửi câu hỏi liên hệ tới Văn phòng Đền Thánh Sở Kiện!', 'success'); this.reset();" class="card-sacred rounded-2xl p-6 sm:p-8 space-y-4">
+            <h2 class="font-display text-2xl font-bold text-crimson">Gửi Câu Hỏi Cho Đền Thánh</h2>
+            <div>
+              <label class="block text-xs font-bold mb-1">Họ và tên *</label>
+              <input required type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-parchment-border bg-parchment/40 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Email hoặc Số điện thoại *</label>
+              <input required type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-parchment-border bg-parchment/40 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Nội dung cần giải đáp *</label>
+              <textarea required rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-parchment-border bg-parchment/40 text-sm"></textarea>
+            </div>
+            <button type="submit" class="px-6 py-3 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-bold text-sm transition">
+              Gửi liên hệ
+            </button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER (MỤC 20 & 21) -->
+    <footer class="bg-crimson-dark text-parchment border-t-4 border-gold mt-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+        <div class="space-y-3">
+          <div class="font-display text-xl font-bold text-gold-light">Đền Thánh Quốc Gia Sở Kiện</div>
+          <p class="text-xs text-parchment/80 leading-relaxed">
+            Tiểu Vương Cung Thánh Đường Đức Mẹ Vô Nhiễm Nguyên Tội · Trung tâm Hành hương Các Thánh Tử đạo Việt Nam trực thuộc Tổng Giáo phận Hà Nội.
+          </p>
+          <div class="text-xs text-gold-light">
+            <i class="fa-solid fa-shield-check mr-1"></i> Nội dung lịch sử & giờ lễ được xác nhận bởi Ban Phụ Trách Đền Thánh.
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="font-bold text-gold-light uppercase text-xs tracking-wider">Liên kết nhanh</div>
+          <div class="grid grid-cols-2 gap-1.5 text-xs text-parchment/85">
+            <button onclick="navigateVisitor('martyrs')" class="text-left hover:text-gold-light">Hạnh Các Thánh Tử đạo</button>
+            <button onclick="navigateVisitor('liturgy')" class="text-left hover:text-gold-light">Giờ lễ & Giải tội</button>
+            <button onclick="navigateVisitor('pilgrimage')" class="text-left hover:text-gold-light">Đăng ký đoàn hành hương</button>
+            <button onclick="navigateVisitor('prayer')" class="text-left hover:text-gold-light">Gửi ý nguyện cầu nguyện</button>
+            <button onclick="navigateVisitor('live')" class="text-left hover:text-gold-light">Thánh lễ trực tuyến</button>
+            <button onclick="toggleAppMode()" class="text-left text-gold-light hover:underline">Cổng Ban Quản Trị (CMS)</button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="font-bold text-gold-light uppercase text-xs tracking-wider">Hỗ trợ 9 ngôn ngữ toàn cầu (Mục 20)</div>
+          <p class="text-xs text-parchment/80">
+            Tiếng Việt · English · Français · Italiano · Español · Deutsch · Português · Latina · Polski
+          </p>
+          <p class="text-[11px] text-parchment/60 pt-2">
+            © 2026 Đền Thánh Quốc Gia Sở Kiện. Bảo vệ thông tin liên hệ và ý nguyện người dùng.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ========================================================================================= -->
+  <!--                           ADMIN CMS MODE (MỤC 12 - 19)                                    -->
+  <!-- ========================================================================================= -->
+  <div id="admin-app" class="hidden flex-1 bg-parchment-dark/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+      <!-- Admin Top Banner -->
+      <div class="bg-ink text-parchment rounded-3xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-4 border-gold shadow-lg">
+        <div>
+          <div class="flex items-center gap-2 text-xs text-gold-light font-bold uppercase tracking-wider">
+            <i class="fa-solid fa-lock"></i> Cổng Quản Trị Hệ Thống Đền Thánh (Mục 12 – 19)
+          </div>
+          <h1 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Bảng Điều Khiển Ban Phụ Trách & Biên Tập</h1>
+          <p class="text-xs text-parchment/75 mt-1">Vai trò hiện tại: <strong>Quản trị viên Cấp cao (Ban Phụ Trách Đền Thánh)</strong> · Quyền duyệt xuất bản & lịch sử</p>
+        </div>
+        <button onclick="toggleAppMode()" class="px-5 py-2.5 rounded-xl bg-gold hover:bg-gold-light text-ink font-bold text-sm self-start md:self-auto transition">
+          <i class="fa-solid fa-eye mr-1.5"></i> Quay lại giao diện Khách (Mục 1–11)
+        </button>
+      </div>
+
+      <!-- Admin Navigation Tabs (12-19) -->
+      <div class="flex flex-wrap gap-2 bg-white p-2 rounded-2xl border border-parchment-border shadow-xs">
+        <button onclick="switchAdminTab('content')" data-admin-tab="content" class="admin-tab-btn px-4 py-2 rounded-xl bg-crimson text-white font-semibold text-xs sm:text-sm">13–14. Nội dung & Các Thánh</button>
+        <button onclick="switchAdminTab('languages')" data-admin-tab="languages" class="admin-tab-btn px-4 py-2 rounded-xl text-ink hover:bg-parchment font-semibold text-xs sm:text-sm">15. Ma trận 9 Ngôn ngữ</button>
+        <button onclick="switchAdminTab('requests')" data-admin-tab="requests" class="admin-tab-btn px-4 py-2 rounded-xl text-ink hover:bg-parchment font-semibold text-xs sm:text-sm">16–17. Giờ lễ & Tiếp nhận yêu cầu</button>
+        <button onclick="switchAdminTab('ai-system')" data-admin-tab="ai-system" class="admin-tab-btn px-4 py-2 rounded-xl text-ink hover:bg-parchment font-semibold text-xs sm:text-sm">12, 18–19. Phân quyền, AI & Bảo mật</button>
+      </div>
+
+      <!-- TAB 1: QUẢN LÝ NỘI DUNG & HỒ SƠ CÁC THÁNH (MỤC 13 & 14) -->
+      <div id="admin-tab-content" class="admin-panel grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-parchment-border p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display text-xl font-bold text-crimson">Quản Lý Hồ Sơ Các Thánh & Bản Đọc Giọng Nói (Mục 14)</h2>
+            <button onclick="showToast('Mở biểu mẫu tạo hồ sơ Thánh Tử đạo mới (kèm trường nguồn lịch sử)', 'info')" class="px-3.5 py-2 rounded-xl bg-crimson text-white text-xs font-bold">+ Thêm hồ sơ Thánh</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-parchment text-xs uppercase text-ink-muted">
+                <tr>
+                  <th class="p-3 rounded-l-lg">Vị Thánh</th>
+                  <th class="p-3">Bản đọc Audio/TTS</th>
+                  <th class="p-3">Duyệt lịch sử</th>
+                  <th class="p-3 rounded-r-lg">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="admin-martyrs-table" class="divide-y divide-parchment-border">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-parchment-border p-6 space-y-4">
+          <h3 class="font-display text-lg font-bold text-crimson">Quy Trình Duyệt Xuất Bản (Mục 13)</h3>
+          <div class="space-y-3 text-xs">
+            <div class="p-3 rounded-xl bg-gold-soft border border-gold/40">
+              <div class="font-bold text-ink">Chờ duyệt: Thông báo Lễ Giáng Sinh 2026</div>
+              <div class="text-ink-muted mt-1">Biên tập viên: Giuse Trần Văn Hùng · Nguồn: Văn phòng TGP</div>
+              <div class="mt-2 flex gap-2">
+                <button onclick="showToast('Đã phê duyệt và xuất bản bài viết lên Trang chủ!', 'success')" class="px-3 py-1 rounded bg-emerald-600 text-white font-bold">Duyệt xuất bản</button>
+                <button class="px-3 py-1 rounded bg-white border border-parchment-border">Xem trước Mobile</button>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-parchment">
+              <div class="font-bold text-ink">Bản nháp: Lịch sử Tòa Giám Mục Kẻ Sở</div>
+              <div class="text-ink-muted mt-1">Đang bổ sung chú thích nguồn tài liệu tham khảo.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: MA TRẬN QUẢN LÝ 9 NGÔN NGỮ (MỤC 15) -->
+      <div id="admin-tab-languages" class="admin-panel hidden bg-white rounded-2xl border border-parchment-border p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-display text-xl font-bold text-crimson">Quản Lý Bản Dịch 9 Ngôn Ngữ & Thuật Ngữ Công Giáo (Mục 15)</h2>
+            <p class="text-xs text-ink-muted">Theo dõi tiến độ dịch thuật từ tiếng Việt gốc sang 8 ngôn ngữ quốc tế và cảnh báo cập nhật khi nội dung gốc thay đổi.</p>
+          </div>
+          <button onclick="showToast('Đã mở từ điển chuẩn hóa thuật ngữ Công giáo (Tiểu Vương Cung Thánh Đường, Tử đạo, Chầu Thánh Thể...)', 'info')" class="px-4 py-2 rounded-xl bg-gold text-ink font-bold text-xs">Từ điển thuật ngữ Công giáo</button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-parchment text-xs uppercase text-ink-muted">
+              <tr>
+                <th class="p-3">Ngôn ngữ</th>
+                <th class="p-3">Giới thiệu Đền Thánh</th>
+                <th class="p-3">Hạnh Các Thánh</th>
+                <th class="p-3">Giờ lễ & Hành hương</th>
+                <th class="p-3">Trạng thái duyệt</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-parchment-border">
+              <tr><td class="p-3 font-bold">Tiếng Việt (Gốc)</td><td class="p-3 text-emerald-700 font-semibold">100%</td><td class="p-3 text-emerald-700 font-semibold">100%</td><td class="p-3 text-emerald-700 font-semibold">100%</td><td class="p-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold">Đã xác nhận</span></td></tr>
+              <tr><td class="p-3 font-bold">English (EN)</td><td class="p-3 text-emerald-700 font-semibold">100%</td><td class="p-3 text-emerald-700 font-semibold">95%</td><td class="p-3 text-emerald-700 font-semibold">100%</td><td class="p-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold">Đã duyệt</span></td></tr>
+              <tr><td class="p-3 font-bold">Français (FR)</td><td class="p-3 text-emerald-700 font-semibold">100%</td><td class="p-3 text-amber-700 font-semibold">88%</td><td class="p-3 text-emerald-700 font-semibold">100%</td><td class="p-3"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-bold">Cần duyệt 2 bài</span></td></tr>
+              <tr><td class="p-3 font-bold">Italiano (IT)</td><td class="p-3 text-emerald-700 font-semibold">100%</td><td class="p-3 text-amber-700 font-semibold">80%</td><td class="p-3 text-emerald-700 font-semibold">100%</td><td class="p-3"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-bold">Đang dịch</span></td></tr>
+              <tr><td class="p-3 font-bold">Latina (LA)</td><td class="p-3 text-emerald-700 font-semibold">100%</td><td class="p-3 text-emerald-700 font-semibold">90%</td><td class="p-3 text-emerald-700 font-semibold">100%</td><td class="p-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold">Đã duyệt</span></td></tr>
+              <tr><td class="p-3 font-bold">Español · Deutsch · Português · Polski</td><td class="p-3 text-amber-700 font-semibold">85%</td><td class="p-3 text-amber-700 font-semibold">75%</td><td class="p-3 text-emerald-700 font-semibold">100%</td><td class="p-3"><span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-xs font-bold">Đang hiệu đính</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3: GIỜ LỄ & TIẾP NHẬN YÊU CẦU (MỤC 16 & 17) -->
+      <div id="admin-tab-requests" class="admin-panel hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Danh sách đoàn hành hương đã đăng ký -->
+        <div class="bg-white rounded-2xl border border-parchment-border p-6 space-y-4">
+          <h2 class="font-display text-xl font-bold text-crimson">Tiếp Nhận Đăng Ký Đoàn Hành Hương (Mục 17)</h2>
+          <div id="admin-pilgrim-list" class="space-y-3 text-sm">
+            <!-- Populated dynamically including new submissions -->
+          </div>
+        </div>
+
+        <!-- Ý nguyện cầu nguyện & Giờ lễ -->
+        <div class="bg-white rounded-2xl border border-parchment-border p-6 space-y-4">
+          <h2 class="font-display text-xl font-bold text-crimson">Ý Nguyện Cầu Nguyện Mới Tiếp Nhận</h2>
+          <div id="admin-intentions-list" class="space-y-3 text-sm">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: PHÂN QUYỀN, QUẢN LÝ TRỢ LÝ AI & VẬN HÀNH HỆ THỐNG (MỤC 12, 18, 19) -->
+      <div id="admin-tab-ai-system" class="admin-panel hidden grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl border border-parchment-border p-6 space-y-3">
+          <h3 class="font-display text-lg font-bold text-crimson">12. Phân Quyền Ban Phụ Trách</h3>
+          <ul class="text-xs space-y-2.5">
+            <li class="p-2.5 rounded-lg bg-parchment flex justify-between"><span>Cha Quản Nhiệm</span><span class="font-bold text-crimson">Quản trị & Duyệt chính thức</span></li>
+            <li class="p-2.5 rounded-lg bg-parchment flex justify-between"><span>Ban Văn Hóa & Lịch Sử</span><span class="font-bold text-ink">Duyệt Hạnh Các Thánh</span></li>
+            <li class="p-2.5 rounded-lg bg-parchment flex justify-between"><span>Nhóm Dịch Thuật 9 Ngôn Ngữ</span><span class="font-bold text-ink">Biên tập bản dịch</span></li>
+            <li class="p-2.5 rounded-lg bg-parchment flex justify-between"><span>Văn Phòng Đón Tiếp</span><span class="font-bold text-ink">Xử lý đoàn hành hương</span></li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-parchment-border p-6 space-y-3">
+          <h3 class="font-display text-lg font-bold text-crimson">18. Quản Lý Trợ Lý AI Đền Thánh</h3>
+          <p class="text-xs text-ink-muted">Nguồn dữ liệu được phép trích xuất trả lời:</p>
+          <div class="space-y-2 text-xs">
+            <label class="flex items-center gap-2"><input type="checkbox" checked class="accent-crimson"> Hồ sơ Hạnh Các Thánh đã phê duyệt</label>
+            <label class="flex items-center gap-2"><input type="checkbox" checked class="accent-crimson"> Bảng Giờ lễ & Lịch phụng vụ chính thức</label>
+            <label class="flex items-center gap-2"><input type="checkbox" checked class="accent-crimson"> Hướng dẫn hành hương & Liên hệ</label>
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50 text-emerald-800 text-xs mt-2">
+            Tỷ lệ đánh giá "Hữu ích" từ người dùng: <strong>96.4%</strong>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-parchment-border p-6 space-y-3">
+          <h3 class="font-display text-lg font-bold text-crimson">19. Vận Hành, Sao Lưu & Bảo Mật</h3>
+          <div class="space-y-2 text-xs">
+            <div class="p-2.5 rounded-lg bg-parchment flex justify-between"><span>Sao lưu tự động</span><span class="text-emerald-700 font-bold">Hoàn tất lúc 02:00</span></div>
+            <div class="p-2.5 rounded-lg bg-parchment flex justify-between"><span>Mã hóa ý nguyện & liên hệ</span><span class="text-emerald-700 font-bold">SSL / AES-256</span></div>
+            <div class="p-2.5 rounded-lg bg-parchment flex justify-between"><span>Tình trạng máy chủ</span><span class="text-emerald-700 font-bold">99.98% Uptime</span></div>
+          </div>
+          <button onclick="showToast('Đang tạo bản sao lưu dữ liệu thủ công ngay bây giờ...', 'success')" class="w-full py-2 rounded-xl bg-ink text-white text-xs font-bold mt-2">
+            Tạo bản sao lưu ngay
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================================= -->
+  <!--                     MODAL CHI TIẾT HẠNH TỪNG VỊ THÁNH (MỤC 3 + PHẦN B TTS)                -->
+  <!-- ========================================================================================= -->
+  <div id="martyr-modal" class="hidden fixed inset-0 z-50 bg-ink/75 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white border-2 border-gold rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="sticky top-0 bg-crimson text-parchment px-6 py-4 flex items-center justify-between border-b border-gold/40 z-10">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-crown text-gold"></i>
+          <span class="font-display font-bold text-lg" id="modal-martyr-header">Hạnh Thánh Tử Đạo</span>
+        </div>
+        <button onclick="closeMartyrModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="modal-martyr-body" class="p-6 sm:p-8 space-y-6">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================================= -->
+  <!--                          QUICK SEARCH MODAL (MỤC 21)                                      -->
+  <!-- ========================================================================================= -->
+  <div id="search-modal" class="hidden fixed inset-0 z-50 bg-ink/70 backdrop-blur-xs flex items-start justify-center pt-20 p-4">
+    <div class="bg-white border-2 border-gold rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden">
+      <div class="p-4 border-b border-parchment-border flex items-center gap-3">
+        <i class="fa-solid fa-magnifying-glass text-crimson"></i>
+        <input id="global-search-input" oninput="performGlobalSearch(this.value)" type="text" placeholder="Tìm tên Thánh Tử đạo, giờ lễ, hướng dẫn hành hương..." class="flex-1 text-sm focus:outline-none" autofocus />
+        <button onclick="closeSearchModal()" class="text-xs px-2 py-1 rounded bg-parchment text-ink-muted">ESC</button>
+      </div>
+      <div id="global-search-results" class="p-4 max-h-80 overflow-y-auto space-y-2 text-sm">
+        <p class="text-xs text-ink-muted">Nhập từ khóa để tìm nhanh trên toàn bộ website Đền Thánh Quốc Gia Sở Kiện.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================================= -->
+  <!--                       FLOATING AI ASSISTANT WIDGET (MỤC 10)                               -->
+  <!-- ========================================================================================= -->
+  <div class="fixed bottom-5 right-5 z-40">
+    <!-- Chat Window -->
+    <div id="ai-chat-window" class="hidden mb-3 w-[340px] sm:w-[390px] bg-white border-2 border-gold rounded-3xl shadow-2xl overflow-hidden flex flex-col">
+      <!-- Header -->
+      <div class="bg-crimson text-parchment p-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gold text-ink flex items-center justify-center font-bold">
+            <i class="fa-solid fa-sparkles"></i>
+          </div>
+          <div>
+            <div class="font-display font-bold text-sm text-white">Trợ Lý AI Đền Thánh Sở Kiện</div>
+            <div class="text-[11px] text-gold-light">Hỗ trợ 9 ngôn ngữ · Dữ liệu đã xác thực</div>
+          </div>
+        </div>
+        <button onclick="toggleAIChat()" class="text-parchment/80 hover:text-white p-1">
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+      </div>
+
+      <!-- Messages Body -->
+      <div id="ai-messages" class="p-4 h-72 overflow-y-auto space-y-3 bg-parchment/50 text-xs sm:text-sm">
+        <div class="bg-white border border-parchment-border rounded-2xl rounded-tl-none p-3.5 shadow-2xs space-y-2">
+          <p class="text-ink">
+            Bình an của Chúa ở cùng quý vị! Tôi là <strong>Trợ lý AI Đền Thánh Quốc Gia Sở Kiện</strong>. Quý vị muốn tìm hiểu về giờ lễ, hạnh Các Thánh Tử đạo hay đăng ký đoàn hành hương?
+          </p>
+        </div>
+      </div>
+
+      <!-- Suggested Questions -->
+      <div class="px-3 py-2 bg-parchment border-t border-parchment-border flex gap-1.5 overflow-x-auto text-[11px]">
+        <button onclick="askAI('Giờ lễ Chúa nhật tại Sở Kiện mấy giờ?')" class="px-2.5 py-1 rounded-full bg-white border border-parchment-border hover:border-crimson whitespace-nowrap">Giờ lễ Chúa nhật?</button>
+        <button onclick="askAI('Các Thánh Tử đạo nào ở Sở Kiện?')" class="px-2.5 py-1 rounded-full bg-white border border-parchment-border hover:border-crimson whitespace-nowrap">Các Thánh ở Sở Kiện?</button>
+        <button onclick="askAI('Cách đăng ký đoàn hành hương?')" class="px-2.5 py-1 rounded-full bg-white border border-parchment-border hover:border-crimson whitespace-nowrap">Đăng ký hành hương?</button>
+      </div>
+
+      <!-- Input -->
+      <form onsubmit="handleAISubmit(event)" class="p-3 bg-white border-t border-parchment-border flex gap-2">
+        <input id="ai-input" type="text" placeholder="Đặt câu hỏi bằng 9 ngôn ngữ..." class="flex-1 px-3 py-2 rounded-xl border border-parchment-border text-xs sm:text-sm focus:outline-none focus:border-crimson" />
+        <button type="submit" class="px-3.5 py-2 rounded-xl bg-crimson hover:bg-crimson-dark text-white text-sm transition">
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </form>
+    </div>
+
+    <!-- Floating Trigger Button -->
+    <button onclick="toggleAIChat()" class="ml-auto flex items-center gap-2.5 bg-crimson hover:bg-crimson-dark text-parchment border-2 border-gold px-4 py-3 rounded-full shadow-xl transition group">
+      <i class="fa-solid fa-sparkles text-gold text-lg group-hover:rotate-12 transition"></i>
+      <span class="font-bold text-xs sm:text-sm">Trợ lý AI (Mục 10)</span>
+    </button>
+  </div>
+
+  <!-- ========================================================================================= -->
+  <!--                                      JAVASCRIPT LOGIC                                     -->
+  <!-- ========================================================================================= -->
+  <script>
+    // ==================== 1. MOCK DATA (CÁC THÁNH TỬ ĐẠO, LỊCH, YÊU CẦU) ====================
+    const martyrsData = [
+      {
+        id: 'truong-van-thi',
+        name: 'Thánh Phêrô Trương Văn Thi',
+        role: 'Linh mục',
+        location: 'Sở Kiện - Hà Nam',
+        feastDay: '21/12 (Lễ chung 24/11)',
+        feastMonth: 'Tháng 12',
+        birthDeath: '1763 – 1839',
+        relicAtSoKien: true,
+        summary: 'Vị linh mục nhiệt thành coi sóc xứ Kẻ Sở, kiên trung chịu trảm quyết dưới thời vua Minh Mạng năm 1839.',
+        biography: 'Thánh Phêrô Trương Văn Thi sinh năm 1763 tại Kẻ Sở (Sở Kiện), Hà Nam. Ngài thụ phong linh mục và tận tụy phục vụ giáo dân vùng Tây Đàng Ngoài suốt nhiều thập niên. Khi chiếu chỉ cấm đạo của vua Minh Mạng ban hành khắt khe, ngài vẫn âm thầm ban các bí tích cho tín hữu.',
+        testimony: 'Bị bắt cùng với thầy giảng Phêrô Trương Văn Đường, cha Thi nhất quyết không bước qua thập giá dù chịu nhiều đòn vọt tàn khốc. Ngày 21 tháng 12 năm 1839, ngài hiên ngang lãnh phúc tử đạo tại pháp trường Ô Cầu Giấy. Hài cốt ngài được rước về tôn kính tại Tiểu Vương Cung Thánh Đường Sở Kiện.',
+        reference: 'Hồ sơ Phong Thánh Bộ Lễ Nghi Rôma (1988) · Văn khố Địa phận Tây Đàng Ngoài.'
+      },
+      {
+        id: 'truong-van-duong',
+        name: 'Thánh Phêrô Trương Văn Đường',
+        role: 'Thầy giảng',
+        location: 'Sở Kiện - Hà Nam',
+        feastDay: '18/12 (Lễ chung 24/11)',
+        feastMonth: 'Tháng 12',
+        birthDeath: '1808 – 1839',
+        relicAtSoKien: true,
+        summary: 'Thầy giảng quê Kẻ Sở, cộng tác đắc lực với cha Phêrô Thi, anh dũng làm chứng cho đức tin đến hơi thở cuối cùng.',
+        biography: 'Thánh Phêrô Trương Văn Đường sinh năm 1808 tại Kẻ Sở, Hà Nam trong một gia đình đạo đức. Từ thuở thiếu thời, thầy đã dâng mình phục vụ nhà Chúa, dạy giáo lý và nâng đỡ các gia đình gặp thử thách trong cơn bách hại.',
+        testimony: 'Khi quan quân vây bắt, thầy tự nguyện nhận trách nhiệm để bảo vệ giáo dân. Trong ngục tù, thầy luôn an ủi các bạn tù giữ vững niềm cậy trông. Thầy chịu xử giảo ngày 18 tháng 12 năm 1839 và hiện phần mộ cùng thánh tích được lưu giữ trang trọng tại Đền Thánh Sở Kiện.',
+        reference: 'Biên niên sử Tử đạo Việt Nam · Nhà Truyền Thống Sở Kiện.'
+      },
+      {
+        id: 'vu-van-truat',
+        name: 'Thánh Phêrô Vũ Văn Truật',
+        role: 'Thầy giảng',
+        location: 'Sở Kiện - Hà Nam',
+        feastDay: '18/12 (Lễ chung 24/11)',
+        feastMonth: 'Tháng 12',
+        birthDeath: '1816 – 1839',
+        relicAtSoKien: true,
+        summary: 'Người thầy giảng trẻ tuổi của Kẻ Thiếc - Sở Kiện, từ chối mọi dụ dỗ danh lợi để trung thành với Chúa Kitô.',
+        biography: 'Thánh Phêrô Vũ Văn Truật sinh năm 1816 tại Kẻ Thiếc (thuộc vùng Sở Kiện). Tuy tuổi đời còn rất trẻ, thầy nổi tiếng khôn ngoan, hiền lành và hết lòng giúp đỡ các linh mục thừa sai trong công cuộc truyền giáo.',
+        testimony: 'Trước công đường, dù quan trấn dụ dỗ tha bổng nếu chịu đạp lên ảnh Chuộc Tội, thầy Truật khẳng khái thưa: "Tôi thà chết chứ không bao giờ chối bỏ Đấng đã chết vì tôi." Thầy chịu tử đạo ngày 18 tháng 12 năm 1839.',
+        reference: 'Tông thư Phong Thánh của Đức Gioan Phaolô II (19/06/1988).'
+      },
+      {
+        id: 'anre-dung-lac',
+        name: 'Thánh Anrê Trần An Dũng Lạc',
+        role: 'Linh mục',
+        location: 'Hà Nội',
+        feastDay: '24/11 (Lễ chung 117 Thánh)',
+        feastMonth: 'Tháng 11',
+        birthDeath: '1795 – 1839',
+        relicAtSoKien: false,
+        summary: 'Vị linh mục tiêu biểu đại diện cho toàn thể 117 Thánh Tử đạo Việt Nam, cả đời sống nghèo khó và truyền giáo không mệt mỏi.',
+        biography: 'Thánh Anrê Dũng Lạc sinh năm 1795 tại Bắc Ninh trong gia đình nghèo khó, được rửa tội với tên thánh Anrê và thụ phong linh mục năm 1823. Ngài từng phục vụ tại nhiều giáo xứ thuộc Địa phận Tây Đàng Ngoài.',
+        testimony: 'Ngài nhiều lần bị bắt và được giáo dân chuộc về, nhưng vẫn tiếp tục đi rao giảng Tin Mừng. Ngày 21 tháng 12 năm 1839, ngài chịu trảm quyết tại Ô Cầu Giấy cùng với cha Phêrô Trương Văn Thi.',
+        reference: 'Hạnh Các Thánh Tử Đạo Việt Nam · Hội đồng Giám mục Việt Nam.'
+      },
+      {
+        id: 'pierre-dumoulin-borie',
+        name: 'Thánh Phêrô Cao (Pierre Borie)',
+        role: 'Giám mục',
+        location: 'Nam Định',
+        feastDay: '24/11',
+        feastMonth: 'Tháng 11',
+        birthDeath: '1808 – 1838',
+        relicAtSoKien: true,
+        summary: 'Vị Giám mục thừa sai Paris trẻ tuổi, lãnh nhận tin tấn phong Giám mục ngay trong ngục tù trước khi chịu tử đạo.',
+        biography: 'Thánh Phêrô Dumoulin-Borie (tên Việt là Cao) sinh tại Pháp, sang truyền giáo tại Việt Nam năm 1832. Ngài sống hòa mình vào đời sống người dân Việt và tận tụy chăm sóc mục vụ.',
+        testimony: 'Trong ngục tối, ngài nhận được sắc phong Giám mục Địa phận Tây Đàng Ngoài và anh dũng chịu trảm quyết ngày 24 tháng 11 năm 1838. Một phần thánh tích của ngài được lưu giữ tại Sở Kiện.',
+        reference: 'Văn khố Hội Thừa Sai Paris (MEP) & Đền Thánh Sở Kiện.'
+      },
+      {
+        id: 'agnes-le-thi-thanh',
+        name: 'Thánh Anê Lê Thị Thành (Bà Đê)',
+        role: 'Giáo dân',
+        location: 'Thái Bình',
+        feastDay: '12/07 (Lễ chung 24/11)',
+        feastMonth: 'Tháng 11',
+        birthDeath: '1781 – 1841',
+        relicAtSoKien: false,
+        summary: 'Nữ Thánh Tử đạo duy nhất trong hàng ngũ 117 Thánh Tử đạo Việt Nam, tấm gương sáng ngời của người mẹ Công giáo.',
+        biography: 'Thánh Anê Lê Thị Thành sinh năm 1781 tại Thanh Hóa, lập gia đình tại Bái Điền (Nam Định/Thái Bình). Bà nuôi dạy sáu người con sống đạo đức và luôn mở rộng cửa đón tiếp các linh mục ẩn trú.',
+        testimony: 'Bị giam cầm và tra tấn dã man trong ngục, áo bà thấm đẫm máu nhưng bà vẫn mỉm cười bảo con gái: "Mẹ mặc áo hoa hồng vì Chúa." Bà qua đời trong tù ngày 12 tháng 07 năm 1841.',
+        reference: 'Hạnh Các Thánh Tử Đạo Việt Nam · Hội đồng Giám mục Việt Nam.'
+      }
+    ];
+
+    const shrineIntroSpeechText = "Chào mừng quý khách hành hương đến với Đền Thánh Quốc Gia Sở Kiện, Tiểu Vương Cung Thánh Đường Đức Mẹ Vô Nhiễm Nguyên Tội, trực thuộc Tổng Giáo phận Hà Nội. Được khởi công xây dựng từ năm 1877 theo phong cách kiến trúc Gothic kết hợp nghệ thuật truyền thống Việt Nam, Sở Kiện từng là Nhà thờ Chính tòa của Địa phận Tây Đàng Ngoài và là nơi lưu giữ nhiều thánh tích quý giá của Các Thánh Tử đạo Việt Nam.";
+    const martyrsGeneralSpeechText = "Các Thánh Tử đạo Việt Nam gồm 117 vị anh hùng đức tin đã đổ máu đào làm chứng cho Tin Mừng trong suốt ba thế kỷ truyền giáo tại Việt Nam. Ngày 19 tháng 6 năm 1988, Đức Thánh Cha Gioan Phaolô đệ nhị đã long trọng tôn phong các ngài lên bậc hiển thánh. Tại Đền Thánh Quốc Gia Sở Kiện, nhiều vị thánh quê hương như Thánh Phêrô Trương Văn Thi và Thánh Phêrô Trương Văn Đường đang được tôn kính mỗi ngày.";
+    const pilgrimageGuideSpeechText = "Hướng dẫn chuẩn bị hành hương tại Đền Thánh Quốc Gia Sở Kiện. Đền Thánh mở cửa từ 5 giờ sáng đến 21 giờ tối hằng ngày. Quý khách hành hương vui lòng giữ trang phục trang nghiêm, giữ bầu khí cầu nguyện tĩnh lặng trong Thánh đường. Đối với người cao tuổi và người khuyết tật, Đền Thánh có lối đi xe lăn riêng và xe điện hỗ trợ trong khuôn viên.";
+    const martyrsPrayerText = "Lạy Các Thánh Tử đạo Việt Nam, là những bậc tiền nhân anh dũng của chúng con. Các ngài đã đổ máu đào ra để làm chứng cho Đức Tin, và nêu gương sáng ngời về lòng trung thành với Chúa Kitô và Hội Thánh. Xin Các Thánh cầu bầu cùng Chúa cho quê hương Việt Nam chúng con được bình an, thịnh vượng; cho mọi người nhận biết Chúa là Cha giàu lòng thương xót; và cho toàn thể Hội Thánh Việt Nam luôn hiệp nhất, yêu thương và hăng say loan báo Tin Mừng. Amen.";
+    const adventReflectionText = "Suy niệm Mùa Vọng: Trong đêm tối của thử thách và tù đày tại Kẻ Sở xưa, Các Thánh Tử đạo đã thắp sáng ngọn đèn đức tin bằng lời cầu nguyện liên lỉ và niềm cậy trông vào ngày Chúa đến.";
+
+    // State for Pilgrim Groups & Intentions (Shared between Visitor Forms & Admin CMS)
+    let pilgrimRegistrations = [
+      { groupName: 'Giáo xứ Chính Tòa Hà Nội', leaderName: 'Cha Giuse Nguyễn Văn A', contact: '0904 123 456', date: '2026-12-08', count: 120, notes: 'Xin dâng lễ riêng lúc 10:00 và thuyết minh Nhà Truyền Thống', status: 'Đã xác nhận' },
+      { groupName: 'Hội Các Bà Mẹ Công Giáo Nam Định', leaderName: 'Bà Maria Trần Thị B', contact: '0912 888 999', date: '2026-12-13', count: 65, notes: 'Có 4 cụ cao tuổi cần hỗ trợ xe lăn', status: 'Chờ phân công' }
+    ];
+
+    let prayerIntentions = [
+      { sender: 'Giuse Phạm Văn Minh', category: 'Cầu cho gia đình bình an', content: 'Xin Các Thánh Tử đạo cầu bầu cho gia đình chúng con vượt qua khó khăn và luôn vững lòng tin.', time: 'Hôm nay, 07:10' },
+      { sender: 'Têrêsa Lê Thị Hoa', category: 'Cầu cho bệnh nhân', content: 'Xin cầu nguyện cho cha con sắp phẫu thuật được bình an trong tay Chúa.', time: 'Hôm qua, 19:45' }
+    ];
+
+    // ==================== 2. NAVIGATION & APP MODE (VISITOR vs ADMIN) ====================
+    let isAdminMode = false;
+
+    function navigateVisitor(sectionId) {
+      if (isAdminMode) toggleAppMode();
+      document.querySelectorAll('.visitor-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById('sec-' + sectionId);
+      if (target) {
+        target.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      // Update active pill style
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        if (btn.dataset.nav === sectionId) {
+          btn.classList.add('bg-crimson', 'text-white');
+          btn.classList.remove('text-ink', 'hover:bg-parchment-dark');
+        } else {
+          btn.classList.remove('bg-crimson', 'text-white');
+          btn.classList.add('text-ink', 'hover:bg-parchment-dark');
+        }
+      });
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function toggleAppMode() {
+      isAdminMode = !isAdminMode;
+      const visitorApp = document.getElementById('visitor-app');
+      const adminApp = document.getElementById('admin-app');
+      const switchLabel = document.getElementById('mode-switch-label');
+
+      if (isAdminMode) {
+        visitorApp.classList.add('hidden');
+        adminApp.classList.remove('hidden');
+        switchLabel.textContent = 'Giao Diện Khách (Mục 1–11)';
+        renderAdminData();
+        showToast('Đã chuyển sang Bảng Điều Khiển Ban Quản Trị (Mục 12–19)', 'info');
+      } else {
+        adminApp.classList.add('hidden');
+        visitorApp.classList.remove('hidden');
+        switchLabel.textContent = 'Ban Quản Trị (Mục 12–19)';
+        showToast('Đã quay lại giao diện Khách Hành Hương (Mục 1–11)', 'info');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchAdminTab(tabName) {
+      document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('admin-tab-' + tabName).classList.remove('hidden');
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        if (btn.dataset.adminTab === tabName) {
+          btn.classList.add('bg-crimson', 'text-white');
+          btn.classList.remove('text-ink', 'hover:bg-parchment');
+        } else {
+          btn.classList.remove('bg-crimson', 'text-white');
+          btn.classList.add('text-ink', 'hover:bg-parchment');
+        }
+      });
+    }
+
+    // ==================== 3. 9 LANGUAGES SWITCHER (MỤC 20) ====================
+    const i18nStrings = {
+      vi: {
+        site_title: 'ĐỀN THÁNH QUỐC GIA SỞ KIỆN',
+        site_tagline: 'Trung Tâm Hành Hương Các Thánh Tử Đạo Việt Nam',
+        hero_badge: 'Trung Tâm Hành Hương Quốc Gia · Kiện Khê, Thanh Liêm, Hà Nam',
+        hero_title: 'Đền Thánh Quốc Gia Sở Kiện',
+        hero_desc: 'Nơi lưu giữ dấu ấn lịch sử hào hùng của Giáo hội Công giáo Việt Nam, tôn kính Các Thánh Tử đạo Việt Nam và đón tiếp khách hành hương khắp năm châu trong bình an và đức tin.',
+        hero_cta_martyrs: 'Khám phá Hạnh Các Thánh',
+        hero_cta_pilgrim: 'Hướng dẫn Hành hương',
+        nav_home: 'Trang chủ', nav_about: 'Giới thiệu', nav_martyrs: 'Các Thánh Tử đạo',
+        nav_liturgy: 'Giờ lễ', nav_pilgrimage: 'Hành hương', nav_prayer: 'Cầu nguyện',
+        nav_media: 'Tin & Thư viện', nav_live: 'Trực tuyến', nav_contact: 'Liên hệ'
+      },
+      en: {
+        site_title: 'NATIONAL SHRINE OF SO KIEN',
+        site_tagline: 'Pilgrimage Center of the Vietnamese Martyrs',
+        hero_badge: 'National Pilgrimage Center · Kien Khe, Ha Nam, Vietnam',
+        hero_title: 'National Shrine of So Kien',
+        hero_desc: 'Preserving the heroic faith heritage of the Catholic Church in Vietnam, venerating the Vietnamese Martyrs, and welcoming pilgrims worldwide in peace and devotion.',
+        hero_cta_martyrs: 'Explore Lives of the Martyrs',
+        hero_cta_pilgrim: 'Pilgrimage Guide',
+        nav_home: 'Home', nav_about: 'About', nav_martyrs: 'Vietnamese Martyrs',
+        nav_liturgy: 'Mass Times', nav_pilgrimage: 'Pilgrimage', nav_prayer: 'Prayer',
+        nav_media: 'News & Library', nav_live: 'Livestream', nav_contact: 'Contact'
+      },
+      fr: {
+        site_title: 'SANCTUAIRE NATIONAL DE SO KIEN',
+        site_tagline: 'Centre de Pèlerinage des Martyrs du Vietnam',
+        hero_badge: 'Centre National de Pèlerinage · Ha Nam, Vietnam',
+        hero_title: 'Sanctuaire National de So Kien',
+        hero_desc: 'Lieu de mémoire héroïque de l’Église catholique au Vietnam, dédié à la vénération des Saints Martyrs du Vietnam et à l’accueil des pèlerins du monde entier.',
+        hero_cta_martyrs: 'Vie des Saints Martyrs',
+        hero_cta_pilgrim: 'Guide du Pèlerin',
+        nav_home: 'Accueil', nav_about: 'Présentation', nav_martyrs: 'Saints Martyrs',
+        nav_liturgy: 'Messes', nav_pilgrimage: 'Pèlerinage', nav_prayer: 'Prière',
+        nav_media: 'Actualités', nav_live: 'En direct', nav_contact: 'Contact'
+      },
+      la: {
+        site_title: 'SANCTUARIUM NATIONALE SO KIEN',
+        site_tagline: 'Centrum Peregrinationis Sanctorum Martyrum Vietnamensium',
+        hero_badge: 'Basilica Minor · Archidioecesis Hanoiensis',
+        hero_title: 'Sanctuarium Nationale So Kien',
+        hero_desc: 'Locus sacer memoriae fidei Ecclesiae Catholicae in Vietnamia, ad venerationem Sanctorum Martyrum Vietnamensium et receptionem peregrinorum.',
+        hero_cta_martyrs: 'Vitae Sanctorum Martyrum',
+        hero_cta_pilgrim: 'Dux Peregrinationis',
+        nav_home: 'Domus', nav_about: 'De Sanctuario', nav_martyrs: 'Sancti Martyres',
+        nav_liturgy: 'Ordo Missarum', nav_pilgrimage: 'Peregrinatio', nav_prayer: 'Oratio',
+        nav_media: 'Nuntii', nav_live: 'Transmissio', nav_contact: 'Contactus'
+      }
+    };
+
+    const languageNames = {
+      vi: 'Tiếng Việt', en: 'English', fr: 'Français', it: 'Italiano',
+      es: 'Español', de: 'Deutsch', pt: 'Português', la: 'Latina', pl: 'Polski'
+    };
+
+    let currentLang = 'vi';
+
+    function changeLanguage(langCode) {
+      currentLang = langCode;
+      const dict = i18nStrings[langCode] || i18nStrings['en'];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.getElementById('tts-lang-tag').textContent = languageNames[langCode];
+      showToast(`Đã chuyển ngôn ngữ hiển thị sang: ${languageNames[langCode]} (Mục 20)`, 'info');
+    }
+
+    // ==================== 4. TEXT-TO-SPEECH ENGINE (PHẦN B: GIỌNG NÓI) ====================
+    let ttsUtterance = null;
+    let ttsIsPaused = false;
+    let ttsTimer = null;
+    let ttsProgress = 0;
+
+    function playTTS(title, text) {
+      stopTTS();
+      const bar = document.getElementById('tts-player-bar');
+      bar.classList.remove('hidden');
+      document.getElementById('tts-title').textContent = title;
+      document.getElementById('tts-lang-tag').textContent = languageNames[currentLang];
+      document.getElementById('tts-wave').classList.remove('opacity-40');
+
+      const playPauseBtn = document.getElementById('tts-play-pause-btn');
+      playPauseBtn.innerHTML = '<i class="fa-solid fa-pause"></i> <span>Tạm dừng</span>';
+
+      // Progress simulation + Web Speech API
+      ttsProgress = 0;
+      document.getElementById('tts-progress-bar').style.width = '5%';
+
+      if ('speechSynthesis' in window) {
+        try {
+          ttsUtterance = new SpeechSynthesisUtterance(text);
+          const langMap = { vi: 'vi-VN', en: 'en-US', fr: 'fr-FR', it: 'it-IT', es: 'es-ES', de: 'de-DE', pt: 'pt-PT', la: 'it-IT', pl: 'pl-PL' };
+          ttsUtterance.lang = langMap[currentLang] || 'vi-VN';
+          ttsUtterance.rate = parseFloat(document.getElementById('tts-rate').value) || 1.0;
+
+          ttsUtterance.onend = () => {
+            clearInterval(ttsTimer);
+            document.getElementById('tts-progress-bar').style.width = '100%';
+            document.getElementById('tts-wave').classList.add('opacity-40');
+            playPauseBtn.innerHTML = '<i class="fa-solid fa-rotate-right"></i> <span>Nghe lại</span>';
+          };
+
+          window.speechSynthesis.speak(ttsUtterance);
+        } catch (e) {
+          showToast('Trình duyệt không hỗ trợ giọng đọc tự động; đang chạy chế độ đọc mô phỏng.', 'info');
+        }
+      } else {
+        showToast('Thiết bị chưa cài giọng đọc tương ứng, quý vị có thể tiếp tục đọc văn bản.', 'info');
+      }
+
+      // Smooth progress bar timer
+      clearInterval(ttsTimer);
+      ttsTimer = setInterval(() => {
+        if (!ttsIsPaused && ttsProgress < 96) {
+          ttsProgress += 2;
+          document.getElementById('tts-progress-bar').style.width = ttsProgress + '%';
+        }
+      }, 600);
+    }
+
+    function toggleTTSPlayPause() {
+      const btn = document.getElementById('tts-play-pause-btn');
+      const wave = document.getElementById('tts-wave');
+      if (!ttsIsPaused) {
+        ttsIsPaused = true;
+        if ('speechSynthesis' in window) window.speechSynthesis.pause();
+        btn.innerHTML = '<i class="fa-solid fa-play"></i> <span>Tiếp tục</span>';
+        wave.classList.add('opacity-40');
+      } else {
+        ttsIsPaused = false;
+        if ('speechSynthesis' in window) window.speechSynthesis.resume();
+        btn.innerHTML = '<i class="fa-solid fa-pause"></i> <span>Tạm dừng</span>';
+        wave.classList.remove('opacity-40');
+      }
+    }
+
+    function updateTTSRate(newRate) {
+      showToast(`Đã điều chỉnh tốc độ đọc: ${newRate}x`, 'info');
+      if (ttsUtterance && 'speechSynthesis' in window && window.speechSynthesis.speaking) {
+        const currentTitle = document.getElementById('tts-title').textContent;
+        const currentText = ttsUtterance.text;
+        playTTS(currentTitle, currentText);
+      }
+    }
+
+    function stopTTS() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      clearInterval(ttsTimer);
+      ttsIsPaused = false;
+      document.getElementById('tts-progress-bar').style.width = '0%';
+      document.getElementById('tts-wave').classList.add('opacity-40');
+    }
+
+    function closeTTSBar() {
+      stopTTS();
+      document.getElementById('tts-player-bar').classList.add('hidden');
+    }
+
+    // ==================== 5. RENDER MARTYRS & MODAL (MỤC 3) ====================
+    function renderMartyrs() {
+      const search = (document.getElementById('martyr-search-input')?.value || '').toLowerCase();
+      const role = document.getElementById('martyr-role-filter')?.value || 'all';
+      const location = document.getElementById('martyr-location-filter')?.value || 'all';
+      const month = document.getElementById('martyr-month-filter')?.value || 'all';
+
+      const filtered = martyrsData.filter(m => {
+        const matchSearch = m.name.toLowerCase().includes(search) || m.summary.toLowerCase().includes(search);
+        const matchRole = role === 'all' || m.role === role;
+        const matchLoc = location === 'all' || m.location === location;
+        const matchMonth = month === 'all' || m.feastMonth === month;
+        return matchSearch && matchRole && matchLoc && matchMonth;
+      });
+
+      const grid = document.getElementById('martyrs-list-grid');
+      if (grid) {
+        if (filtered.length === 0) {
+          grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-2xl border border-parchment-border text-ink-muted">Không tìm thấy vị Thánh phù hợp với bộ lọc hiện tại.</div>`;
+        } else {
+          grid.innerHTML = filtered.map(m => `
+            <article class="card-sacred rounded-2xl p-6 flex flex-col justify-between">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-crimson-soft text-crimson">${m.role}</span>
+                  ${m.relicAtSoKien ? '<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-gold-soft text-gold-dark border border-gold/40"><i class="fa-solid fa-star mr-1"></i>Có thánh tích tại Sở Kiện</span>' : ''}
+                </div>
+                <h3 class="font-display text-xl font-bold text-ink">${m.name}</h3>
+                <div class="text-xs text-ink-muted flex flex-wrap gap-x-4 gap-y-1">
+                  <span><i class="fa-solid fa-location-dot text-crimson mr-1"></i>${m.location}</span>
+                  <span><i class="fa-solid fa-calendar text-gold-dark mr-1"></i>Lễ kính: ${m.feastDay}</span>
+                </div>
+                <p class="text-sm text-ink-muted leading-relaxed">${m.summary}</p>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-parchment-border flex items-center justify-between gap-2">
+                <button onclick="openMartyrModal('${m.id}')" class="px-4 py-2 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-semibold text-xs sm:text-sm transition">
+                  Đọc hạnh thánh
+                </button>
+                <button onclick="playTTS('Hạnh ${m.name}', '${escapeQuotes(m.name + '. ' + m.biography + ' ' + m.testimony)}')" class="px-3.5 py-2 rounded-xl bg-gold hover:bg-gold-light text-ink font-bold text-xs flex items-center gap-1.5 transition" title="Nghe tiểu sử bằng giọng nói">
+                  <i class="fa-solid fa-volume-high"></i> Nghe bài
+                </button>
+              </div>
+            </article>
+          `).join('');
+        }
+      }
+
+      // Also populate Home preview (first 4)
+      const homePreview = document.getElementById('home-martyrs-preview');
+      if (homePreview) {
+        homePreview.innerHTML = martyrsData.slice(0, 4).map(m => `
+          <div class="rounded-2xl border border-parchment-border bg-parchment/40 p-4 flex flex-col justify-between hover:border-gold transition">
+            <div>
+              <div class="text-[11px] font-bold text-crimson uppercase">${m.role} · ${m.birthDeath}</div>
+              <h3 class="font-display font-bold text-base text-ink mt-1">${m.name}</h3>
+              <p class="text-xs text-ink-muted mt-1.5 line-clamp-3">${m.summary}</p>
+            </div>
+            <div class="mt-4 flex items-center justify-between pt-3 border-t border-parchment-border">
+              <button onclick="openMartyrModal('${m.id}')" class="text-xs font-bold text-crimson hover:underline">Chi tiết</button>
+              <button onclick="playTTS('Hạnh ${m.name}', '${escapeQuotes(m.name + '. ' + m.biography)}')" class="text-xs font-bold text-gold-dark hover:text-crimson flex items-center gap-1">
+                <i class="fa-solid fa-headphones"></i> Nghe
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function filterMartyrs() {
+      renderMartyrs();
+    }
+
+    function openMartyrModal(id) {
+      const m = martyrsData.find(item => item.id === id);
+      if (!m) return;
+      document.getElementById('modal-martyr-header').textContent = m.name;
+      const fullSpeech = `${m.name}. Bậc sống: ${m.role}. Ngày lễ kính: ${m.feastDay}. Tiểu sử: ${m.biography} Chứng tá đức tin: ${m.testimony}`;
+
+      document.getElementById('modal-martyr-body').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-gold-soft border border-gold/40 rounded-2xl p-4">
+          <div class="space-y-1">
+            <div class="text-xs font-bold text-crimson uppercase">${m.role} · ${m.birthDeath}</div>
+            <div class="text-xs text-ink-muted">Địa phương: <strong>${m.location}</strong> · Ngày lễ kính: <strong>${m.feastDay}</strong></div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="playTTS('Toàn bài: ${m.name}', '${escapeQuotes(fullSpeech)}')" class="px-4 py-2 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-bold text-xs flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-volume-high"></i> Nghe toàn bài
+            </button>
+            <button onclick="playTTS('Chứng tá đức tin: ${m.name}', '${escapeQuotes(m.testimony)}')" class="px-3.5 py-2 rounded-xl bg-gold hover:bg-gold-light text-ink font-bold text-xs flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-play"></i> Nghe phần chứng tá
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-4 font-bodySerif text-ink leading-relaxed">
+          <div>
+            <h4 class="font-display font-bold text-lg text-crimson mb-1">1. Tiểu sử</h4>
+            <p>${m.biography}</p>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-lg text-crimson mb-1">2. Cuộc đời và Chứng tá đức tin</h4>
+            <p>${m.testimony}</p>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-parchment-border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-ink-muted">
+          <div><i class="fa-solid fa-book-bookmark text-crimson mr-1"></i> <strong>Nguồn tài liệu tham khảo:</strong> ${m.reference}</div>
+          <button onclick="closeMartyrModal(); navigateVisitor('prayer')" class="font-bold text-crimson hover:underline">Đọc kinh kính Các Thánh →</button>
+        </div>
+      `;
+      document.getElementById('martyr-modal').classList.remove('hidden');
+    }
+
+    function closeMartyrModal() {
+      document.getElementById('martyr-modal').classList.add('hidden');
+    }
+
+    // ==================== 6. PILGRIMAGE, CAMPUS MAP & FORMS (MỤC 5 & 6) ====================
+    const campusSpotInfo = {
+      basilica: '<strong>Điểm 01 – Tiểu Vương Cung Thánh Đường:</strong> Trung tâm cử hành Phụng vụ, nơi đặt bàn thờ chính và lưu giữ hài cốt Các Thánh Tử đạo. Có lối đi dành riêng cho xe lăn ở cửa hông phía Nam.',
+      museum: '<strong>Điểm 02 – Nhà Truyền Thống & Phòng Thánh Tích:</strong> Trưng bày xiềng xích, gông cùm, áo lễ cổ và tư liệu lịch sử của Địa phận Tây Đàng Ngoài. Mở cửa đón đoàn có hướng dẫn viên.',
+      square: '<strong>Điểm 03 – Quảng Trường & Đài Kính Các Thánh Tử Đạo:</strong> Không gian rộng lớn phục vụ các cuộc rước kiệu trọng thể, đi đàng Thánh Giá ngoài trời và cầu nguyện nhóm.',
+      reception: '<strong>Điểm 04 – Nhà Đón Tiếp & Bãi Đỗ Xe:</strong> Khu vực đăng ký xác nhận đoàn hành hương, nhà nghỉ chân, khu vực vệ sinh sạch sẽ và bãi đỗ xe tập trung.'
+    };
+
+    function selectCampusSpot(key) {
+      document.getElementById('campus-spot-detail').innerHTML = campusSpotInfo[key];
+    }
+
+    function submitPilgrimForm(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      pilgrimRegistrations.unshift({
+        groupName: fd.get('groupName'),
+        leaderName: fd.get('leaderName'),
+        contact: fd.get('contact'),
+        date: fd.get('date'),
+        count: fd.get('count'),
+        notes: fd.get('notes') || 'Không có ghi chú thêm',
+        status: 'Mới tiếp nhận'
+      });
+      e.target.reset();
+      showToast('Đã gửi đăng ký đoàn hành hương thành công! Văn phòng Đền Thánh sẽ sớm liên hệ xác nhận.', 'success');
+    }
+
+    function submitIntentionForm(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      prayerIntentions.unshift({
+        sender: fd.get('sender') || 'Tín hữu ẩn danh',
+        category: fd.get('category'),
+        content: fd.get('content'),
+        time: 'Vừa xong'
+      });
+      e.target.reset();
+      showToast('Đã dâng ý nguyện cầu nguyện lên Bàn thờ Các Thánh Tử đạo tại Đền Thánh Sở Kiện.', 'success');
+    }
+
+    // ==================== 7. AI ASSISTANT WIDGET (MỤC 10) ====================
+    function toggleAIChat() {
+      document.getElementById('ai-chat-window').classList.toggle('hidden');
+    }
+    function openAIChat() {
+      document.getElementById('ai-chat-window').classList.remove('hidden');
+    }
+
+    function handleAISubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('ai-input');
+      const q = input.value.trim();
+      if (!q) return;
+      input.value = '';
+      askAI(q);
+    }
+
+    function askAI(question) {
+      const box = document.getElementById('ai-messages');
+      // User bubble
+      box.innerHTML += `
+        <div class="flex justify-end">
+          <div class="bg-crimson text-white rounded-2xl rounded-tr-none px-3.5 py-2.5 max-w-[85%] shadow-2xs">${question}</div>
+        </div>
+      `;
+
+      // Determine contextual answer from verified Shrine knowledge base
+      const lower = question.toLowerCase();
+      let reply = '';
+      let linkHtml = '';
+
+      if (lower.includes('giờ lễ') || lower.includes('mass') || lower.includes('chúa nhật')) {
+        reply = 'Tại Tiểu Vương Cung Thánh Đường Sở Kiện: Ngày thường có lễ lúc 05:00, 10:00 (cho đoàn hành hương) và 18:00. Chúa nhật có lễ lúc 05:30, 09:30 (Thánh lễ Trọng thể có phát trực tuyến) và 17:30.';
+        linkHtml = `<button onclick="navigateVisitor('liturgy')" class="text-crimson font-bold underline mt-1 block">→ Xem bảng giờ lễ & giải tội chi tiết</button>`;
+      } else if (lower.includes('thánh') || lower.includes('martyr') || lower.includes('tử đạo')) {
+        reply = 'Đền Thánh Sở Kiện lưu giữ thánh tích của nhiều vị Thánh Tử đạo như Thánh Phêrô Trương Văn Thi (quê Kẻ Sở), Thánh Phêrô Trương Văn Đường, Thánh Phêrô Vũ Văn Truật và Thánh Giám mục Phêrô Cao. Quý vị có thể nghe tiểu sử từng vị bằng giọng nói.';
+        linkHtml = `<button onclick="navigateVisitor('martyrs')" class="text-crimson font-bold underline mt-1 block">→ Mở danh sách & nghe Hạnh Các Thánh</button>`;
+      } else if (lower.includes('hành hương') || lower.includes('đăng ký') || lower.includes('đường')) {
+        reply = 'Đền Thánh tọa lạc tại thị trấn Kiện Khê, huyện Thanh Liêm, tỉnh Hà Nam (cách Hà Nội ~60km). Trưởng đoàn có thể đăng ký trực tuyến ngày đến, số người và nhu cầu hỗ trợ dâng lễ riêng.';
+        linkHtml = `<button onclick="navigateVisitor('pilgrimage')" class="text-crimson font-bold underline mt-1 block">→ Đi tới biểu mẫu Đăng ký đoàn hành hương</button>`;
+      } else {
+        reply = 'Cảm ơn quý vị đã đặt câu hỏi. Để bảo đảm thông tin chính xác nhất từ Ban Phụ Trách Đền Thánh Sở Kiện, quý vị có thể tham khảo trang Liên hệ hoặc gọi trực tiếp Văn phòng Đền Thánh.';
+        linkHtml = `<button onclick="navigateVisitor('contact')" class="text-crimson font-bold underline mt-1 block">→ Xem thông tin liên hệ Đền Thánh</button>`;
+      }
+
+      const msgId = 'ai-msg-' + Date.now();
+      setTimeout(() => {
+        box.innerHTML += `
+          <div id="${msgId}" class="bg-white border border-parchment-border rounded-2xl rounded-tl-none p-3.5 shadow-2xs space-y-2">
+            <p class="text-ink leading-relaxed">${reply}</p>
+            ${linkHtml}
+            <div class="pt-1.5 border-t border-parchment-border flex items-center justify-between text-[11px] text-ink-muted">
+              <span>Đánh giá câu trả lời:</span>
+              <div class="flex gap-2">
+                <button onclick="rateAI('${msgId}', true)" class="hover:text-emerald-700"><i class="fa-regular fa-thumbs-up"></i> Hữu ích</button>
+                <button onclick="rateAI('${msgId}', false)" class="hover:text-crimson"><i class="fa-regular fa-thumbs-down"></i> Chưa rõ</button>
+              </div>
+            </div>
+          </div>
+        `;
+        box.scrollTop = box.scrollHeight;
+      }, 300);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function rateAI(msgId, isHelpful) {
+      showToast(isHelpful ? 'Cảm ơn đánh giá của quý vị! Phản hồi đã được ghi nhận vào hệ thống.' : 'Cảm ơn góp ý! Ban Quản Trị sẽ bổ sung dữ liệu cho Trợ lý AI.', 'info');
+    }
+
+    // ==================== 8. GLOBAL SEARCH MODAL (MỤC 21) ====================
+    function openSearchModal() {
+      document.getElementById('search-modal').classList.remove('hidden');
+      document.getElementById('global-search-input').focus();
+    }
+    function closeSearchModal() {
+      document.getElementById('search-modal').classList.add('hidden');
+    }
+    function performGlobalSearch(q) {
+      const resBox = document.getElementById('global-search-results');
+      if (!q.trim()) {
+        resBox.innerHTML = '<p class="text-xs text-ink-muted">Nhập từ khóa để tìm nhanh trên toàn bộ website...</p>';
+        return;
+      }
+      const term = q.toLowerCase();
+      const matchedMartyrs = martyrsData.filter(m => m.name.toLowerCase().includes(term) || m.biography.toLowerCase().includes(term));
+      let html = '';
+      matchedMartyrs.forEach(m => {
+        html += `<div onclick="closeSearchModal(); openMartyrModal('${m.id}')" class="p-3 rounded-xl hover:bg-parchment cursor-pointer border border-parchment-border">
+          <div class="text-xs font-bold text-crimson">Hạnh Các Thánh</div>
+          <div class="font-bold text-ink">${m.name}</div>
+          <div class="text-xs text-ink-muted truncate">${m.summary}</div>
+        </div>`;
+      });
+      if ('giờ lễ chúa nhật giải tội'.includes(term)) {
+        html += `<div onclick="closeSearchModal(); navigateVisitor('liturgy')" class="p-3 rounded-xl hover:bg-parchment cursor-pointer border border-parchment-border">
+          <div class="text-xs font-bold text-gold-dark">Phụng vụ</div>
+          <div class="font-bold text-ink">Bảng Giờ Lễ & Giải Tội Đền Thánh Sở Kiện</div>
+        </div>`;
+      }
+      resBox.innerHTML = html || '<p class="text-xs text-ink-muted">Không tìm thấy kết quả phù hợp.</p>';
+    }
+
+    // ==================== 9. ADMIN CMS RENDERER (MỤC 12-19) ====================
+    function renderAdminData() {
+      const mTable = document.getElementById('admin-martyrs-table');
+      if (mTable) {
+        mTable.innerHTML = martyrsData.map(m => `
+          <tr>
+            <td class="p-3 font-bold text-ink">${m.name}<div class="text-xs font-normal text-ink-muted">${m.role} · ${m.location}</div></td>
+            <td class="p-3"><span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-xs font-semibold">TTS Sẵn sàng</span></td>
+            <td class="p-3"><span class="px-2 py-0.5 rounded bg-gold-soft text-gold-dark text-xs font-bold">Đã duyệt nguồn</span></td>
+            <td class="p-3"><button onclick="openMartyrModal('${m.id}')" class="text-xs font-bold text-crimson hover:underline">Xem / Nghe</button></td>
+          </tr>
+        `).join('');
+      }
+
+      const pList = document.getElementById('admin-pilgrim-list');
+      if (pList) {
+        pList.innerHTML = pilgrimRegistrations.map((p, idx) => `
+          <div class="p-3.5 rounded-xl bg-parchment border border-parchment-border space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-crimson">${p.groupName}</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-white text-ink">${p.status}</span>
+            </div>
+            <div class="text-xs text-ink-muted">Trưởng đoàn: <strong>${p.leaderName}</strong> (${p.contact}) · Ngày: <strong>${p.date}</strong> · Số lượng: <strong>${p.count} người</strong></div>
+            <div class="text-xs text-ink">Nhu cầu: ${p.notes}</div>
+            <div class="pt-1">
+              <button onclick="confirmPilgrimGroup(${idx})" class="text-xs font-bold text-emerald-700 hover:underline">✓ Xác nhận & Phân công tiếp đón</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const iList = document.getElementById('admin-intentions-list');
+      if (iList) {
+        iList.innerHTML = prayerIntentions.map(i => `
+          <div class="p-3.5 rounded-xl bg-parchment border border-parchment-border space-y-1">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-crimson">${i.sender}</span>
+              <span class="text-ink-muted">${i.time}</span>
+            </div>
+            <div class="text-[11px] font-semibold text-gold-dark">${i.category}</div>
+            <p class="text-xs text-ink">${i.content}</p>
+          </div>
+        `).join('');
+      }
+    }
+
+    function confirmPilgrimGroup(idx) {
+      pilgrimRegistrations[idx].status = 'Đã xác nhận tiếp đón';
+      renderAdminData();
+      showToast('Đã xác nhận lịch tiếp đón đoàn hành hương!', 'success');
+    }
+
+    // ==================== 10. HELPERS & TOAST ====================
+    function escapeQuotes(str) {
+      return str.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bg = type === 'success' ? 'bg-emerald-800 border-emerald-400' : 'bg-ink border-gold';
+      toast.className = `${bg} text-white border-l-4 px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm pointer-events-auto transition-all`;
+      toast.innerHTML = `<div class="flex items-center gap-2"><i class="fa-solid ${type === 'success' ? 'fa-circle-check text-emerald-300' : 'fa-circle-info text-gold'}"></i><span>${message}</span></div>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.classList.add('opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3600);
+    }
+
+    // Keyboard shortcut Ctrl+K for Search & ESC to close modals
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openSearchModal();
+      } else if (e.key === 'Escape') {
+        closeSearchModal();
+        closeMartyrModal();
+      }
+    });
+
+    // Initialize on load
+    window.onload = function () {
+      renderMartyrs();
+    };
+  </script>
+</body>
+</html>
