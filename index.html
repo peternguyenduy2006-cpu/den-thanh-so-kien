@@ -1343,6 +1343,22 @@ body:has(#tts-player-bar:not(.hidden)) {
 
 }
 
+/* TRANG THAI TAI TEP THU VIEN */
+
+#media-library-upload-btn:disabled {
+    opacity: 0.55;
+    cursor: wait;
+}
+
+#media-library-status {
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+}
+
+#media-library-files {
+    display: none;
+}
+
   </style>
  
 <!-- SUPABASE CONNECTION -->
@@ -2782,8 +2798,8 @@ body:has(#tts-player-bar:not(.hidden)) {
     <div class="flex flex-wrap gap-2">
 
         <button type="button"
-            onclick="selectLibraryFiles()"
-            disabled
+    id="media-library-upload-btn"
+    onclick="selectLibraryFiles()"
             class="bg-crimson text-white rounded-xl
             px-4 py-3 font-bold text-sm">
 
@@ -7157,6 +7173,299 @@ async function editLibraryMedia(item) {
             'Không thể cập nhật: ' +
             error.message
         );
+
+    }
+}
+
+// =====================================
+// CMS - TAI TEP VAO THU VIEN
+// =====================================
+
+let mediaLibraryUploading = false;
+
+// CHON TEP TU MAY TINH
+
+function selectLibraryFiles() {
+
+    if (!isAdminMode || mediaLibraryUploading) {
+        return;
+    }
+
+    document.getElementById(
+        'media-library-files'
+    ).click();
+
+}
+
+// PHAN LOAI TEP
+
+function getLibraryFileConfig(file) {
+
+    const configs = {
+
+        'image/jpeg': {
+            bucket: 'article-images',
+            type: 'image',
+            ext: 'jpg',
+            maxSize: 5000000
+        },
+
+        'image/png': {
+            bucket: 'article-images',
+            type: 'image',
+            ext: 'png',
+            maxSize: 5000000
+        },
+
+        'image/webp': {
+            bucket: 'article-images',
+            type: 'image',
+            ext: 'webp',
+            maxSize: 5000000
+        },
+
+        'audio/mpeg': {
+            bucket: 'article-audio',
+            type: 'audio',
+            ext: 'mp3',
+            maxSize: 20000000
+        },
+
+        'application/pdf': {
+            bucket: 'article-documents',
+            type: 'document',
+            ext: 'pdf',
+            maxSize: 10000000
+        }
+
+    };
+
+    return configs[file.type] || null;
+
+}
+
+// TAI NHIEU TEP
+
+async function uploadLibraryFiles(event) {
+
+    const input = event.target;
+
+    const files = Array.from(
+        input.files || []
+    );
+
+    if (
+        !files.length ||
+        !isAdminMode ||
+        mediaLibraryUploading
+    ) {
+
+        input.value = '';
+        return;
+
+    }
+
+    const status = document.getElementById(
+        'media-library-status'
+    );
+
+    const button = document.getElementById(
+        'media-library-upload-btn'
+    );
+
+    let success = 0;
+    let failed = 0;
+
+    const errors = [];
+
+    mediaLibraryUploading = true;
+
+    button.disabled = true;
+
+    try {
+
+        await requireCmsAdmin();
+
+        for (let i = 0; i < files.length; i++) {
+
+            if (!isAdminMode) break;
+
+            const file = files[i];
+
+            status.className =
+                'text-sm font-bold text-gold-dark';
+
+            status.textContent =
+                'Đang tải tệp ' +
+                (i + 1) + '/' + files.length +
+                ': ' + file.name;
+
+            try {
+
+                const config =
+                    getLibraryFileConfig(file);
+
+                if (!config) {
+
+                    throw new Error(
+                        'Định dạng không được hỗ trợ.'
+                    );
+
+                }
+
+                if (
+                    file.size === 0 ||
+                    file.size > config.maxSize
+                ) {
+
+                    throw new Error(
+                        'Dung lượng không hợp lệ. Tối đa ' +
+                        config.maxSize / 1000000 +
+                        ' MB.'
+                    );
+
+                }
+
+                await requireCmsAdmin();
+
+                const path =
+                    'content/' +
+                    crypto.randomUUID() +
+                    '.' + config.ext;
+
+                // TAI TEP LEN STORAGE
+
+                const { error: uploadError } =
+                    await supabaseClient.storage
+                        .from(config.bucket)
+                        .upload(path, file, {
+
+                            cacheControl: '3600',
+
+                            contentType: file.type,
+
+                            upsert: false
+
+                        });
+
+                if (uploadError) {
+                    throw uploadError;
+                }
+
+                // LAY DUONG DAN CONG KHAI
+
+                const { data } =
+                    supabaseClient.storage
+                        .from(config.bucket)
+                        .getPublicUrl(path);
+
+                // LUU THONG TIN VAO BANG MEDIA
+
+                const { error: insertError } =
+                    await supabaseClient
+                        .from('media')
+                        .insert({
+
+                            title: file.name
+                                .replace(/\.[^.]+$/, '')
+                                .slice(0, 250),
+
+                            description: '',
+
+                            media_type: config.type,
+
+                            file_url: data.publicUrl,
+
+                            category: 'Thư viện truyền thông',
+
+                            source: 'Supabase Storage',
+
+                            status: 'draft',
+
+                            storage_bucket: config.bucket,
+
+                            storage_path: path,
+
+                            original_filename: file.name,
+
+                            file_size: file.size,
+
+                            mime_type: file.type
+
+                        });
+
+                if (insertError) {
+
+                    console.error(
+                        'Tệp đã tải nhưng chưa ghi nhận:',
+                        config.bucket,
+                        path,
+                        insertError
+                    );
+
+                    throw new Error(
+                        'Tệp đã tải lên nhưng chưa lưu ' +
+                        'được thông tin: ' +
+                        insertError.message
+                    );
+
+                }
+
+                success++;
+
+            } catch (error) {
+
+                failed++;
+
+                errors.push(
+                    file.name + ': ' + error.message
+                );
+
+                console.error(error);
+
+            }
+        }
+
+        if (isAdminMode) {
+
+            await loadMediaLibrary();
+
+            status.className = failed
+                ? 'text-sm font-bold text-red-600'
+                : 'text-sm font-bold text-green-700';
+
+            status.textContent =
+                'Tải thành công ' +
+                success + '/' + files.length +
+                ' tệp.';
+
+            if (failed) {
+
+                status.textContent +=
+                    ' Có ' + failed + ' tệp lỗi.';
+
+                alert(errors.join('\n'));
+
+            }
+        }
+
+    } catch (error) {
+
+        console.error(error);
+
+        status.className =
+            'text-sm font-bold text-red-600';
+
+        status.textContent =
+            'Lỗi: ' + error.message;
+
+    } finally {
+
+        mediaLibraryUploading = false;
+
+        button.disabled = false;
+
+        input.value = '';
 
     }
 }
