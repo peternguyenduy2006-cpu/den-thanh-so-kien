@@ -548,6 +548,219 @@
     }
 }
 
+/* ==================================
+   QUILL - NOI DUNG DA PHUONG TIEN
+   ================================== */
+
+#quill-media-toolbar {
+    border: 1px solid #C59B27;
+    background: #FAF7F2;
+    border-radius: 12px;
+}
+
+.quill-media-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 80px;
+    min-width: 0;
+    padding: 10px 5px;
+    background: #ffffff;
+    border: 1px solid #ded5c3;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #7A1C1C;
+    transition: background-color 0.2s,
+                border-color 0.2s;
+}
+
+.quill-media-btn:hover {
+    background: #f4e8cc;
+    border-color: #C59B27;
+}
+
+.quill-media-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#quill-youtube-panel {
+    border: 1px solid #C59B27;
+    background: #FAF7F2;
+}
+
+@media (max-width: 767px) {
+
+    .quill-media-btn {
+        min-height: 72px;
+        font-size: 11px;
+        gap: 6px;
+        padding: 8px 3px;
+    }
+
+    .quill-media-btn i {
+        font-size: 22px;
+    }
+}
+
+/* VIDEO YOUTUBE TRONG QUILL */
+
+#article-rich-editor .article-youtube {
+    display: block;
+    padding: 30px 16px;
+    margin: 20px 0;
+    background: #252525;
+    border: 1px solid #444444;
+    border-radius: 12px;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+    cursor: default;
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+
+#article-rich-editor .article-youtube:hover {
+    outline: 2px solid #C59B27;
+    outline-offset: 3px;
+}
+
+/* VIDEO TREN GIAO DIEN KHACH */
+
+#public-article-content .article-youtube iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 12px;
+}
+
+/* AM THANH VA PDF TRONG QUILL */
+
+#article-rich-editor .article-audio,
+#article-rich-editor .article-pdf {
+    display: block;
+    padding: 24px 16px;
+    margin: 18px 0;
+    border: 1px solid #C59B27;
+    border-radius: 12px;
+    background: #FAF7F2;
+    color: #7A1C1C;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    overflow-wrap: anywhere;
+    cursor: default;
+    user-select: all;
+}
+
+#article-rich-editor .article-audio {
+    border-left: 5px solid #C59B27;
+}
+
+#article-rich-editor .article-pdf {
+    border-left: 5px solid #7A1C1C;
+}
+
+#article-rich-editor .article-audio:hover,
+#article-rich-editor .article-pdf:hover {
+    outline: 2px solid #C59B27;
+    outline-offset: 3px;
+}
+
+/* ==================================
+   DA PHUONG TIEN TREN GIAO DIEN KHACH
+   ================================== */
+
+#public-article-content .article-youtube,
+#public-article-content .article-audio,
+#public-article-content .article-pdf {
+    margin: 24px 0;
+    padding: 16px;
+    border: 1px solid #ded5c3;
+    border-radius: 12px;
+    background: #FAF7F2;
+    overflow: hidden;
+}
+
+#public-article-content .article-media-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #7A1C1C;
+    margin: 0 0 12px;
+    overflow-wrap: anywhere;
+}
+
+#public-article-content .article-media-label {
+    font-size: 13px;
+    color: #78716C;
+}
+
+#public-article-content .article-youtube iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 8px;
+    background: #111111;
+}
+
+#public-article-content .article-youtube a {
+    display: inline-block;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+#public-article-content .article-audio audio {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+}
+
+#public-article-content .article-pdf {
+    border-left: 4px solid #7A1C1C;
+}
+
+#public-article-content .article-pdf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+#public-article-content .article-pdf-actions a {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: #7A1C1C;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#public-article-content .article-pdf-actions a:hover {
+    background: #591515;
+}
+
+@media (max-width: 767px) {
+
+    #public-article-content .article-youtube,
+    #public-article-content .article-audio,
+    #public-article-content .article-pdf {
+        padding: 12px;
+        margin: 18px 0;
+    }
+
+    #public-article-content .article-media-title {
+        font-size: 15px;
+    }
+}
+
   </style>
  
 <!-- SUPABASE CONNECTION -->
@@ -2466,6 +2679,161 @@ function renderArticleImageCaptions(container) {
     });
 }
 
+// =====================================
+// HIEN THI NOI DUNG DA PHUONG TIEN
+// =====================================
+
+function renderArticleMedia(container) {
+
+    // VIDEO YOUTUBE
+
+    container.querySelectorAll(
+        'div.article-youtube'
+    ).forEach(block => {
+
+        const id = block.getAttribute(
+            'data-youtube-id'
+        );
+
+        if (!/^[A-Za-z0-9_-]{11}$/.test(id || '')) {
+            block.remove();
+            return;
+        }
+
+        const title = block.getAttribute(
+            'data-media-title'
+        ) || 'Video YouTube';
+
+        block.replaceChildren();
+
+        const heading = document.createElement('p');
+
+        heading.className = 'article-media-title';
+        heading.textContent = title;
+
+        const frame = document.createElement('iframe');
+
+        frame.src =
+            'https://www.youtube-nocookie.com/embed/' + id;
+
+        frame.title = title;
+        frame.loading = 'lazy';
+
+        frame.allow =
+            'encrypted-media; picture-in-picture; fullscreen';
+
+        frame.allowFullscreen = true;
+
+        frame.referrerPolicy =
+            'strict-origin-when-cross-origin';
+
+        const link = document.createElement('a');
+
+        link.href =
+            'https://www.youtube.com/watch?v=' + id;
+
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = 'Xem trên YouTube';
+
+        block.append(heading, frame, link);
+
+    });
+
+    // AM THANH MP3
+
+    container.querySelectorAll(
+        'div.article-audio'
+    ).forEach(block => {
+
+        const url = getSafeArticleMediaUrl(
+            block.getAttribute('data-media-url'),
+            'audio'
+        );
+
+        if (!url) {
+            block.remove();
+            return;
+        }
+
+        const title = block.getAttribute(
+            'data-media-title'
+        ) || 'Âm thanh MP3';
+
+        block.replaceChildren();
+
+        const heading = document.createElement('p');
+
+        heading.className = 'article-media-title';
+        heading.textContent = '♫ ' + title;
+
+        const player = document.createElement('audio');
+
+        player.controls = true;
+        player.preload = 'none';
+        player.src = url;
+
+        block.append(heading, player);
+
+    });
+
+    // TAI LIEU PDF
+
+    container.querySelectorAll(
+        'div.article-pdf'
+    ).forEach(block => {
+
+        const url = getSafeArticleMediaUrl(
+            block.getAttribute('data-media-url'),
+            'pdf'
+        );
+
+        if (!url) {
+            block.remove();
+            return;
+        }
+
+        const title = block.getAttribute(
+            'data-media-title'
+        ) || 'Tài liệu PDF';
+
+        block.replaceChildren();
+
+        const heading = document.createElement('p');
+
+        heading.className = 'article-media-title';
+        heading.textContent = title;
+
+        const label = document.createElement('p');
+
+        label.className = 'article-media-label';
+        label.textContent = 'Tài liệu định dạng PDF';
+
+        const actions = document.createElement('div');
+
+        actions.className = 'article-pdf-actions';
+
+        const view = document.createElement('a');
+
+        view.href = url;
+        view.target = '_blank';
+        view.rel = 'noopener noreferrer';
+        view.textContent = 'Đọc tài liệu';
+
+        const download = document.createElement('a');
+
+        download.href = url + '?download=';
+        download.target = '_blank';
+        download.rel = 'noopener noreferrer';
+        download.textContent = 'Tải xuống';
+
+        actions.append(view, download);
+
+        block.append(heading, label, actions);
+
+    });
+}
+
 // MO NOI DUNG CHI TIET BAI VIET
 
 
@@ -2486,6 +2854,7 @@ if (article.content_html) {
         article.content_html
     );
 renderArticleImageCaptions(contentBox);
+renderArticleMedia(contentBox);
     contentBox.classList.remove(
         'whitespace-pre-wrap'
     );
@@ -2774,7 +3143,12 @@ async function uploadArticleImage(event) {
 
     const file = event.target.files[0];
 
-    if (!file || articleImageUploading || quillImagesUploading) return;
+    if (
+    !file ||
+    articleImageUploading ||
+    quillImagesUploading ||
+    quillMediaUploading
+) return;
 
     const status = document.getElementById(
         'article-upload-status'
@@ -3035,6 +3409,63 @@ function registerArticleImageFormat() {
 
 let articleQuill = null;
 
+// KIEM TRA DUONG DAN TEP DA PHUONG TIEN
+
+function getSafeArticleMediaUrl(value, type) {
+
+    try {
+
+        const url = new URL(value);
+
+        const config = {
+            audio: {
+                bucket: 'article-audio',
+                extension: 'mp3'
+            },
+            pdf: {
+                bucket: 'article-documents',
+                extension: 'pdf'
+            }
+        }[type];
+
+        if (!config) return null;
+
+        if (
+            url.origin !==
+            'https://rtsgbaqfjlrfoxfbwlvl.supabase.co'
+        ) return null;
+
+        const prefix =
+            '/storage/v1/object/public/' +
+            config.bucket +
+            '/content/';
+
+        if (!url.pathname.startsWith(prefix)) {
+            return null;
+        }
+
+        const filename =
+            url.pathname.slice(prefix.length);
+
+        const pattern = new RegExp(
+            '^[a-f0-9-]{36}\\.' +
+            config.extension + '$',
+            'i'
+        );
+
+        if (!pattern.test(filename)) return null;
+
+        if (url.search || url.hash) return null;
+
+        return url.href;
+
+    } catch {
+
+        return null;
+
+    }
+}
+
 // BAO MAT NOI DUNG HTML BAI VIET
 
 function sanitizeArticleHtml(html) {
@@ -3053,14 +3484,19 @@ function sanitizeArticleHtml(html) {
             ],
 
             
+
 ALLOWED_ATTR: [
     'href', 'src', 'alt',
     'title', 'class', 'style',
     'target', 'rel', 'data-list',
     'width',
     'data-image-align',
-    'data-image-caption'
+    'data-image-caption',
+    'data-youtube-id',
+    'data-media-url',
+    'data-media-title'
 ],
+
 
 
             ALLOW_DATA_ATTR: false,
@@ -3081,9 +3517,24 @@ ALLOWED_ATTR: [
 
     template.content.querySelectorAll('*').forEach(el => {
 
-        const allowedClasses = [...el.classList].filter(
-            c => /^ql-(align-(center|right|justify)|indent-[1-8]|direction-rtl)$/.test(c)
-        );
+        
+const allowedClasses = [...el.classList].filter(c =>
+
+    /^ql-(align-(center|right|justify)|indent-[1-8]|direction-rtl)$/.test(c)
+
+    ||
+
+    (
+        el.tagName === 'DIV' &&
+        [
+            'article-youtube',
+            'article-audio',
+            'article-pdf'
+        ].includes(c)
+    )
+
+);
+
 
         el.removeAttribute('class');
 
@@ -3091,6 +3542,84 @@ ALLOWED_ATTR: [
             el.className = allowedClasses.join(' ');
         }
 
+// BAO MAT NOI DUNG DA PHUONG TIEN
+
+const mediaTypes = [
+    'article-youtube',
+    'article-audio',
+    'article-pdf'
+].filter(c => el.classList.contains(c));
+
+if (
+    el.tagName === 'DIV' &&
+    mediaTypes.length === 1
+) {
+
+    const mediaType = mediaTypes[0];
+
+    const title = (
+        el.getAttribute('data-media-title')
+        || 'Nội dung đa phương tiện'
+    ).trim().slice(0, 200);
+
+    el.setAttribute('data-media-title', title);
+
+    if (mediaType === 'article-youtube') {
+
+        const id = el.getAttribute(
+            'data-youtube-id'
+        );
+
+        if (!/^[A-Za-z0-9_-]{11}$/.test(id || '')) {
+            el.remove();
+            return;
+        }
+
+        el.removeAttribute('data-media-url');
+
+        el.textContent = '▶ YouTube — ' + title;
+
+    } else {
+
+        const type =
+            mediaType === 'article-audio'
+                ? 'audio'
+                : 'pdf';
+
+        const safeUrl = getSafeArticleMediaUrl(
+            el.getAttribute('data-media-url'),
+            type
+        );
+
+        if (!safeUrl) {
+            el.remove();
+            return;
+        }
+
+        el.setAttribute(
+            'data-media-url',
+            safeUrl
+        );
+
+        el.removeAttribute('data-youtube-id');
+
+        el.textContent =
+            (type === 'audio'
+                ? '♫ Âm thanh — '
+                : 'PDF — ') + title;
+    }
+
+} else {
+
+    mediaTypes.forEach(c => {
+        el.classList.remove(c);
+    });
+
+    el.removeAttribute('data-youtube-id');
+    el.removeAttribute('data-media-url');
+    el.removeAttribute('data-media-title');
+
+}
         const color = el.style.color;
         const background = el.style.backgroundColor;
         const align = el.style.textAlign;
@@ -3176,9 +3705,12 @@ let quillImagesUploading = false;
 
 function selectQuillImages() {
 
-    if (!articleQuill ||
-        quillImagesUploading ||
-        articleImageUploading) return;
+    if (
+    !articleQuill ||
+    quillImagesUploading ||
+    articleImageUploading ||
+    quillMediaUploading
+) return;
 
     const range = articleQuill.getSelection(true);
 
@@ -3209,8 +3741,11 @@ function selectQuillImages() {
 
 async function uploadQuillImages(files, index) {
 
-    if (quillImagesUploading ||
-        articleImageUploading) return;
+    if (
+    quillImagesUploading ||
+    articleImageUploading ||
+    quillMediaUploading
+) return;
 
     const dialog = document.getElementById(
         'article-editor-dialog'
@@ -3572,10 +4107,667 @@ function deleteQuillImage() {
     syncArticleContent();
 }
 
+// =====================================
+// QUILL - CHEN VIDEO YOUTUBE
+// =====================================
+
+let quillYoutubeIndex = null;
+
+// KIEM TRA DUONG DAN YOUTUBE
+
+function getQuillYoutubeId(value) {
+
+    try {
+
+        const url = new URL(value.trim());
+
+        if (url.protocol !== 'https:') {
+            return null;
+        }
+
+        const host = url.hostname.toLowerCase();
+
+        let id = null;
+
+        if (host === 'youtu.be') {
+
+            id = url.pathname.split('/')[1];
+
+        } else if ([
+            'youtube.com',
+            'www.youtube.com',
+            'm.youtube.com'
+        ].includes(host)) {
+
+            if (url.pathname === '/watch') {
+
+                id = url.searchParams.get('v');
+
+            } else {
+
+                const parts = url.pathname.split('/');
+
+                if ([
+                    'shorts',
+                    'embed',
+                    'live'
+                ].includes(parts[1])) {
+
+                    id = parts[2];
+
+                }
+            }
+        }
+
+        return /^[A-Za-z0-9_-]{11}$/.test(id || '')
+            ? id
+            : null;
+
+    } catch {
+
+        return null;
+
+    }
+}
+
+// MO BANG NHAP VIDEO
+
+function openQuillYoutubeDialog() {
+
+    if (
+    !articleQuill ||
+    articleImageUploading ||
+    quillImagesUploading ||
+    quillMediaUploading
+) return;
+
+    const range = articleQuill.getSelection(true);
+
+    quillYoutubeIndex = range
+        ? range.index
+        : articleQuill.getLength() - 1;
+
+    document.getElementById(
+        'quill-youtube-url'
+    ).value = '';
+
+    document.getElementById(
+        'quill-youtube-title'
+    ).value = '';
+
+    document.getElementById(
+        'quill-youtube-error'
+    ).textContent = '';
+
+    const panel = document.getElementById(
+        'quill-youtube-panel'
+    );
+
+    panel.classList.remove('hidden');
+
+    document.getElementById(
+        'quill-youtube-url'
+    ).focus();
+}
+
+// DONG BANG NHAP VIDEO
+
+function closeQuillYoutubeDialog() {
+
+    quillYoutubeIndex = null;
+
+    document.getElementById(
+        'quill-youtube-panel'
+    ).classList.add('hidden');
+}
+
+// CHEN VIDEO VAO QUILL
+
+function insertQuillYoutube() {
+
+    if (!articleQuill ||
+        !articleQuill.isEnabled() ||
+        quillYoutubeIndex === null) return;
+
+    const url = document.getElementById(
+        'quill-youtube-url'
+    ).value;
+
+    const title = document.getElementById(
+        'quill-youtube-title'
+    ).value.trim().slice(0, 200)
+        || 'Video YouTube';
+
+    const errorBox = document.getElementById(
+        'quill-youtube-error'
+    );
+
+    const videoId = getQuillYoutubeId(url);
+
+    if (!videoId) {
+
+        errorBox.textContent =
+            'Đường dẫn YouTube không hợp lệ.';
+
+        return;
+
+    }
+
+    const index = Math.max(
+        0,
+        Math.min(
+            quillYoutubeIndex,
+            articleQuill.getLength() - 1
+        )
+    );
+
+    articleQuill.history.cutoff();
+
+    articleQuill.insertEmbed(
+        index,
+        'articleYoutube',
+        {
+            id: videoId,
+            title: title
+        },
+        'user'
+    );
+
+    articleQuill.history.cutoff();
+
+    articleQuill.setSelection(
+        Math.min(
+            index + 1,
+            articleQuill.getLength() - 1
+        ),
+        0,
+        'silent'
+    );
+
+    syncArticleContent();
+
+    closeQuillYoutubeDialog();
+}
+
+// =====================================
+// DINH DANG VIDEO YOUTUBE TRONG QUILL
+// =====================================
+
+function registerArticleYoutubeFormat() {
+
+    const BlockEmbed = Quill.import(
+        'blots/block/embed'
+    );
+
+    class ArticleYoutube extends BlockEmbed {
+
+        static create(value) {
+
+            const node = super.create();
+
+            const id = /^[A-Za-z0-9_-]{11}$/.test(
+                value?.id || ''
+            ) ? value.id : '';
+
+            const title = String(
+                value?.title || 'Video YouTube'
+            ).slice(0, 200);
+
+            node.setAttribute(
+                'data-youtube-id', id
+            );
+
+            node.setAttribute(
+                'data-media-title', title
+            );
+
+            node.setAttribute(
+                'contenteditable', 'false'
+            );
+
+            node.textContent =
+                '▶ YouTube — ' + title;
+
+            return node;
+        }
+
+        static value(node) {
+
+            return {
+
+                id: node.getAttribute(
+                    'data-youtube-id'
+                ),
+
+                title: node.getAttribute(
+                    'data-media-title'
+                ) || 'Video YouTube'
+
+            };
+        }
+    }
+
+    ArticleYoutube.blotName = 'articleYoutube';
+
+    ArticleYoutube.tagName = 'DIV';
+
+    ArticleYoutube.className = 'article-youtube';
+
+    Quill.register(ArticleYoutube, true);
+}
+
+// =====================================
+// DINH DANG AM THANH VA PDF TRONG QUILL
+// =====================================
+
+function registerArticleMediaFormats() {
+
+    const BlockEmbed = Quill.import(
+        'blots/block/embed'
+    );
+
+    class ArticleAudio extends BlockEmbed {
+
+        static create(value) {
+
+            const node = super.create();
+
+            const title = String(
+                value?.title || 'Âm thanh MP3'
+            ).slice(0, 200);
+
+            node.setAttribute(
+                'data-media-url',
+                value?.url || ''
+            );
+
+            node.setAttribute(
+                'data-media-title',
+                title
+            );
+
+            node.setAttribute(
+                'contenteditable', 'false'
+            );
+
+            node.textContent =
+                '♫ Âm thanh — ' + title;
+
+            return node;
+        }
+
+        static value(node) {
+
+            return {
+                url: node.getAttribute(
+                    'data-media-url'
+                ) || '',
+
+                title: node.getAttribute(
+                    'data-media-title'
+                ) || 'Âm thanh MP3'
+            };
+        }
+    }
+
+    ArticleAudio.blotName = 'articleAudio';
+    ArticleAudio.tagName = 'DIV';
+    ArticleAudio.className = 'article-audio';
+
+    class ArticlePdf extends BlockEmbed {
+
+        static create(value) {
+
+            const node = super.create();
+
+            const title = String(
+                value?.title || 'Tài liệu PDF'
+            ).slice(0, 200);
+
+            node.setAttribute(
+                'data-media-url',
+                value?.url || ''
+            );
+
+            node.setAttribute(
+                'data-media-title',
+                title
+            );
+
+            node.setAttribute(
+                'contenteditable', 'false'
+            );
+
+            node.textContent =
+                '📄 PDF — ' + title;
+
+            return node;
+        }
+
+        static value(node) {
+
+            return {
+                url: node.getAttribute(
+                    'data-media-url'
+                ) || '',
+
+                title: node.getAttribute(
+                    'data-media-title'
+                ) || 'Tài liệu PDF'
+            };
+        }
+    }
+
+    ArticlePdf.blotName = 'articlePdf';
+    ArticlePdf.tagName = 'DIV';
+    ArticlePdf.className = 'article-pdf';
+
+    Quill.register(ArticleAudio, true);
+    Quill.register(ArticlePdf, true);
+
+}
+
+// =====================================
+// TAI AM THANH VA PDF LEN SUPABASE
+// =====================================
+
+let quillMediaUploading = false;
+let quillMediaIndex = null;
+
+// KIEM TRA TRANG THAI
+
+function canInsertQuillMedia() {
+
+    return articleQuill &&
+        isAdminMode &&
+        articleQuill.isEnabled() &&
+        document.getElementById(
+            'article-editor-dialog'
+        ).open &&
+        !articleImageUploading &&
+        !quillImagesUploading &&
+        !quillMediaUploading;
+}
+
+// CHON AM THANH
+
+function selectQuillAudio() {
+
+    if (!canInsertQuillMedia()) return;
+
+    const range = articleQuill.getSelection(true);
+
+    quillMediaIndex = range
+        ? range.index
+        : articleQuill.getLength() - 1;
+
+    document.getElementById(
+        'quill-audio-file'
+    ).click();
+}
+
+// CHON PDF
+
+function selectQuillPdf() {
+
+    if (!canInsertQuillMedia()) return;
+
+    const range = articleQuill.getSelection(true);
+
+    quillMediaIndex = range
+        ? range.index
+        : articleQuill.getLength() - 1;
+
+    document.getElementById(
+        'quill-pdf-file'
+    ).click();
+}
+
+// TAI TEP LEN STORAGE
+
+async function uploadQuillMedia(event, type) {
+
+    const input = event.target;
+    const file = input.files?.[0];
+
+    if (!file || !canInsertQuillMedia()) {
+        input.value = '';
+        return;
+    }
+
+    const config = {
+
+        audio: {
+            bucket: 'article-audio',
+            mime: 'audio/mpeg',
+            extension: 'mp3',
+            maxSize: 20000000,
+            blot: 'articleAudio',
+            label: 'âm thanh'
+        },
+
+        pdf: {
+            bucket: 'article-documents',
+            mime: 'application/pdf',
+            extension: 'pdf',
+            maxSize: 10000000,
+            blot: 'articlePdf',
+            label: 'tài liệu PDF'
+        }
+
+    }[type];
+
+    if (!config) {
+        input.value = '';
+        return;
+    }
+
+    const dialog = document.getElementById(
+        'article-editor-dialog'
+    );
+
+    const status = document.getElementById(
+        'quill-media-status'
+    );
+
+    const saveBtn = document.getElementById(
+        'article-save-btn'
+    );
+
+    const uploadBtn = document.getElementById(
+        'article-upload-btn'
+    );
+
+    const mediaButtons = document.querySelectorAll(
+        '.quill-media-btn'
+    );
+
+    const index = quillMediaIndex ??
+        articleQuill.getLength() - 1;
+
+    quillMediaUploading = true;
+
+    saveBtn.disabled = true;
+    uploadBtn.disabled = true;
+
+    mediaButtons.forEach(button => {
+        button.disabled = true;
+    });
+
+    articleQuill.disable();
+
+    try {
+
+        // KIEM TRA DINH DANG
+
+        if (
+            file.type !== config.mime ||
+            !file.name.toLowerCase().endsWith(
+                '.' + config.extension
+            )
+        ) {
+
+            throw new Error(
+                'Định dạng tệp không hợp lệ.'
+            );
+
+        }
+
+        // KIEM TRA DUNG LUONG
+
+        if (file.size > config.maxSize) {
+
+            throw new Error(
+                'Dung lượng tối đa là ' +
+                config.maxSize / 1000000 +
+                ' MB.'
+            );
+
+        }
+
+        if (file.size === 0) {
+            throw new Error('Tệp không có nội dung.');
+        }
+
+        status.className =
+            'text-sm font-bold text-gold-dark';
+
+        status.textContent =
+            'Đang tải ' + config.label + '...';
+
+        await requireCmsAdmin();
+
+        // TAO TEN TEP DUY NHAT
+
+        const filePath =
+            'content/' +
+            crypto.randomUUID() +
+            '.' + config.extension;
+
+        // TAI TEP LEN
+
+        const { error } =
+            await supabaseClient.storage
+                .from(config.bucket)
+                .upload(filePath, file, {
+                    cacheControl: '3600',
+                    contentType: config.mime,
+                    upsert: false
+                });
+
+        if (error) throw error;
+
+        const { data } =
+            supabaseClient.storage
+                .from(config.bucket)
+                .getPublicUrl(filePath);
+
+        if (!isAdminMode || !dialog.open) return;
+
+        // CHEN VAO TRINH SOAN THAO
+
+        articleQuill.enable();
+
+        const cursor = Math.max(
+            0,
+            Math.min(
+                index,
+                articleQuill.getLength() - 1
+            )
+        );
+
+        articleQuill.history.cutoff();
+
+        articleQuill.insertEmbed(
+            cursor,
+            config.blot,
+            {
+                url: data.publicUrl,
+                title: file.name.slice(0, 200)
+            },
+            'user'
+        );
+
+        articleQuill.history.cutoff();
+
+        articleQuill.setSelection(
+            Math.min(
+                cursor + 1,
+                articleQuill.getLength() - 1
+            ),
+            0,
+            'silent'
+        );
+
+        syncArticleContent();
+
+        status.className =
+            'text-sm font-bold text-green-700';
+
+        status.textContent =
+            'Đã tải và chèn ' +
+            config.label +
+            ' thành công!';
+
+    } catch (error) {
+
+        console.error(error);
+
+        status.className =
+            'text-sm font-bold text-red-600';
+
+        status.textContent =
+            'Lỗi: ' + error.message;
+
+    } finally {
+
+        quillMediaUploading = false;
+        quillMediaIndex = null;
+
+        articleQuill.enable();
+
+        saveBtn.disabled = false;
+        uploadBtn.disabled = false;
+
+        mediaButtons.forEach(button => {
+            button.disabled = false;
+        });
+
+        input.value = '';
+
+    }
+}
+
+// DUNG PHAT MEDIA KHI DONG BAI VIET
+
+document.addEventListener('DOMContentLoaded', () => {
+
+    const dialog = document.getElementById(
+        'public-article-dialog'
+    );
+
+    if (!dialog) return;
+
+    dialog.addEventListener('close', () => {
+
+        dialog.querySelectorAll('audio').forEach(
+            audio => audio.pause()
+        );
+
+        dialog.querySelectorAll(
+            '.article-youtube iframe'
+        ).forEach(frame => frame.remove());
+
+    });
+
+});
+
 function initArticleEditor() {
 
     if (articleQuill) return articleQuill;
     registerArticleImageFormat();
+    registerArticleYoutubeFormat();
+    registerArticleMediaFormats();
     articleQuill = new Quill(
         '#article-rich-editor',
         {
@@ -3700,7 +4892,11 @@ function redoArticleEdit() {
 
 function openArticleEditor(id = null) {
 
-  if (articleImageUploading || quillImagesUploading) return;
+  if (
+    articleImageUploading ||
+    quillImagesUploading ||
+    quillMediaUploading
+) return;
 
 document.getElementById(
     'quill-upload-status'
@@ -3770,6 +4966,7 @@ document.getElementById(
 
 initArticleEditor();
 closeQuillImageTools();
+closeQuillYoutubeDialog();
 
 const editingArticle = id
     ? cmsArticles.find(a => a.id === id)
@@ -3809,7 +5006,11 @@ syncArticleContent();
 async function saveCmsArticle(event) {
 
     event.preventDefault();
-    if (articleImageUploading || quillImagesUploading) {
+    if (
+    articleImageUploading ||
+    quillImagesUploading ||
+    quillMediaUploading
+) {
     alert('Vui lòng đợi ảnh tải lên hoàn tất.');
     return;
 }
@@ -4976,6 +6177,173 @@ document.getElementById('article-editor-dialog')
         Làm lại
 
     </button>
+
+</div>
+
+<!-- THANH CONG CU DA PHUONG TIEN -->
+
+<div id="quill-media-toolbar"
+    class="border border-gold rounded-xl p-3 bg-parchment space-y-3">
+
+    <h4 class="text-xs font-bold text-crimson uppercase">
+        <i class="fa-solid fa-photo-film mr-1"></i>
+        Chèn nội dung đa phương tiện
+    </h4>
+
+    <div class="grid grid-cols-3 gap-2">
+
+        <!-- VIDEO YOUTUBE -->
+
+        <button type="button"
+            onclick="openQuillYoutubeDialog()"
+            class="quill-media-btn">
+
+            <i class="fa-brands fa-youtube
+                text-red-600 text-2xl"></i>
+
+            <span>YouTube</span>
+
+        </button>
+
+        <!-- AM THANH MP3 -->
+
+        <button type="button"
+            onclick="selectQuillAudio()"
+            class="quill-media-btn">
+
+            <i class="fa-solid fa-headphones
+                text-gold-dark text-2xl"></i>
+
+            <span>Âm thanh</span>
+
+        </button>
+
+        <!-- TAI LIEU PDF -->
+
+        <button type="button"
+            onclick="selectQuillPdf()"
+            class="quill-media-btn">
+
+            <i class="fa-solid fa-file-pdf
+                text-crimson text-2xl"></i>
+
+            <span>Tài liệu PDF</span>
+
+        </button>
+
+    </div>
+
+    <!-- INPUT CHON TEP MP3 -->
+
+    <input type="file"
+        id="quill-audio-file"
+        accept=".mp3,audio/mpeg"
+        onchange="uploadQuillMedia(event, 'audio')"
+        class="hidden">
+
+    <!-- INPUT CHON TEP PDF -->
+
+    <input type="file"
+        id="quill-pdf-file"
+        accept=".pdf,application/pdf"
+        onchange="uploadQuillMedia(event, 'pdf')"
+        class="hidden">
+
+    <!-- THONG BAO TAI TEP -->
+
+    <p id="quill-media-status"
+        role="status"
+        aria-live="polite"
+        class="text-xs font-medium">
+    </p>
+
+</div>
+
+<!-- BANG CHEN VIDEO YOUTUBE -->
+
+<div id="quill-youtube-panel"
+    class="hidden border border-gold
+    rounded-xl p-4 bg-parchment space-y-3">
+
+    <div class="flex items-center justify-between">
+
+        <h4 class="font-bold text-crimson">
+
+            <i class="fa-brands fa-youtube
+                text-red-600 mr-2"></i>
+
+            Chèn video YouTube
+
+        </h4>
+
+        <button type="button"
+            onclick="closeQuillYoutubeDialog()"
+            class="text-crimson">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+    </div>
+
+    <label for="quill-youtube-url"
+        class="block text-sm font-bold">
+
+        Đường dẫn video YouTube
+
+    </label>
+
+    <input type="url"
+        id="quill-youtube-url"
+        placeholder="https://www.youtube.com/watch?v=..."
+        class="w-full border rounded-lg p-3 text-sm">
+
+    <p class="text-xs text-gray-500">
+
+        Hỗ trợ đường dẫn YouTube, Shorts và youtu.be.
+
+    </p>
+
+    <label for="quill-youtube-title"
+        class="block text-sm font-bold">
+
+        Tiêu đề video
+
+    </label>
+
+    <input type="text"
+        id="quill-youtube-title"
+        maxlength="200"
+        placeholder="Ví dụ: Thánh lễ tại Đền Thánh"
+        class="w-full border rounded-lg p-3 text-sm">
+
+    <p id="quill-youtube-error"
+        role="alert"
+        class="text-sm text-red-600">
+    </p>
+
+    <div class="flex gap-2">
+
+        <button type="button"
+            onclick="closeQuillYoutubeDialog()"
+            class="flex-1 border rounded-lg p-3
+            font-bold text-sm">
+
+            Hủy
+
+        </button>
+
+        <button type="button"
+            onclick="insertQuillYoutube()"
+            class="flex-1 bg-crimson text-white
+            rounded-lg p-3 font-bold text-sm">
+
+            <i class="fa-solid fa-plus mr-1"></i>
+            Chèn video
+
+        </button>
+
+    </div>
 
 </div>
 
