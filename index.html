@@ -2,9 +2,12 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-<
-<link rel="icon" type="image/png" href="./assets/images/logo.png">
-<link rel="apple-touch-icon" href="./assets/images/logo.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/png"
+      href="./assets/images/logo.jpg">
+<link rel="apple-touch-icon"
+      href="./assets/images/logo.jpg">
+
   <title>Đền Thánh Quốc Gia Sở Kiện | Trung Tâm Hành Hương Các Thánh Tử Đạo Việt Nam</title>
   <meta name="description"
   content="Đền Thánh Quốc Gia Sở Kiện - Trung tâm Hành hương Các Thánh Tử đạo Việt Nam. Tìm hiểu lịch sử, hạnh các Thánh, giờ lễ và hướng dẫn hành hương.">
@@ -71,34 +74,35 @@
       background-position: 0 0, 14px 14px;
     }
 
+
 .hero-gradient {
   background-color: #571111;
-
   background-image:
     linear-gradient(
       90deg,
-      rgba(55, 8, 8, 0.90) 0%,
-      rgba(55, 8, 8, 0.65) 45%,
-      rgba(55, 8, 8, 0.15) 100%
+      rgba(87, 17, 17, 0.95),
+      rgba(87, 17, 17, 0.45)
     ),
     url("./assets/images/banner.jpg");
 
-  background-size: cover;
-  background-position: center 35%;
+  background-size: cover, contain;
+  background-position: center, right center;
   background-repeat: no-repeat;
 }
 
 @media (max-width: 767px) {
   .hero-gradient {
-    background-position: center top;
+    background-size: cover, contain;
+    background-position: center, center top;
     background-image:
       linear-gradient(
-        rgba(55, 8, 8, 0.55),
-        rgba(55, 8, 8, 0.85)
+        rgba(87, 17, 17, 0.75),
+        rgba(87, 17, 17, 0.95)
       ),
       url("./assets/images/banner.jpg");
   }
 }
+
 
 
     .card-sacred {
