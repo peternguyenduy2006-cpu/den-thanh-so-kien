@@ -1791,7 +1791,162 @@
       document.getElementById('mobile-menu').classList.toggle('hidden');
     }
 
-    function toggleAppMode() {
+async function loginAdmin(event) {
+    event.preventDefault();
+
+    const email = document
+        .getElementById('admin-email').value.trim();
+
+    const password = document
+        .getElementById('admin-password').value;
+
+    const errorBox = document
+        .getElementById('admin-login-error');
+
+    const submitBtn = document
+        .getElementById('admin-login-submit');
+
+    errorBox.classList.add('hidden');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Đang đăng nhập...';
+
+    try {
+
+        // Xac thuc email va mat khau
+
+        const { data, error } =
+            await supabaseClient.auth.signInWithPassword({
+                email: email,
+                password: password
+            });
+
+        if (error || !data.user) {
+            throw new Error(
+                'Email hoặc mật khẩu không chính xác.'
+            );
+        }
+
+        // Kiem tra quyen quan tri
+
+        const { data: profile, error: profileError } =
+            await supabaseClient
+                .from('profiles')
+                .select('full_name, role, is_active')
+                .eq('id', data.user.id)
+                .single();
+
+        if (
+            profileError ||
+            !profile ||
+            !profile.is_active ||
+            profile.role !== 'super_admin'
+        ) {
+            await supabaseClient.auth.signOut();
+
+            throw new Error(
+                'Tài khoản không có quyền quản trị.'
+            );
+        }
+
+        // Dong cua so dang nhap
+
+        document
+            .getElementById('admin-login-dialog')
+            .close();
+
+        document
+            .getElementById('admin-login-form')
+            .reset();
+
+        // Mo giao dien quan tri
+
+        if (!isAdminMode) {
+            switchAppMode();
+        }
+
+        document
+            .getElementById('mode-switch-label')
+            .textContent = 'Đăng xuất';
+
+        showToast(
+            'Xin chào, ' + profile.full_name,
+            'info'
+        );
+
+    } catch (error) {
+
+        errorBox.textContent = error.message;
+        errorBox.classList.remove('hidden');
+
+    } finally {
+
+        document
+            .getElementById('admin-password')
+            .value = '';
+
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Đăng nhập';
+
+    }
+}
+
+async function toggleAppMode() {
+    const btn = document.getElementById('mode-switch-btn');
+    btn.disabled = true;
+
+    try {
+        // Dang xuat neu dang o che do Admin
+        if (isAdminMode) {
+            const { error } =
+                await supabaseClient.auth.signOut();
+
+            if (error) throw error;
+
+            switchAppMode();
+            showToast('Đã đăng xuất thành công', 'info');
+            return;
+        }
+
+        // Kiem tra tai khoan da dang nhap
+        const { data, error } =
+            await supabaseClient.auth.getUser();
+
+        if (error || !data.user) {
+            document.getElementById('admin-login-dialog')
+                .showModal();
+            return;
+        }
+
+        // Kiem tra quyen quan tri
+        const { data: profile, error: profileError } =
+            await supabaseClient
+                .from('profiles')
+                .select('full_name, role, is_active')
+                .eq('id', data.user.id)
+                .single();
+
+        if (
+            profileError ||
+            !profile ||
+            !profile.is_active ||
+            profile.role !== 'super_admin'
+        ) {
+            await supabaseClient.auth.signOut();
+            alert('Bạn không có quyền quản trị.');
+            return;
+        }
+
+        switchAppMode();
+
+    } catch (error) {
+        console.error(error);
+        alert('Không thể xác thực tài khoản.');
+    } finally {
+        btn.disabled = false;
+    }
+}
+
+    function switchAppMode() {
       isAdminMode = !isAdminMode;
       const visitorApp = document.getElementById('visitor-app');
       const adminApp = document.getElementById('admin-app');
@@ -2334,5 +2489,90 @@
       renderMartyrs();
     };
   </script>
+
+<!-- ADMIN LOGIN DIALOG -->
+<dialog id="admin-login-dialog"
+    class="rounded-2xl p-0 w-[92%] max-w-md shadow-2xl backdrop:bg-black/60">
+
+    <div class="bg-white p-6 sm:p-8">
+
+        <div class="flex justify-end">
+            <button type="button"
+                onclick="document.getElementById('admin-login-dialog').close()"
+                class="text-gray-500 hover:text-red-800 text-xl">
+                &times;
+            </button>
+        </div>
+
+        <div class="text-center mb-6">
+
+            <img src="./assets/images/logo.png"
+                alt="Logo Den Thanh"
+                class="w-20 h-20 object-contain mx-auto mb-3">
+
+            <h2 class="text-2xl font-bold text-red-900">
+                CỔNG QUẢN TRỊ
+            </h2>
+
+            <p class="text-sm text-gray-600 mt-2">
+                Đền Thánh Quốc Gia Sở Kiện
+            </p>
+
+        </div>
+
+        <form id="admin-login-form"
+            onsubmit="loginAdmin(event)"
+            class="space-y-4">
+
+            <div>
+                <label for="admin-email"
+                    class="block font-semibold mb-2">
+                    Địa chỉ email
+                </label>
+
+                <input type="email"
+                    id="admin-email"
+                    autocomplete="username"
+                    placeholder="Nhập email quản trị"
+                    required
+                    class="w-full border rounded-xl p-3">
+            </div>
+
+            <div>
+                <label for="admin-password"
+                    class="block font-semibold mb-2">
+                    Mật khẩu
+                </label>
+
+                <input type="password"
+                    id="admin-password"
+                    autocomplete="current-password"
+                    placeholder="Nhập mật khẩu"
+                    required
+                    class="w-full border rounded-xl p-3">
+            </div>
+
+            <p id="admin-login-error"
+                role="alert"
+                class="text-red-600 text-sm hidden">
+            </p>
+
+            <button type="submit"
+                id="admin-login-submit"
+                class="w-full bg-red-900 text-white font-bold rounded-xl p-3 hover:bg-red-800">
+
+                Đăng nhập
+
+            </button>
+
+        </form>
+
+        <p class="text-center text-xs text-gray-500 mt-5">
+            Dành riêng cho nhân sự được cấp quyền
+        </p>
+
+    </div>
+
+</dialog>
 </body>
 </html>
