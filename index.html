@@ -76,40 +76,16 @@
 
 
 
+
 .hero-gradient {
   background: linear-gradient(
     135deg,
     #571111 0%,
     #7A1C1C 55%,
     #2C1810 100%
-  );
+  ) !important;
 }
 
-.shrine-banner {
-  width: 100%;
-  background: #FFFFFF;
-  overflow: hidden;
-}
-
-.shrine-banner-image {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 300px;
-  object-fit: contain;
-  margin: 0 auto;
-}
-
-@media (max-width: 767px) {
-  .shrine-banner-image {
-    max-height: 180px;
-  }
-
-  #sec-home h1 {
-    font-size: 29px;
-    line-height: 1.2;
-  }
-}
     .card-sacred {
       background: #FFFFFF;
       border: 1px solid #E4DCCB;
@@ -471,8 +447,15 @@
       <!-- =================================================================== -->
       <!-- SECTION 1: TRANG CHỦ (MỤC 1)                                        -->
       <!-- =================================================================== -->
-      <section id="sec-home" class="visitor-section space-y-12 pb-16">
-        <!-- Hero Banner -->  
+      <section id="sec-home" class="visitor-section space-y-12 pb-16">    
+    <!-- Hero Banner -->
+    <div style="width:100%; background:#fff;">
+      <img
+        src="./assets/images/banner.jpg"
+        alt="Đền Thánh Quốc Gia Sở Kiện"
+        style="display:block; width:100%; height:auto; max-height:280px; object-fit:contain; margin:auto;"
+      />
+    </div>
       <div class="shrine-banner">
         <img
           src="./assets/images/banner.jpg"
