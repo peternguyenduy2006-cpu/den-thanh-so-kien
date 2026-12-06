@@ -1211,45 +1211,39 @@
         </div>
 
         <!-- News & Events -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <article class="card-sacred rounded-2xl p-6 space-y-3">
-            <span class="text-xs font-bold px-2.5 py-1 rounded bg-crimson-soft text-crimson">Tin sinh hoạt</span>
-            <h3 class="font-display text-lg font-bold text-ink">Hơn 3.000 tín hữu hành hương về Sở Kiện dịp đầu tháng</h3>
-            <p class="text-sm text-ink-muted">Các đoàn hành hương từ nhiều giáo phận đã quy tụ tham dự rước kiệu thánh tích và Thánh lễ trọng thể tại quảng trường Đền Thánh.</p>
-            <div class="pt-2 flex items-center justify-between text-xs text-ink-muted">
-              <span>02/12/2026</span>
-              <button onclick="playTTS('Tin sinh hoạt Đền Thánh', 'Hơn 3.000 tín hữu hành hương về Sở Kiện dịp đầu tháng. Các đoàn hành hương từ nhiều giáo phận đã quy tụ tham dự rước kiệu thánh tích và Thánh lễ trọng thể.')" class="font-bold text-crimson hover:underline">
-                <i class="fa-solid fa-volume-high mr-1"></i> Nghe tin
-              </button>
-            </div>
-          </article>
 
-          <article class="card-sacred rounded-2xl p-6 space-y-3">
-            <span class="text-xs font-bold px-2.5 py-1 rounded bg-gold-soft text-gold-dark">Tư liệu lịch sử</span>
-            <h3 class="font-display text-lg font-bold text-ink">Số hóa 120 tư liệu cổ về Địa phận Tây Đàng Ngoài</h3>
-            <p class="text-sm text-ink-muted">Ban Lưu trữ Đền Thánh hoàn tất việc phục chế và số hóa các bản ghi chép lịch sử phục vụ công tác nghiên cứu đức tin.</p>
-            <div class="pt-2 flex items-center justify-between text-xs text-ink-muted">
-              <span>25/11/2026</span>
-              <button onclick="showToast('Đang tải bộ tài liệu số hóa (PDF - 4.2MB)...', 'success')" class="font-bold text-crimson hover:underline">
-                <i class="fa-solid fa-download mr-1"></i> Tải PDF
-              </button>
-            </div>
-          </article>
+<!-- News & Events - SUPABASE -->
+<div class="space-y-5">
 
-          <article class="card-sacred rounded-2xl p-6 space-y-3">
-            <span class="text-xs font-bold px-2.5 py-1 rounded bg-emerald-50 text-emerald-700">Thánh nhạc</span>
-            <h3 class="font-display text-lg font-bold text-ink">Tuyển tập Thánh ca Kính Các Thánh Tử Đạo Việt Nam</h3>
-            <p class="text-sm text-ink-muted">Gồm các bài ca nhập lễ, dâng lễ, hiệp lễ và bài ca tôn vinh Các Thánh Tử đạo do Ca đoàn Đền Thánh thể hiện.</p>
-            <div class="pt-2 flex items-center justify-between text-xs text-ink-muted">
-              <span>Âm thanh · MP3</span>
-              <button onclick="showToast('Đang phát bản thánh ca: Bài Ca Các Thánh Tử Đạo Việt Nam', 'info')" class="font-bold text-crimson hover:underline">
-                <i class="fa-solid fa-music mr-1"></i> Nghe thánh ca
-              </button>
-            </div>
-          </article>
-        </div>
+    <div class="flex flex-wrap items-center justify-between gap-3">
+
+        <h2 class="font-display text-2xl font-bold text-crimson">
+            Tin tức & Sự kiện
+        </h2>
+
+        <button type="button"
+            onclick="loadPublicArticles()"
+            class="border border-parchment-border rounded-lg px-4 py-2 text-sm font-bold text-crimson">
+
+            <i class="fa-solid fa-rotate-right mr-1"></i>
+            Làm mới
+
+        </button>
+
+    </div>
+
+    <div id="public-articles-list"
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <p class="text-sm text-ink-muted col-span-full text-center py-8">
+            Đang tải tin tức...
+        </p>
+
+    </div>
+
+</div>
       </section>
-
+      
       <!-- =================================================================== -->
       <!-- SECTION 9: THÁNH LỄ & SINH HOẠT TRỰC TUYẾN (MỤC 9)                  -->
       <!-- =================================================================== -->
@@ -1927,6 +1921,235 @@ function createArticleSlug(title) {
 
 // DOC DANH SACH BAI VIET
 
+// =====================================
+// TIN TUC CONG KHAI - SUPABASE
+// =====================================
+
+async function loadPublicArticles() {
+
+    const list = document.getElementById(
+        'public-articles-list'
+    );
+
+    if (!list) return;
+
+    list.textContent = 'Đang tải tin tức...';
+
+    try {
+
+        const { data, error } =
+            await supabaseClient
+                .from('articles')
+                .select(
+                    'id, title, summary, content, category, author_name, image_url, published_at'
+                )
+                .eq('status', 'published')
+                .order('published_at', {
+                    ascending: false,
+                    nullsFirst: false
+                })
+                .limit(50);
+
+        if (error) throw error;
+
+        list.replaceChildren();
+
+        if (!data.length) {
+            list.textContent =
+                'Hiện chưa có bài viết được xuất bản.';
+            return;
+        }
+
+        data.forEach(article => {
+
+            const card = document.createElement('article');
+
+            card.className =
+                'card-sacred rounded-2xl overflow-hidden bg-white flex flex-col';
+
+            // ANH DAI DIEN
+
+            if (article.image_url) {
+
+                try {
+
+                    const url = new URL(article.image_url);
+
+                    if (url.protocol === 'https:') {
+
+                        const img =
+                            document.createElement('img');
+
+                        img.src = url.href;
+                        img.alt = article.title;
+                        img.loading = 'lazy';
+
+                        img.className =
+                            'w-full h-48 object-cover';
+
+                        img.onerror = () => img.remove();
+
+                        card.appendChild(img);
+                    }
+
+                } catch {
+                    // Bo qua duong dan anh khong hop le
+                }
+            }
+
+            const body = document.createElement('div');
+
+            body.className = 'p-5 space-y-3';
+
+            // CHUYEN MUC
+
+            const category =
+                document.createElement('span');
+
+            category.className =
+                'inline-block text-xs font-bold px-3 py-1 rounded bg-crimson-soft text-crimson';
+
+            category.textContent =
+                article.category || 'Tin tức Đền Thánh';
+
+            // TIEU DE
+
+            const title =
+                document.createElement('h3');
+
+            title.className =
+                'font-display text-xl font-bold text-crimson break-words';
+
+            title.textContent = article.title;
+
+            // TOM TAT
+
+            const summary =
+                document.createElement('p');
+
+            summary.className =
+                'text-sm text-ink-muted break-words';
+
+            summary.textContent =
+                article.summary ||
+                (article.content || '').slice(0, 160);
+
+            // NGAY DANG VA TAC GIA
+
+            const meta =
+                document.createElement('p');
+
+            meta.className =
+                'text-xs text-gray-500';
+
+            const date = article.published_at
+                ? new Date(article.published_at)
+                    .toLocaleDateString('vi-VN', {
+                        timeZone: 'Asia/Ho_Chi_Minh'
+                    })
+                : '';
+
+            meta.textContent = [
+                date,
+                article.author_name
+            ].filter(Boolean).join(' · ');
+
+            // CAC NUT CHUC NANG
+
+            const actions =
+                document.createElement('div');
+
+            actions.className =
+                'flex flex-wrap gap-3 pt-3 border-t';
+
+            // DOC CHI TIET
+
+            const readBtn =
+                document.createElement('button');
+
+            readBtn.type = 'button';
+
+            readBtn.className =
+                'bg-crimson text-white px-4 py-2 rounded-lg text-sm font-bold';
+
+            readBtn.textContent = 'Đọc chi tiết';
+
+            readBtn.onclick = () =>
+                openPublicArticle(article);
+
+            // NGHE TIN
+
+            const listenBtn =
+                document.createElement('button');
+
+            listenBtn.type = 'button';
+
+            listenBtn.className =
+                'border text-crimson px-4 py-2 rounded-lg text-sm font-bold';
+
+            listenBtn.textContent = 'Nghe tin';
+
+            listenBtn.onclick = () =>
+                playTTS(
+                    article.title,
+                    article.content || article.summary || ''
+                );
+
+            actions.append(readBtn, listenBtn);
+
+            body.append(
+                category,
+                title,
+                summary,
+                meta,
+                actions
+            );
+
+            card.appendChild(body);
+
+            list.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        console.error(error);
+
+        list.textContent =
+            'Không thể tải tin tức. Vui lòng nhấn Làm mới.';
+
+    }
+}
+
+// MO NOI DUNG CHI TIET BAI VIET
+
+function openPublicArticle(article) {
+
+    document.getElementById(
+        'public-article-title'
+    ).textContent = article.title;
+
+    document.getElementById(
+        'public-article-content'
+    ).textContent = article.content || '';
+
+    document.getElementById(
+        'public-article-author'
+    ).textContent = article.author_name || '';
+
+    document.getElementById(
+        'public-article-dialog'
+    ).showModal();
+
+}
+
+// TU DONG TAI TIN TUC KHI MO WEBSITE
+
+document.addEventListener(
+    'DOMContentLoaded',
+    loadPublicArticles
+);
+
 async function loadCmsArticles() {
 
     const version = ++cmsArticleLoadVersion;
@@ -2309,6 +2532,7 @@ async function saveCmsArticle(event) {
         );
 
         await loadCmsArticles();
+        await loadPublicArticles();
 
     } catch (error) {
 
@@ -3338,5 +3562,61 @@ document.getElementById('article-editor-dialog')
     </div>
 
 </dialog>
+
+<!-- PUBLIC ARTICLE DETAIL -->
+<dialog id="public-article-dialog"
+    class="w-[95%] max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl p-0 shadow-2xl backdrop:bg-black/60">
+
+    <div class="bg-white p-5 sm:p-10 space-y-5">
+
+        <div class="flex justify-end">
+            <button type="button"
+                aria-label="Đóng bài viết"
+                onclick="document.getElementById('public-article-dialog').close()"
+                class="text-2xl text-crimson font-bold">
+                &times;
+            </button>
+        </div>
+
+        <div class="flex items-center gap-3 border-b pb-4">
+
+            <img src="./assets/images/logo.jpg"
+                alt="Logo Đền Thánh"
+                class="w-12 h-12 object-contain">
+
+            <span class="text-sm font-bold text-crimson">
+                ĐỀN THÁNH QUỐC GIA SỞ KIỆN
+            </span>
+
+        </div>
+
+        <h1 id="public-article-title"
+            class="font-display text-3xl font-bold text-crimson break-words">
+        </h1>
+
+        <p id="public-article-author"
+            class="text-sm text-gray-500">
+        </p>
+
+        <div id="public-article-content"
+            class="text-base leading-relaxed whitespace-pre-wrap break-words text-ink">
+        </div>
+
+        <div class="border-t pt-4 text-center">
+
+            <button type="button"
+                onclick="document.getElementById('public-article-dialog').close()"
+                class="bg-crimson text-white px-6 py-3 rounded-xl font-bold">
+
+                Đóng bài viết
+
+            </button>
+
+        </div>
+
+    </div>
+
+</dialog>
+
 </body>
 </html>
