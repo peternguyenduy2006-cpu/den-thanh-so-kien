@@ -1125,6 +1125,89 @@ body:has(#tts-player-bar:not(.hidden)) {
     }
 }
 
+/* ==================================
+   GIAO DIEN DOC BAO DIEN TU
+   ================================== */
+
+#public-article-dialog {
+    width: calc(100% - 32px);
+    max-width: 1000px;
+    max-height: 94vh;
+    padding: 0;
+    border: 1px solid #ded5c3;
+    border-radius: 16px;
+    background: #ffffff;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+#public-article-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.65);
+}
+
+#public-article-title {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: #7A1C1C;
+    line-height: 1.35;
+    margin: 20px 0 14px;
+    overflow-wrap: anywhere;
+}
+
+#public-article-author {
+    font-size: 14px;
+    color: #78716C;
+    line-height: 1.6;
+}
+
+#public-article-image {
+    width: 100%;
+    max-height: 600px;
+    object-fit: contain;
+    border-radius: 8px;
+    margin: 24px auto;
+}
+
+#public-article-content {
+    font-size: 18px;
+    line-height: 1.85;
+    color: #292524;
+}
+
+#public-article-content p {
+    margin-bottom: 18px;
+}
+
+#public-article-content img {
+    max-width: 100%;
+    height: auto;
+}
+
+@media (max-width: 767px) {
+
+    #public-article-dialog {
+        width: calc(100% - 12px);
+        max-width: none;
+        max-height: 96vh;
+        border-radius: 10px;
+    }
+
+    #public-article-title {
+        font-size: 27px;
+        line-height: 1.35;
+    }
+
+    #public-article-content {
+        font-size: 17px;
+        line-height: 1.8;
+    }
+
+    #public-article-author {
+        font-size: 12px;
+    }
+}
+
   </style>
  
 <!-- SUPABASE CONNECTION -->
@@ -3206,7 +3289,26 @@ listenButton.onclick = () => {
 };
 
 
-    actions.append(readButton, listenButton);
+    
+actions.append(readButton);
+
+if (getSafeArticleMediaUrl(
+    article.audio_url,
+    'audio'
+)) {
+
+    listenButton.onclick = () => {
+
+        openPublicArticle(article);
+
+        listenCurrentArticle();
+
+    };
+
+    actions.append(listenButton);
+
+}
+
 
     body.append(
         category,
@@ -3221,6 +3323,42 @@ listenButton.onclick = () => {
     return card;
 
 }
+
+// MO BAI VIET TU LIEN KET CHIA SE
+
+let sharedArticleHandled = false;
+
+function openSharedArticle() {
+
+    if (sharedArticleHandled) return;
+
+    const params = new URLSearchParams(
+        window.location.search
+    );
+
+    const articleId = params.get('article');
+
+    if (!articleId) return;
+
+    const article = publicNewsArticles.find(
+        item => String(item.id) === articleId
+    );
+
+    sharedArticleHandled = true;
+
+    if (article) {
+
+        openPublicArticle(article);
+
+    } else {
+
+        alert(
+            'Bài viết không tồn tại hoặc chưa được xuất bản.'
+        );
+
+    }
+}
+
 
 // DOC DANH SACH BAI VIET
 
@@ -3261,6 +3399,7 @@ async function loadPublicArticles() {
                         category,
                         author_name,
                         image_url,
+                        audio_url,
                         published_at
                     `)
                     .eq('status', 'published')
@@ -3298,6 +3437,7 @@ async function loadPublicArticles() {
         renderPublicNewsCategories();
 
         renderPublicNews();
+        openSharedArticle();
 
     } catch (error) {
 
@@ -3511,6 +3651,304 @@ function renderArticleMedia(container) {
     });
 }
 
+// =====================================
+// CONG CU DOC BAI VIET DIEN TU
+// =====================================
+
+let currentPublicArticle = null;
+let publicArticleFontSize = 18;
+
+// TAO DUONG DAN RIENG CUA BAI VIET
+
+function getCurrentArticleLink() {
+
+    const url = new URL(window.location.href);
+
+    url.search = '';
+    url.hash = 'media';
+
+    if (currentPublicArticle?.id) {
+
+        url.searchParams.set(
+            'article',
+            currentPublicArticle.id
+        );
+
+    }
+
+    return url.href;
+}
+
+// SAO CHEP LIEN KET
+
+async function copyCurrentArticleLink() {
+
+    if (!currentPublicArticle) return;
+
+    const url = getCurrentArticleLink();
+
+    try {
+
+        await navigator.clipboard.writeText(url);
+
+        alert('Đã sao chép liên kết bài viết.');
+
+    } catch {
+
+        prompt('Sao chép đường dẫn bài viết:', url);
+
+    }
+}
+
+// CHIA SE BAI VIET
+
+async function shareCurrentArticle() {
+
+    if (!currentPublicArticle) return;
+
+    const data = {
+        title: currentPublicArticle.title,
+        url: getCurrentArticleLink()
+    };
+
+    if (navigator.share) {
+
+        try {
+
+            await navigator.share(data);
+
+        } catch (error) {
+
+            if (error.name !== 'AbortError') {
+
+                await copyCurrentArticleLink();
+
+            }
+        }
+
+    } else {
+
+        await copyCurrentArticleLink();
+
+    }
+}
+
+// TANG GIAM CO CHU
+
+function changeArticleFontSize(amount) {
+
+    publicArticleFontSize = Math.max(
+        14,
+        Math.min(
+            26,
+            publicArticleFontSize + amount
+        )
+    );
+
+    document.getElementById(
+        'public-article-content'
+    ).style.fontSize =
+        publicArticleFontSize + 'px';
+
+}
+
+// NGHE BAN DOC MP3
+
+function listenCurrentArticle() {
+
+    if (!currentPublicArticle) return;
+
+    const url = getSafeArticleMediaUrl(
+        currentPublicArticle.audio_url,
+        'audio'
+    );
+
+    if (!url) {
+
+        alert('Bài viết chưa có bản đọc MP3.');
+
+        return;
+
+    }
+
+    const player = document.getElementById(
+        'public-article-audio'
+    );
+
+    if (player.src !== url) {
+
+        player.src = url;
+
+    }
+
+    player.classList.remove('hidden');
+
+    player.play().catch(error => {
+
+        console.error(error);
+
+        alert('Vui lòng nhấn nút phát âm thanh.');
+
+    });
+}
+
+// CAP NHAT THANH CONG CU
+
+function updatePublicArticleTools(article) {
+
+    currentPublicArticle = article;
+
+    publicArticleFontSize =
+        window.innerWidth < 768 ? 17 : 18;
+
+    document.getElementById(
+        'public-article-content'
+    ).style.fontSize =
+        publicArticleFontSize + 'px';
+
+    const player = document.getElementById(
+        'public-article-audio'
+    );
+
+    player.pause();
+
+    player.removeAttribute('src');
+
+    player.load();
+
+    player.classList.add('hidden');
+
+    const audioUrl = getSafeArticleMediaUrl(
+        article.audio_url,
+        'audio'
+    );
+
+    document.getElementById(
+        'public-article-listen'
+    ).classList.toggle(
+        'hidden',
+        !audioUrl
+    );
+
+}
+
+// =====================================
+// HIEN THI BAI VIET LIEN QUAN
+// =====================================
+
+function renderRelatedArticles(article) {
+
+    const section = document.getElementById(
+        'public-related-section'
+    );
+
+    const container = document.getElementById(
+        'public-related-articles'
+    );
+
+    container.replaceChildren();
+
+    const otherArticles =
+        publicNewsArticles.filter(
+            item => item.id !== article.id
+        );
+
+    const sameCategory =
+        otherArticles.filter(
+            item => item.category === article.category
+        );
+
+    const differentCategory =
+        otherArticles.filter(
+            item => item.category !== article.category
+        );
+
+    const related = [
+        ...sameCategory,
+        ...differentCategory
+    ].slice(0, 4);
+
+    section.classList.toggle(
+        'hidden',
+        related.length === 0
+    );
+
+    related.forEach(item => {
+
+        const card = document.createElement('button');
+
+        card.type = 'button';
+
+        card.className =
+            'flex gap-3 text-left border ' +
+            'rounded-xl p-3 bg-white ' +
+            'hover:bg-parchment';
+
+        const image = document.createElement('img');
+
+        image.className =
+            'w-24 h-20 object-cover rounded-lg';
+
+        image.alt = item.title;
+
+        image.src = './assets/images/banner.jpg';
+
+        image.loading = 'lazy';
+
+        try {
+
+            const url = new URL(item.image_url);
+
+            if (url.protocol === 'https:') {
+
+                image.src = url.href;
+
+            }
+
+        } catch {}
+
+        image.onerror = () => {
+
+            image.onerror = null;
+
+            image.src = './assets/images/banner.jpg';
+
+        };
+
+        const body = document.createElement('div');
+
+        body.className = 'flex-1 min-w-0';
+
+        const category = document.createElement('p');
+
+        category.className =
+            'text-xs font-bold text-gold-dark mb-1';
+
+        category.textContent =
+            item.category || 'Tin tức';
+
+        const title = document.createElement('h4');
+
+        title.className =
+            'font-bold text-crimson text-sm';
+
+        title.textContent = item.title;
+
+        body.append(category, title);
+
+        card.append(image, body);
+
+        card.onclick = () => {
+
+            openPublicArticle(item);
+
+        };
+
+        container.append(card);
+
+    });
+}
+
 // MO NOI DUNG CHI TIET BAI VIET
 
 
@@ -3580,9 +4018,23 @@ renderArticleMedia(contentBox);
         image.classList.add('hidden');
     }
 
-    document.getElementById(
-        'public-article-dialog'
-    ).showModal();
+    
+updatePublicArticleTools(article);
+
+renderRelatedArticles(article);
+
+const articleDialog = document.getElementById(
+    'public-article-dialog'
+);
+
+if (!articleDialog.open) {
+
+    articleDialog.showModal();
+
+}
+
+articleDialog.scrollTop = 0;
+
 
 }
 
@@ -7843,9 +8295,95 @@ document.getElementById('article-editor-dialog')
             loading="lazy"
             class="hidden w-full max-h-[500px] object-contain rounded-xl">
 
+<!-- CONG CU DOC BAI VIET -->
+
+<div id="public-article-tools"
+    class="flex flex-wrap items-center gap-2
+    border-y border-parchment-border py-3 my-4">
+
+    <button type="button"
+        onclick="listenCurrentArticle()"
+        id="public-article-listen"
+        class="bg-crimson text-white rounded-lg
+        px-3 py-2 text-sm font-bold hidden">
+
+        <i class="fa-solid fa-headphones mr-1"></i>
+        Nghe bài viết
+
+    </button>
+
+    <button type="button"
+        onclick="shareCurrentArticle()"
+        class="border rounded-lg px-3 py-2 text-sm">
+
+        <i class="fa-solid fa-share-nodes mr-1"></i>
+        Chia sẻ
+
+    </button>
+
+    <button type="button"
+        onclick="copyCurrentArticleLink()"
+        class="border rounded-lg px-3 py-2 text-sm">
+
+        <i class="fa-solid fa-link mr-1"></i>
+        Sao chép
+
+    </button>
+
+    <button type="button"
+        onclick="changeArticleFontSize(-1)"
+        aria-label="Giảm cỡ chữ"
+        class="border rounded-lg px-3 py-2
+        font-bold text-sm">
+
+        A−
+
+    </button>
+
+    <button type="button"
+        onclick="changeArticleFontSize(1)"
+        aria-label="Tăng cỡ chữ"
+        class="border rounded-lg px-3 py-2
+        font-bold text-sm">
+
+        A+
+
+    </button>
+
+</div>
+
+<!-- TRINH PHAT MP3 BAI VIET -->
+
+<audio id="public-article-audio"
+    controls
+    preload="none"
+    class="hidden w-full my-3">
+</audio>
+
         <div id="public-article-content"
             class="text-base leading-relaxed whitespace-pre-wrap break-words text-ink">
         </div>
+
+<!-- BAI VIET LIEN QUAN -->
+
+<div id="public-related-section"
+    class="hidden border-t
+    border-parchment-border mt-8 pt-6">
+
+    <h3 class="font-display text-2xl
+        font-bold text-crimson mb-4">
+
+        Bài viết liên quan
+
+    </h3>
+
+    <div id="public-related-articles"
+        class="grid grid-cols-1
+        sm:grid-cols-2 gap-4">
+
+    </div>
+
+</div>
 
         <div class="border-t pt-4 text-center">
 
