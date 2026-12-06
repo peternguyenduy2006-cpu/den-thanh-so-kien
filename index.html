@@ -1753,6 +1753,78 @@ body:has(#tts-player-bar:not(.hidden)) {
 
 }
 
+/* QUILL - HANH THANH */
+
+#martyr-quill-container {
+    background: white;
+    border-radius: 8px;
+    min-width: 0;
+}
+
+#martyr-quill-editor .ql-editor {
+    min-height: 350px;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+#martyr-quill-editor .ql-editor h2,
+#martyr-quill-editor .ql-editor h3 {
+    color: #7A1C1C;
+}
+
+#martyr-quill-editor .ql-editor img {
+    max-width: 100%;
+    height: auto;
+}
+
+#martyr-word-count {
+    padding: 8px;
+}
+
+/* THU VIEN HANH THANH */
+
+#martyr-media-dialog {
+    width: calc(100% - 20px);
+    max-width: 1100px;
+    max-height: 90vh;
+    border: 1px solid #C59B27;
+    border-radius: 16px;
+    padding: 0;
+    background: #FAF7F2;
+    overflow: hidden;
+}
+
+#martyr-media-dialog[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+#martyr-media-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.martyr-media-content {
+    min-height: 0;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+@media (max-width: 767px) {
+
+    #martyr-quill-editor .ql-editor {
+        min-height: 280px;
+        font-size: 16px;
+    }
+
+    .martyr-media-content {
+        padding: 10px;
+    }
+
+}
+
   </style>
  
 <!-- SUPABASE CONNECTION -->
@@ -9460,7 +9532,8 @@ async function openMartyrEditor(id = null) {
             return;
 
         }
-
+martyrQuill = null;
+martyrBiographyOriginal = '';
         martyrEditorOriginal = item;
 
         buildMartyrEditorFields();
@@ -9564,6 +9637,9 @@ async function openMartyrEditor(id = null) {
             dialog.showModal();
 
         }
+        initMartyrQuill(item);
+
+addMartyrMediaButtons();
 
     } catch (error) {
 
@@ -9829,16 +9905,37 @@ async function saveCmsMartyr(event) {
 
         }
 
-        // BAO TOAN NOI DUNG HTML CU
+        
+// LUU HANH THANH CO DINH DANG QUILL
 
-        if (
-            payload.biography !==
-            (martyrEditorOriginal?.biography || null)
-        ) {
+if (martyrQuill) {
 
-            payload.biography_html = null;
+    const html = martyrQuill.getSemanticHTML();
 
-        }
+    const changed =
+        html !== martyrBiographyOriginal;
+
+    if (!martyrEditorOriginal || changed) {
+
+        payload.biography =
+            martyrQuill.getText().trim() || null;
+
+        payload.biography_html =
+            payload.biography
+
+                ? sanitizeArticleHtml(html)
+
+                : null;
+
+    } else {
+
+        payload.biography =
+            martyrEditorOriginal.biography;
+
+    }
+
+}
+
 
         // KIEM TRA SU LIEU
 
@@ -9975,6 +10072,449 @@ async function saveCmsMartyr(event) {
         button.disabled = false;
 
     }
+
+}
+
+// =====================================
+// QUILL - TRINH SOAN THAO HANH THANH
+// =====================================
+
+let martyrQuill = null;
+let martyrBiographyOriginal = '';
+
+function initMartyrQuill(item) {
+
+    const textarea = document.getElementById(
+        'martyr-field-biography'
+    );
+
+    if (!textarea) return;
+
+    textarea.classList.add('hidden');
+
+    const container = document.createElement('div');
+
+    container.id = 'martyr-quill-container';
+
+    const editor = document.createElement('div');
+
+    editor.id = 'martyr-quill-editor';
+
+    container.append(editor);
+
+    textarea.after(container);
+
+    martyrQuill = new Quill(editor, {
+
+        theme: 'snow',
+
+        placeholder:
+            'Bắt đầu biên soạn hạnh thánh...',
+
+        modules: {
+
+            toolbar: [
+
+                [{ header: [2, 3, 4, false] }],
+
+                ['bold', 'italic', 'underline'],
+
+                [{ color: [] }, { background: [] }],
+
+                [{ align: [] }],
+
+                [
+                    { list: 'ordered' },
+                    { list: 'bullet' }
+                ],
+
+                ['blockquote', 'link'],
+
+                ['clean']
+
+            ],
+
+            history: {
+
+                delay: 1000,
+
+                maxStack: 100,
+
+                userOnly: true
+
+            }
+
+        }
+
+    });
+
+    if (item?.biography_html) {
+
+        martyrQuill.clipboard.dangerouslyPasteHTML(
+            sanitizeArticleHtml(item.biography_html),
+            'silent'
+        );
+
+    } else {
+
+        martyrQuill.setText(
+            item?.biography || '',
+            'silent'
+        );
+
+    }
+
+    martyrQuill.history.clear();
+
+    const counter = document.createElement('p');
+
+    counter.id = 'martyr-word-count';
+
+    counter.className =
+        'text-xs text-gray-500 mt-2';
+
+    container.append(counter);
+
+    martyrQuill.on(
+        'text-change',
+        syncMartyrBiography
+    );
+
+    syncMartyrBiography();
+
+    martyrBiographyOriginal =
+        martyrQuill.getSemanticHTML();
+
+}
+
+// DONG BO NOI DUNG HANH THANH
+
+function syncMartyrBiography() {
+
+    if (!martyrQuill) return;
+
+    const text = martyrQuill.getText().trim();
+
+    const textarea = document.getElementById(
+        'martyr-field-biography'
+    );
+
+    if (textarea) {
+
+        textarea.value = text;
+
+    }
+
+    const words = text
+
+        ? text.split(/\s+/).length
+
+        : 0;
+
+    const counter = document.getElementById(
+        'martyr-word-count'
+    );
+
+    if (counter) {
+
+        counter.textContent =
+            words + ' từ · Hạnh thánh chi tiết';
+
+    }
+
+}
+
+// =====================================
+// THU VIEN TAI NGUYEN HANH THANH
+// =====================================
+
+let martyrMediaTarget = null;
+let martyrMediaType = null;
+
+function addMartyrMediaButtons() {
+
+    const fields = [
+
+        ['image_url', 'image'],
+
+        ['audio_url', 'audio'],
+
+        ['document_url', 'pdf'],
+
+        ['biography', 'image']
+
+    ];
+
+    fields.forEach(([key, type]) => {
+
+        const field = document.getElementById(
+            'martyr-field-' + key
+        );
+
+        if (!field) return;
+
+        const button = document.createElement(
+            'button'
+        );
+
+        button.type = 'button';
+
+        button.className =
+            'w-full border border-gold ' +
+            'rounded-lg p-3 mt-2 bg-white ' +
+            'text-crimson font-bold text-sm';
+
+        button.textContent =
+
+            key === 'biography'
+
+                ? 'Chèn ảnh từ thư viện'
+
+                : 'Chọn từ thư viện';
+
+        button.onclick = () => {
+
+            openMartyrMediaPicker(key, type);
+
+        };
+
+        field.parentElement.append(button);
+
+    });
+
+}
+
+// MO THU VIEN
+
+async function openMartyrMediaPicker(key, type) {
+
+    if (!isAdminMode || martyrEditorSaving) {
+        return;
+    }
+
+    if (!document.getElementById(
+        'martyr-editor-dialog'
+    ).open) return;
+
+    martyrMediaTarget = key;
+    martyrMediaType = type;
+
+    const dialog = document.getElementById(
+        'martyr-media-dialog'
+    );
+
+    document.getElementById(
+        'martyr-media-search'
+    ).value = '';
+
+    document.getElementById(
+        'martyr-media-grid'
+    ).replaceChildren();
+
+    document.getElementById(
+        'martyr-media-status'
+    ).textContent = 'Đang tải tài nguyên...';
+
+    if (!dialog.open) {
+
+        dialog.showModal();
+
+    }
+
+    await loadMediaLibrary();
+
+    if (isAdminMode && dialog.open) {
+
+        renderMartyrMediaPicker();
+
+    }
+
+}
+
+// HIEN THI THU VIEN
+
+function renderMartyrMediaPicker() {
+
+    if (!isAdminMode) return;
+
+    const grid = document.getElementById(
+        'martyr-media-grid'
+    );
+
+    const keyword = normalizeMartyrText(
+
+        document.getElementById(
+            'martyr-media-search'
+        ).value
+
+    );
+
+    const items = mediaLibraryItems.filter(item => {
+
+        return getLibraryMediaType(item) ===
+            martyrMediaType &&
+
+            normalizeMartyrText([
+
+                item.title,
+
+                item.original_filename,
+
+                item.description
+
+            ].join(' ')).includes(keyword);
+
+    });
+
+    grid.replaceChildren();
+
+    document.getElementById(
+        'martyr-media-status'
+    ).textContent =
+        items.length + ' tài nguyên phù hợp.';
+
+    items.forEach(item => {
+
+        const url = martyrMediaType === 'image'
+
+            ? getLibrarySafeUrl(item.file_url)
+
+            : getSafeArticleMediaUrl(
+                item.file_url,
+                martyrMediaType
+            );
+
+        if (!url) return;
+
+        const button = document.createElement(
+            'button'
+        );
+
+        button.type = 'button';
+
+        button.className = 'media-picker-item';
+
+        const preview = document.createElement(
+            'div'
+        );
+
+        preview.className =
+            'media-library-preview';
+
+        if (martyrMediaType === 'image') {
+
+            const image = document.createElement(
+                'img'
+            );
+
+            image.src = url;
+
+            image.alt =
+                item.alt_text || item.title || '';
+
+            image.loading = 'lazy';
+
+            preview.append(image);
+
+        } else {
+
+            const icon = document.createElement('i');
+
+            icon.className =
+
+                martyrMediaType === 'audio'
+
+                    ? 'fa-solid fa-headphones'
+
+                    : 'fa-solid fa-file-pdf';
+
+            preview.append(icon);
+
+        }
+
+        const title = document.createElement('p');
+
+        title.className =
+            'media-library-info media-library-title';
+
+        title.textContent = item.title;
+
+        button.append(preview, title);
+
+        button.onclick = () => {
+
+            selectMartyrMedia(item, url);
+
+        };
+
+        grid.append(button);
+
+    });
+
+}
+
+// SU DUNG TAI NGUYEN
+
+function selectMartyrMedia(item, url) {
+
+    if (!isAdminMode || martyrEditorSaving) return;
+
+    if (!document.getElementById(
+        'martyr-editor-dialog'
+    ).open) return;
+
+    if (martyrMediaTarget === 'biography') {
+
+        if (!martyrQuill) return;
+
+        const index = martyrQuill.getLength() - 1;
+
+        martyrQuill.insertText(
+            index, '\n', 'user'
+        );
+
+        martyrQuill.insertEmbed(
+            index + 1,
+            'image',
+            url,
+            'user'
+        );
+
+        syncMartyrBiography();
+
+    } else {
+
+        const field = document.getElementById(
+            'martyr-field-' + martyrMediaTarget
+        );
+
+        if (field) {
+
+            field.value = url;
+
+        }
+
+        if (martyrMediaTarget === 'image_url') {
+
+            document.getElementById(
+                'martyr-field-image_alt'
+            ).value = item.alt_text || '';
+
+            document.getElementById(
+                'martyr-field-image_credit'
+            ).value = '';
+
+            document.getElementById(
+                'martyr-field-image_license'
+            ).value = '';
+
+        }
+
+    }
+
+    document.getElementById(
+        'martyr-media-dialog'
+    ).close();
 
 }
 
@@ -10619,6 +11159,15 @@ document.getElementById(
 )?.reset();
 
 martyrEditorOriginal = null;
+document.getElementById(
+    'martyr-media-dialog'
+)?.close();
+
+martyrQuill = null;
+
+martyrMediaTarget = null;
+
+martyrMediaType = null;
 cmsMartyrVisibleCount = 15;
 
 document.getElementById(
@@ -12400,6 +12949,45 @@ document.getElementById('article-editor-dialog')
         </div>
 
     </form>
+
+</dialog>
+
+<!-- THU VIEN TAI NGUYEN HANH THANH -->
+
+<dialog id="martyr-media-dialog">
+
+    <div class="martyr-editor-header">
+
+        <h3>Chọn tài nguyên hạnh thánh</h3>
+
+        <button type="button"
+            onclick="document.getElementById(
+                'martyr-media-dialog'
+            ).close()">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+    </div>
+
+    <div class="martyr-media-content">
+
+        <input type="search"
+            id="martyr-media-search"
+            oninput="renderMartyrMediaPicker()"
+            placeholder="Tìm tài nguyên..."
+            class="w-full border rounded-xl p-3">
+
+        <p id="martyr-media-status"
+            class="text-sm text-gray-500">
+        </p>
+
+        <div id="martyr-media-grid"
+            class="media-library-grid">
+        </div>
+
+    </div>
 
 </dialog>
 
