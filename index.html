@@ -3152,22 +3152,26 @@ function createPublicNewsCard(article, featured) {
 
     listenButton.textContent = 'Nghe tin';
 
-    listenButton.onclick = () => {
+   
+listenButton.onclick = () => {
 
-        if (typeof playTTS === 'function') {
+    if (typeof playTTS === 'function') {
 
-            playTTS(
-                article.content ||
-                article.summary ||
-                article.title
-            );
+        playTTS(
+            article.title || 'Tin tức Đền Thánh',
+            article.content ||
+            article.summary ||
+            article.title ||
+            ''
+        );
 
-        } else {
+    } else {
 
-            alert('Chức năng nghe tin chưa sẵn sàng.');
+        alert('Chức năng nghe tin chưa sẵn sàng.');
 
-        }
-    };
+    }
+};
+
 
     actions.append(readButton, listenButton);
 
