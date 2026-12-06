@@ -3290,24 +3290,17 @@ listenButton.onclick = () => {
 
 
     
-actions.append(readButton);
 
-if (getSafeArticleMediaUrl(
-    article.audio_url,
-    'audio'
-)) {
+listenButton.onclick = () => {
 
-    listenButton.onclick = () => {
+    openPublicArticle(article);
 
-        openPublicArticle(article);
+    listenCurrentArticle();
 
-        listenCurrentArticle();
+};
 
-    };
+actions.append(readButton, listenButton);
 
-    actions.append(listenButton);
-
-}
 
 
     body.append(
@@ -3765,7 +3758,7 @@ function listenCurrentArticle() {
 
     if (!url) {
 
-        alert('Bài viết chưa có bản đọc MP3.');
+        alert('Bản đọc tiếng Việt đang được cập nhật.');
 
         return;
 
@@ -3823,12 +3816,11 @@ function updatePublicArticleTools(article) {
         'audio'
     );
 
-    document.getElementById(
-        'public-article-listen'
-    ).classList.toggle(
-        'hidden',
-        !audioUrl
-    );
+    
+document.getElementById(
+    'public-article-listen'
+).classList.remove('hidden');
+
 
 }
 
