@@ -264,6 +264,168 @@
 #sec-home > div:nth-child(2) {
   margin-top: 0 !important;
 }
+
+/* ==================================
+   TRINH SOAN THAO BAI VIET CHUYEN NGHIEP
+   ================================== */
+
+#article-rich-editor {
+    background: #ffffff;
+    min-height: 320px;
+}
+
+#article-rich-editor .ql-editor {
+    min-height: 320px;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #292524;
+}
+
+#article-rich-editor .ql-editor img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 12px auto;
+}
+
+#article-editor-dialog .ql-toolbar.ql-snow {
+    background: #f8f5ee;
+    border: 1px solid #ddd5c5;
+    border-radius: 12px 12px 0 0;
+}
+
+#article-rich-editor.ql-container {
+    border: 1px solid #ddd5c5;
+    border-radius: 0 0 12px 12px;
+}
+
+#article-editor-dialog .ql-toolbar button {
+    margin-bottom: 4px;
+}
+
+#article-rich-editor .ql-editor h1,
+#article-rich-editor .ql-editor h2,
+#article-rich-editor .ql-editor h3 {
+    color: #7A1C1C;
+    font-weight: 700;
+}
+
+#article-editor-dialog .ql-toolbar button:hover {
+    background: #f1e5cd;
+    border-radius: 4px;
+}
+
+@media (max-width: 767px) {
+
+    #article-rich-editor .ql-editor {
+        min-height: 280px;
+        font-size: 16px;
+    }
+
+    #article-editor-dialog .ql-formats {
+        margin-right: 5px !important;
+        margin-bottom: 4px;
+    }
+
+    #article-editor-dialog .ql-toolbar {
+        padding: 8px;
+    }
+}
+
+/* DINH DANG NOI DUNG BAI VIET CONG KHAI */
+
+#public-article-content {
+    font-size: 17px;
+    line-height: 1.85;
+    overflow-wrap: anywhere;
+}
+
+#public-article-content p {
+    margin-bottom: 14px;
+}
+
+#public-article-content h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #7A1C1C;
+    margin: 24px 0 12px;
+}
+
+#public-article-content h2 {
+    font-size: 23px;
+    font-weight: 700;
+    color: #7A1C1C;
+    margin: 20px 0 12px;
+}
+
+#public-article-content h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #7A1C1C;
+    margin: 18px 0 10px;
+}
+
+#public-article-content ul {
+    list-style: disc;
+    padding-left: 25px;
+    margin-bottom: 16px;
+}
+
+#public-article-content ol {
+    list-style: decimal;
+    padding-left: 25px;
+    margin-bottom: 16px;
+}
+
+#public-article-content blockquote {
+    border-left: 4px solid #C59B27;
+    background: #FAF7F2;
+    padding: 15px 20px;
+    margin: 20px 0;
+    font-style: italic;
+}
+
+#public-article-content img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin: 20px auto;
+}
+
+#public-article-content a {
+    color: #7A1C1C;
+    text-decoration: underline;
+}
+
+#public-article-content .ql-align-center {
+    text-align: center;
+}
+
+#public-article-content .ql-align-right {
+    text-align: right;
+}
+
+#public-article-content .ql-align-justify {
+    text-align: justify;
+}
+
+@media (max-width: 767px) {
+
+    #public-article-content {
+        font-size: 16px;
+        line-height: 1.75;
+    }
+
+    #public-article-content h1 {
+        font-size: 24px;
+    }
+
+    #public-article-content h2 {
+        font-size: 21px;
+    }
+}
+
   </style>
  
 <!-- SUPABASE CONNECTION -->
@@ -280,6 +442,23 @@
 
   console.log('Supabase client initialized');
 </script>
+
+<!-- QUILL RICH TEXT EDITOR -->
+
+<link
+    href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css"
+    rel="stylesheet">
+
+<script
+    src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js">
+</script>
+
+<!-- HTML SECURITY SANITIZER -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js">
+</script>
+
 </head>
 <body class="antialiased min-h-screen flex flex-col">
 
@@ -1940,9 +2119,11 @@ async function loadPublicArticles() {
         const { data, error } =
             await supabaseClient
                 .from('articles')
+                
                 .select(
-                    'id, title, summary, content, category, author_name, image_url, published_at'
+                    'id, title, summary, content, content_html, category, author_name, image_url, published_at'
                 )
+
                 .eq('status', 'published')
                 .order('published_at', {
                     ascending: false,
@@ -2130,9 +2311,30 @@ function openPublicArticle(article) {
         'public-article-title'
     ).textContent = article.title;
 
-    document.getElementById(
-        'public-article-content'
-    ).textContent = article.content || '';
+    
+const contentBox = document.getElementById(
+    'public-article-content'
+);
+
+if (article.content_html) {
+
+    contentBox.innerHTML = sanitizeArticleHtml(
+        article.content_html
+    );
+
+    contentBox.classList.remove(
+        'whitespace-pre-wrap'
+    );
+
+} else {
+
+    contentBox.textContent = article.content || '';
+
+    contentBox.classList.add(
+        'whitespace-pre-wrap'
+    );
+
+}
 
     document.getElementById(
         'public-article-author'
@@ -2511,6 +2713,206 @@ function removeArticleImage() {
 
 }
 
+// =====================================
+// QUILL - TRINH SOAN THAO CHUYEN NGHIEP
+// =====================================
+
+let articleQuill = null;
+
+// BAO MAT NOI DUNG HTML BAI VIET
+
+function sanitizeArticleHtml(html) {
+
+    const cleanHtml = DOMPurify.sanitize(
+        html || '',
+        {
+            ALLOWED_TAGS: [
+                'p', 'br', 'div', 'span',
+                'h1', 'h2', 'h3',
+                'strong', 'b', 'em', 'i',
+                'u', 's', 'strike',
+                'ol', 'ul', 'li',
+                'blockquote', 'pre', 'code',
+                'a', 'img', 'sub', 'sup'
+            ],
+
+            ALLOWED_ATTR: [
+                'href', 'src', 'alt',
+                'title', 'class', 'style',
+                'target', 'rel', 'data-list'
+            ],
+
+            ALLOW_DATA_ATTR: false,
+
+            FORBID_TAGS: [
+                'script', 'iframe',
+                'object', 'embed', 'form'
+            ],
+
+            FORBID_ATTR: ['srcset']
+
+        }
+    );
+
+    const template = document.createElement('template');
+
+    template.innerHTML = cleanHtml;
+
+    template.content.querySelectorAll('*').forEach(el => {
+
+        const allowedClasses = [...el.classList].filter(
+            c => /^ql-(align-(center|right|justify)|indent-[1-8]|direction-rtl)$/.test(c)
+        );
+
+        el.removeAttribute('class');
+
+        if (allowedClasses.length) {
+            el.className = allowedClasses.join(' ');
+        }
+
+        const color = el.style.color;
+        const background = el.style.backgroundColor;
+        const align = el.style.textAlign;
+
+        el.removeAttribute('style');
+
+        if (color) el.style.color = color;
+        if (background) el.style.backgroundColor = background;
+
+        if (['left', 'center', 'right', 'justify'].includes(align)) {
+            el.style.textAlign = align;
+        }
+
+        if (el.tagName === 'A' || el.tagName === 'IMG') {
+
+            const attr = el.tagName === 'A' ? 'href' : 'src';
+
+            try {
+                const url = new URL(el.getAttribute(attr));
+
+                if (url.protocol !== 'https:') {
+                    throw new Error('Invalid URL');
+                }
+
+            } catch {
+                el.removeAttribute(attr);
+
+                if (el.tagName === 'IMG') el.remove();
+            }
+
+            if (el.tagName === 'A') {
+                el.setAttribute('rel', 'noopener noreferrer');
+                el.setAttribute('target', '_blank');
+            }
+        }
+    });
+
+    return template.innerHTML;
+
+}
+
+function initArticleEditor() {
+
+    if (articleQuill) return articleQuill;
+
+    articleQuill = new Quill(
+        '#article-rich-editor',
+        {
+            theme: 'snow',
+
+            placeholder:
+                'Bắt đầu soạn thảo nội dung bài viết...',
+
+            bounds: '#article-editor-dialog',
+
+            modules: {
+
+                toolbar: [
+
+                    [{ header: [1, 2, 3, false] }],
+
+                    ['bold', 'italic',
+                     'underline', 'strike'],
+
+                    [{ color: [] },
+                     { background: [] }],
+
+                    [{ align: [] }],
+
+                    [{ list: 'ordered' },
+                     { list: 'bullet' }],
+
+                    [{ indent: '-1' },
+                     { indent: '+1' }],
+
+                    ['blockquote', 'link'],
+
+                    ['clean']
+
+                ],
+
+                history: {
+                    delay: 1000,
+                    maxStack: 100,
+                    userOnly: true
+                }
+
+            }
+
+        }
+    );
+
+    articleQuill.on(
+        'text-change',
+        syncArticleContent
+    );
+
+    return articleQuill;
+}
+
+// DONG BO NOI DUNG VA DEM SO TU
+
+function syncArticleContent() {
+
+    if (!articleQuill) return;
+
+    const text = articleQuill.getText().trim();
+
+    document.getElementById(
+        'article-content'
+    ).value = text;
+
+    const wordCount = text
+        ? text.split(/\s+/).length
+        : 0;
+
+    document.getElementById(
+        'article-word-count'
+    ).textContent =
+        wordCount + ' từ';
+
+}
+
+// HOAN TAC
+
+function undoArticleEdit() {
+
+    if (articleQuill) {
+        articleQuill.history.undo();
+    }
+
+}
+
+// LAM LAI
+
+function redoArticleEdit() {
+
+    if (articleQuill) {
+        articleQuill.history.redo();
+    }
+
+}
+
 // MO CUA SO SOAN THAO
 
 function openArticleEditor(id = null) {
@@ -2577,6 +2979,37 @@ function openArticleEditor(id = null) {
       ).textContent = '';
 
       refreshArticleImagePreview();
+
+
+initArticleEditor();
+
+const editingArticle = id
+    ? cmsArticles.find(a => a.id === id)
+    : null;
+
+if (editingArticle?.content_html) {
+
+    const safeHtml = sanitizeArticleHtml(
+        editingArticle.content_html
+    );
+
+    articleQuill.clipboard.dangerouslyPasteHTML(
+        safeHtml,
+        'api'
+    );
+
+} else {
+
+    articleQuill.setText(
+        editingArticle?.content || ''
+    );
+
+}
+
+articleQuill.history.clear();
+
+syncArticleContent();
+
     document.getElementById(
         'article-editor-dialog'
     ).showModal();
@@ -2615,7 +3048,12 @@ async function saveCmsArticle(event) {
 
         const title = value('article-title');
 
-        const content = value('article-content');
+        
+const content = articleQuill.getText().trim();
+
+const contentHtml = sanitizeArticleHtml(
+    articleQuill.getSemanticHTML()
+);
 
         const status = value('article-status');
 
@@ -2653,6 +3091,7 @@ async function saveCmsArticle(event) {
             summary: value('article-summary'),
 
             content: content,
+            content_html: contentHtml,
 
             status: status,
 
@@ -3722,18 +4161,57 @@ document.getElementById('article-editor-dialog')
                     class="w-full border rounded-xl p-3"></textarea>
             </div>
 
-            <!-- NOI DUNG -->
-            <div>
-                <label for="article-content"
-                    class="block font-bold mb-2">
+            
+            <!-- NOI DUNG - QUILL RICH TEXT EDITOR -->
+            <div class="space-y-3">
+
+                <label class="block font-bold mb-2">
                     Nội dung bài viết *
                 </label>
 
-                <textarea id="article-content"
-                    rows="12"
-                    required
-                    placeholder="Soạn nội dung bài viết tại đây..."
-                    class="w-full border rounded-xl p-3"></textarea>
+<div class="flex flex-wrap gap-2">
+
+    <button type="button"
+        onclick="undoArticleEdit()"
+        class="border rounded-lg px-3 py-2 text-sm font-bold">
+
+        <i class="fa-solid fa-rotate-left mr-1"></i>
+        Hoàn tác
+
+    </button>
+
+    <button type="button"
+        onclick="redoArticleEdit()"
+        class="border rounded-lg px-3 py-2 text-sm font-bold">
+
+        <i class="fa-solid fa-rotate-right mr-1"></i>
+        Làm lại
+
+    </button>
+
+</div>
+
+                <div id="article-rich-editor"></div>
+
+                <textarea
+                    id="article-content"
+                    class="hidden"
+                    aria-hidden="true"
+                    tabindex="-1"></textarea>
+
+                <div class="flex flex-wrap items-center justify-between gap-2">
+
+                    <p class="text-xs text-gray-500">
+                        Trình soạn thảo nội dung chuyên nghiệp
+                    </p>
+
+                    <p id="article-word-count"
+                        class="text-xs font-bold text-gold-dark">
+                        0 từ
+                    </p>
+
+                </div>
+
             </div>
 
             <!-- TRANG THAI -->
