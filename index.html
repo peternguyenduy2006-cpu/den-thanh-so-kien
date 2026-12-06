@@ -1453,16 +1453,104 @@
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-parchment-border p-6 space-y-4">
-          <h3 class="font-display text-lg font-bold text-crimson">Quy Trình Duyệt Xuất Bản (Mục 13)</h3>
-          <div class="space-y-3 text-xs">
-            <div class="p-3 rounded-xl bg-gold-soft border border-gold/40">
-              <div class="font-bold text-ink">Chờ duyệt: Thông báo Lễ Giáng Sinh 2026</div>
-              <div class="text-ink-muted mt-1">Biên tập viên: Giuse Trần Văn Hùng · Nguồn: Văn phòng TGP</div>
-              <div class="mt-2 flex gap-2">
-                <button onclick="showToast('Đã phê duyệt và xuất bản bài viết lên Trang chủ!', 'success')" class="px-3 py-1 rounded bg-emerald-600 text-white font-bold">Duyệt xuất bản</button>
-                <button class="px-3 py-1 rounded bg-white border border-parchment-border">Xem trước Mobile</button>
-              </div>
+        
+<!-- CMS QUAN LY BAI VIET -->
+<div id="cms-articles"
+     class="lg:col-span-3 bg-white rounded-2xl border border-parchment-border p-4 sm:p-6 space-y-5">
+
+    <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+            <h2 class="font-display text-2xl font-bold text-crimson">
+                Quản lý bài viết
+            </h2>
+
+            <p class="text-xs text-ink-muted mt-1">
+                Soạn thảo, biên tập và xuất bản nội dung
+            </p>
+        </div>
+
+        <button type="button"
+                onclick="openArticleEditor()"
+                class="px-4 py-3 bg-crimson text-white rounded-xl font-bold text-sm">
+            + Thêm bài viết
+        </button>
+    </div>
+
+    <!-- THONG KE -->
+    <div class="grid grid-cols-3 gap-2">
+
+        <div class="bg-parchment rounded-xl p-3">
+            <p class="text-xs text-ink-muted">
+                Tổng bài
+            </p>
+            <p id="cms-article-total"
+               class="text-2xl font-bold text-crimson">
+                0
+            </p>
+        </div>
+
+        <div class="bg-emerald-50 rounded-xl p-3">
+            <p class="text-xs text-emerald-700">
+                Xuất bản
+            </p>
+            <p id="cms-article-published"
+               class="text-2xl font-bold text-emerald-800">
+                0
+            </p>
+        </div>
+
+        <div class="bg-gold-soft rounded-xl p-3">
+            <p class="text-xs text-gold-dark">
+                Bản nháp
+            </p>
+            <p id="cms-article-draft"
+               class="text-2xl font-bold text-gold-dark">
+                0
+            </p>
+        </div>
+
+    </div>
+
+    <!-- TIM KIEM VA BO LOC -->
+    <div class="flex flex-col sm:flex-row gap-3">
+
+        <input type="search"
+               id="cms-article-search"
+               oninput="renderCmsArticles()"
+               placeholder="Tìm kiếm bài viết..."
+               class="flex-1 border rounded-xl p-3 text-sm">
+
+        <select id="cms-article-filter"
+                onchange="renderCmsArticles()"
+                class="border rounded-xl p-3 text-sm">
+
+            <option value="">Tất cả trạng thái</option>
+            <option value="draft">Bản nháp</option>
+            <option value="review">Chờ duyệt</option>
+            <option value="published">Đã xuất bản</option>
+
+        </select>
+
+        <button type="button"
+                onclick="loadCmsArticles()"
+                class="bg-gold text-ink rounded-xl px-4 py-3 font-bold text-sm">
+            Làm mới
+        </button>
+
+    </div>
+
+    <!-- DANH SACH BAI VIET -->
+    <div id="cms-article-list"
+         class="space-y-3">
+
+        <p class="text-sm text-ink-muted text-center py-6">
+            Chưa có bài viết.
+        </p>
+
+    </div>
+
+</div>
+
             </div>
             <div class="p-3 rounded-xl bg-parchment">
               <div class="font-bold text-ink">Bản nháp: Lịch sử Tòa Giám Mục Kẻ Sở</div>
@@ -1791,6 +1879,491 @@
       document.getElementById('mobile-menu').classList.toggle('hidden');
     }
 
+// =========================================
+// CMS QUAN LY BAI VIET - SUPABASE
+// =========================================
+
+let cmsArticles = [];
+let cmsArticleLoadVersion = 0;
+
+// KIEM TRA QUYEN QUAN TRI
+
+async function requireCmsAdmin() {
+    const { data, error } =
+        await supabaseClient.auth.getUser();
+
+    if (error || !data.user) {
+        throw new Error('Bạn cần đăng nhập.');
+    }
+
+    const { data: profile, error: profileError } =
+        await supabaseClient
+            .from('profiles')
+            .select('role, is_active')
+            .eq('id', data.user.id)
+            .single();
+
+    if (
+        profileError ||
+        !profile ||
+        !profile.is_active ||
+        profile.role !== 'super_admin'
+    ) {
+        throw new Error('Bạn không có quyền quản trị.');
+    }
+}
+
+// TAO SLUG
+
+function createArticleSlug(title) {
+    return title
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '') || 'bai-viet';
+}
+
+// DOC DANH SACH BAI VIET
+
+async function loadCmsArticles() {
+
+    const version = ++cmsArticleLoadVersion;
+
+    const list = document
+        .getElementById('cms-article-list');
+
+    list.textContent = 'Đang tải bài viết...';
+
+    try {
+
+        await requireCmsAdmin();
+
+        let rows = [];
+        let offset = 0;
+        const pageSize = 500;
+
+        while (true) {
+            const { data, error } =
+                await supabaseClient
+                    .from('articles')
+                    .select('*')
+                    .order('created_at', {
+                        ascending: false
+                    })
+                    .order('id')
+                    .range(offset, offset + pageSize - 1);
+
+            if (error) throw error;
+
+            rows.push(...data);
+
+            if (data.length < pageSize) break;
+
+            offset += pageSize;
+        }
+
+        if (version !== cmsArticleLoadVersion ||
+            !isAdminMode) return;
+
+        cmsArticles = rows;
+
+        renderCmsArticles();
+
+    } catch (error) {
+
+        if (version !== cmsArticleLoadVersion) return;
+
+        cmsArticles = [];
+
+        list.textContent =
+            'Không thể tải bài viết: ' + error.message;
+
+    }
+}
+
+// HIEN THI DANH SACH
+
+function renderCmsArticles() {
+
+    const list = document
+        .getElementById('cms-article-list');
+
+    const keyword = document
+        .getElementById('cms-article-search')
+        .value.toLowerCase().trim();
+
+    const filter = document
+        .getElementById('cms-article-filter')
+        .value;
+
+    document.getElementById(
+        'cms-article-total'
+    ).textContent = cmsArticles.length;
+
+    document.getElementById(
+        'cms-article-published'
+    ).textContent = cmsArticles.filter(
+        a => a.status === 'published'
+    ).length;
+
+    document.getElementById(
+        'cms-article-draft'
+    ).textContent = cmsArticles.filter(
+        a => a.status === 'draft'
+    ).length;
+
+    const filtered = cmsArticles.filter(article => {
+
+        const searchable = [
+            article.title,
+            article.category,
+            article.author_name
+        ].join(' ').toLowerCase();
+
+        return searchable.includes(keyword)
+            && (!filter || article.status === filter);
+
+    });
+
+    list.replaceChildren();
+
+    if (!filtered.length) {
+        list.textContent = 'Không có bài viết.';
+        return;
+    }
+
+    const statusLabels = {
+        draft: 'Bản nháp',
+        review: 'Chờ duyệt',
+        published: 'Đã xuất bản'
+    };
+
+    filtered.forEach(article => {
+
+        const card = document.createElement('div');
+
+        card.className =
+            'border rounded-xl p-4 space-y-3 bg-white';
+
+        const title = document.createElement('h3');
+
+        title.className =
+            'font-bold text-crimson text-lg';
+
+        title.textContent = article.title;
+
+        const meta = document.createElement('p');
+
+        meta.className = 'text-sm text-gray-500';
+
+        meta.textContent = [
+            article.category || 'Chưa phân loại',
+            article.author_name || 'Chưa có tác giả'
+        ].join(' · ');
+
+        const status = document.createElement('span');
+
+        status.className =
+            'inline-block text-xs font-bold px-3 py-1 rounded-full bg-gray-100';
+
+        status.textContent =
+            statusLabels[article.status] || article.status;
+
+        if (article.status === 'published') {
+            status.className +=
+                ' bg-emerald-50 text-emerald-800';
+        }
+
+        const summary = document.createElement('p');
+
+        summary.className =
+            'text-sm text-gray-600 break-words';
+
+        summary.textContent = article.summary || '';
+
+        const actions = document.createElement('div');
+
+        actions.className = 'flex flex-wrap gap-2';
+
+        const editBtn = document.createElement('button');
+
+        editBtn.type = 'button';
+
+        editBtn.className =
+            'border rounded-lg px-4 py-2 text-sm font-bold';
+
+        editBtn.textContent = 'Chỉnh sửa';
+
+        editBtn.onclick = () =>
+            openArticleEditor(article.id);
+
+        const deleteBtn = document.createElement('button');
+
+        deleteBtn.type = 'button';
+
+        deleteBtn.className =
+            'bg-red-50 text-red-700 rounded-lg px-4 py-2 text-sm font-bold';
+
+        deleteBtn.textContent = 'Xóa';
+
+        deleteBtn.onclick = () =>
+            deleteCmsArticle(article.id);
+
+        actions.append(editBtn, deleteBtn);
+
+        card.append(
+            title,
+            meta,
+            status,
+            summary,
+            actions
+        );
+
+        list.appendChild(card);
+
+    });
+}
+
+// MO CUA SO SOAN THAO
+
+function openArticleEditor(id = null) {
+
+    if (!isAdminMode) return;
+
+    const form = document
+        .getElementById('article-editor-form');
+
+    form.reset();
+
+    document.getElementById(
+        'article-id'
+    ).value = '';
+
+    document.getElementById(
+        'article-editor-error'
+    ).classList.add('hidden');
+
+    document.getElementById(
+        'article-editor-heading'
+    ).textContent = 'Soạn bài viết mới';
+
+    if (id) {
+
+        const article = cmsArticles.find(
+            a => a.id === id
+        );
+
+        if (!article) return;
+
+        document.getElementById(
+            'article-editor-heading'
+        ).textContent = 'Chỉnh sửa bài viết';
+
+        document.getElementById('article-id')
+            .value = article.id;
+
+        document.getElementById('article-title')
+            .value = article.title || '';
+
+        document.getElementById('article-category')
+            .value = article.category || 'Tin tức Đền Thánh';
+
+        document.getElementById('article-author')
+            .value = article.author_name || '';
+
+        document.getElementById('article-image')
+            .value = article.image_url || '';
+
+        document.getElementById('article-summary')
+            .value = article.summary || '';
+
+        document.getElementById('article-content')
+            .value = article.content || '';
+
+        document.getElementById('article-status')
+            .value = article.status || 'draft';
+
+    }
+
+    document.getElementById(
+        'article-editor-dialog'
+    ).showModal();
+
+}
+
+// LUU BAI VIET
+
+async function saveCmsArticle(event) {
+
+    event.preventDefault();
+
+    const btn = document
+        .getElementById('article-save-btn');
+
+    const errorBox = document
+        .getElementById('article-editor-error');
+
+    const value = id =>
+        document.getElementById(id).value.trim();
+
+    btn.disabled = true;
+    btn.textContent = 'Đang lưu...';
+
+    errorBox.classList.add('hidden');
+
+    try {
+
+        await requireCmsAdmin();
+
+        const id = value('article-id');
+
+        const title = value('article-title');
+
+        const content = value('article-content');
+
+        const status = value('article-status');
+
+        const imageUrl = value('article-image');
+
+        if (!title || !content) {
+            throw new Error(
+                'Vui lòng nhập tiêu đề và nội dung.'
+            );
+        }
+
+        if (
+            imageUrl &&
+            new URL(imageUrl).protocol !== 'https:'
+        ) {
+            throw new Error(
+                'Đường dẫn ảnh phải sử dụng HTTPS.'
+            );
+        }
+
+        const oldArticle = cmsArticles.find(
+            a => a.id === id
+        );
+
+        const article = {
+
+            title: title,
+
+            category: value('article-category'),
+
+            author_name: value('article-author'),
+
+            image_url: imageUrl || null,
+
+            summary: value('article-summary'),
+
+            content: content,
+
+            status: status,
+
+            published_at:
+                status === 'published'
+                ? (
+                    oldArticle?.published_at ||
+                    new Date().toISOString()
+                )
+                : null
+
+        };
+
+        let result;
+
+        if (id) {
+
+            result = await supabaseClient
+                .from('articles')
+                .update(article)
+                .eq('id', id)
+                .select('id')
+                .single();
+
+        } else {
+
+            article.slug =
+                createArticleSlug(title) +
+                '-' + crypto.randomUUID();
+
+            result = await supabaseClient
+                .from('articles')
+                .insert(article)
+                .select('id')
+                .single();
+
+        }
+
+        if (result.error) throw result.error;
+
+        document.getElementById(
+            'article-editor-dialog'
+        ).close();
+
+        showToast(
+            'Đã lưu bài viết thành công',
+            'info'
+        );
+
+        await loadCmsArticles();
+
+    } catch (error) {
+
+        errorBox.textContent = error.message;
+
+        errorBox.classList.remove('hidden');
+
+    } finally {
+
+        btn.disabled = false;
+
+        btn.textContent = 'Lưu bài viết';
+
+    }
+}
+
+// XOA BAI VIET
+
+async function deleteCmsArticle(id) {
+
+    if (!confirm(
+        'Bạn có chắc chắn muốn xóa bài viết này?'
+    )) return;
+
+    try {
+
+        await requireCmsAdmin();
+
+        const { error } =
+            await supabaseClient
+                .from('articles')
+                .delete()
+                .eq('id', id)
+                .select('id')
+                .single();
+
+        if (error) throw error;
+
+        showToast(
+            'Đã xóa bài viết',
+            'info'
+        );
+
+        await loadCmsArticles();
+
+    } catch (error) {
+
+        alert(
+            'Không thể xóa bài viết: ' +
+            error.message
+        );
+
+    }
+}
+
 async function loginAdmin(event) {
     event.preventDefault();
 
@@ -1957,8 +2530,17 @@ async function toggleAppMode() {
         adminApp.classList.remove('hidden');
         switchLabel.textContent = 'Giao Diện Khách (Mục 1–11)';
         renderAdminData();
+        loadCmsArticles();
         showToast('Đã chuyển sang Bảng Điều Khiển Ban Quản Trị (Mục 12–19)', 'info');
       } else {
+        cmsArticleLoadVersion++;
+cmsArticles = [];
+document.getElementById('cms-article-list')
+    .replaceChildren();
+document.getElementById('article-editor-form')
+    .reset();
+document.getElementById('article-editor-dialog')
+    .close();
         adminApp.classList.add('hidden');
         visitorApp.classList.remove('hidden');
         switchLabel.textContent = 'Ban Quản Trị (Mục 12–19)';
@@ -2570,6 +3152,188 @@ async function toggleAppMode() {
         <p class="text-center text-xs text-gray-500 mt-5">
             Dành riêng cho nhân sự được cấp quyền
         </p>
+
+    </div>
+
+</dialog>
+
+<!-- CMS ARTICLE EDITOR -->
+<dialog id="article-editor-dialog"
+    class="rounded-2xl p-0 w-[95%] max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl backdrop:bg-black/60">
+
+    <div class="bg-white p-4 sm:p-8 space-y-5">
+
+        <!-- TIEU DE -->
+        <div class="flex items-center justify-between border-b pb-4">
+
+            <h2 id="article-editor-heading"
+                class="font-display text-2xl font-bold text-crimson">
+                Soạn bài viết mới
+            </h2>
+
+            <button type="button"
+                aria-label="Đóng cửa sổ soạn thảo"
+                onclick="document.getElementById('article-editor-dialog').close()"
+                class="text-gray-500 text-2xl">
+                &times;
+            </button>
+
+        </div>
+
+        <form id="article-editor-form"
+            onsubmit="saveCmsArticle(event)"
+            class="space-y-5">
+
+            <input type="hidden"
+                id="article-id">
+
+            <!-- TIEU DE BAI VIET -->
+            <div>
+                <label for="article-title"
+                    class="block font-bold mb-2">
+                    Tiêu đề bài viết *
+                </label>
+
+                <input type="text"
+                    id="article-title"
+                    required
+                    maxlength="250"
+                    placeholder="Nhập tiêu đề bài viết"
+                    class="w-full border rounded-xl p-3">
+            </div>
+
+            <!-- CHUYEN MUC VA TAC GIA -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                <div>
+                    <label for="article-category"
+                        class="block font-bold mb-2">
+                        Chuyên mục
+                    </label>
+
+                    <select id="article-category"
+                        class="w-full border rounded-xl p-3">
+
+                        <option>Tin tức Đền Thánh</option>
+                        <option>Thông báo</option>
+                        <option>Phụng vụ</option>
+                        <option>Hành hương</option>
+                        <option>Lịch sử và di sản</option>
+                        <option>Suy niệm</option>
+
+                    </select>
+                </div>
+
+                <div>
+                    <label for="article-author"
+                        class="block font-bold mb-2">
+                        Tác giả
+                    </label>
+
+                    <input type="text"
+                        id="article-author"
+                        placeholder="Tên tác giả"
+                        class="w-full border rounded-xl p-3">
+                </div>
+
+            </div>
+
+            <!-- ANH DAI DIEN -->
+            <div>
+                <label for="article-image"
+                    class="block font-bold mb-2">
+                    Đường dẫn ảnh đại diện
+                </label>
+
+                <input type="url"
+                    id="article-image"
+                    placeholder="https://..."
+                    class="w-full border rounded-xl p-3">
+
+                <p class="text-xs text-gray-500 mt-2">
+                    Tạm thời sử dụng đường dẫn ảnh HTTPS.
+                </p>
+            </div>
+
+            <!-- TOM TAT -->
+            <div>
+                <label for="article-summary"
+                    class="block font-bold mb-2">
+                    Tóm tắt bài viết
+                </label>
+
+                <textarea id="article-summary"
+                    rows="3"
+                    maxlength="1000"
+                    placeholder="Nhập nội dung tóm tắt..."
+                    class="w-full border rounded-xl p-3"></textarea>
+            </div>
+
+            <!-- NOI DUNG -->
+            <div>
+                <label for="article-content"
+                    class="block font-bold mb-2">
+                    Nội dung bài viết *
+                </label>
+
+                <textarea id="article-content"
+                    rows="12"
+                    required
+                    placeholder="Soạn nội dung bài viết tại đây..."
+                    class="w-full border rounded-xl p-3"></textarea>
+            </div>
+
+            <!-- TRANG THAI -->
+            <div>
+                <label for="article-status"
+                    class="block font-bold mb-2">
+                    Trạng thái bài viết
+                </label>
+
+                <select id="article-status"
+                    class="w-full border rounded-xl p-3">
+
+                    <option value="draft">
+                        Bản nháp
+                    </option>
+
+                    <option value="review">
+                        Chờ duyệt
+                    </option>
+
+                    <option value="published">
+                        Xuất bản công khai
+                    </option>
+
+                </select>
+            </div>
+
+            <!-- THONG BAO LOI -->
+            <p id="article-editor-error"
+                role="alert"
+                class="hidden text-red-600 text-sm">
+            </p>
+
+            <!-- NUT LUU -->
+            <div class="flex flex-wrap justify-end gap-3 border-t pt-4">
+
+                <button type="button"
+                    onclick="document.getElementById('article-editor-dialog').close()"
+                    class="px-5 py-3 border rounded-xl">
+                    Hủy
+                </button>
+
+                <button type="submit"
+                    id="article-save-btn"
+                    class="px-6 py-3 bg-crimson text-white font-bold rounded-xl">
+
+                    Lưu bài viết
+
+                </button>
+
+            </div>
+
+        </form>
 
     </div>
 
