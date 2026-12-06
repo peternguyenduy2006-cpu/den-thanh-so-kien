@@ -2349,10 +2349,204 @@ function renderCmsArticles() {
     });
 }
 
+// =====================================
+// TAI ANH BAI VIET LEN SUPABASE STORAGE
+// =====================================
+
+let articleImageUploading = false;
+
+async function uploadArticleImage(event) {
+
+    const file = event.target.files[0];
+
+    if (!file || articleImageUploading) return;
+
+    const status = document.getElementById(
+        'article-upload-status'
+    );
+
+    const saveBtn = document.getElementById(
+        'article-save-btn'
+    );
+
+    const uploadBtn = document.getElementById(
+        'article-upload-btn'
+    );
+
+    const allowedTypes = {
+        'image/jpeg': 'jpg',
+        'image/png': 'png',
+        'image/webp': 'webp'
+    };
+
+    articleImageUploading = true;
+    saveBtn.disabled = true;
+    uploadBtn.disabled = true;
+
+    try {
+
+        // KIEM TRA DINH DANG
+
+        if (!allowedTypes[file.type]) {
+            throw new Error(
+                'Chỉ hỗ trợ ảnh JPG, PNG và WEBP.'
+            );
+        }
+
+        // KIEM TRA DUNG LUONG
+
+        if (file.size > 5000000) {
+            throw new Error(
+                'Dung lượng ảnh không được vượt quá 5 MB.'
+            );
+        }
+
+        status.className =
+            'text-sm font-medium text-gold-dark';
+
+        status.textContent = 'Đang tải ảnh lên...';
+
+        // KIEM TRA QUYEN ADMIN
+
+        await requireCmsAdmin();
+
+        // TAO TEN FILE KHONG TRUNG LAP
+
+        const extension = allowedTypes[file.type];
+
+        const filePath =
+            'articles/' +
+            crypto.randomUUID() +
+            '.' + extension;
+
+        // TAI ANH LEN STORAGE
+
+        const { error } =
+            await supabaseClient.storage
+                .from('article-images')
+                .upload(filePath, file, {
+                    cacheControl: '3600',
+                    contentType: file.type,
+                    upsert: false
+                });
+
+        if (error) throw error;
+
+        // LAY DUONG DAN CONG KHAI
+
+        const { data } =
+            supabaseClient.storage
+                .from('article-images')
+                .getPublicUrl(filePath);
+
+        // KIEM TRA CUA SO SOAN THAO
+
+        if (!isAdminMode ||
+            !document.getElementById(
+                'article-editor-dialog'
+            ).open) return;
+
+        // TU DONG DIEN DUONG DAN ANH
+
+        document.getElementById(
+            'article-image'
+        ).value = data.publicUrl;
+
+        refreshArticleImagePreview();
+
+        status.className =
+            'text-sm font-bold text-green-700';
+
+        status.textContent =
+            'Đã tải ảnh lên thành công.';
+
+    } catch (error) {
+
+        console.error(error);
+
+        status.className =
+            'text-sm font-bold text-red-600';
+
+        status.textContent =
+            'Lỗi: ' + error.message;
+
+    } finally {
+
+        articleImageUploading = false;
+
+        saveBtn.disabled = false;
+        uploadBtn.disabled = false;
+
+        event.target.value = '';
+
+    }
+}
+
+// HIEN THI ANH XEM TRUOC
+
+function refreshArticleImagePreview() {
+
+    const url = document.getElementById(
+        'article-image'
+    ).value.trim();
+
+    const box = document.getElementById(
+        'article-image-preview-box'
+    );
+
+    const img = document.getElementById(
+        'article-image-preview'
+    );
+
+    try {
+
+        if (new URL(url).protocol !== 'https:') {
+            throw new Error('Invalid URL');
+        }
+
+        img.onerror = () => {
+            box.classList.add('hidden');
+        };
+
+        img.src = url;
+
+        box.classList.remove('hidden');
+
+    } catch {
+
+        img.removeAttribute('src');
+        box.classList.add('hidden');
+
+    }
+}
+
+// BO ANH DAI DIEN KHOI BAI VIET
+
+function removeArticleImage() {
+
+    if (articleImageUploading) return;
+
+    document.getElementById(
+        'article-image'
+    ).value = '';
+
+    document.getElementById(
+        'article-image-file'
+    ).value = '';
+
+    document.getElementById(
+        'article-upload-status'
+    ).textContent = '';
+
+    refreshArticleImagePreview();
+
+}
+
 // MO CUA SO SOAN THAO
 
 function openArticleEditor(id = null) {
 
+  if (articleImageUploading) return;
     if (!isAdminMode) return;
 
     const form = document
@@ -2409,7 +2603,11 @@ function openArticleEditor(id = null) {
             .value = article.status || 'draft';
 
     }
+      document.getElementById(
+          'article-upload-status'
+      ).textContent = '';
 
+      refreshArticleImagePreview();
     document.getElementById(
         'article-editor-dialog'
     ).showModal();
@@ -2421,6 +2619,10 @@ function openArticleEditor(id = null) {
 async function saveCmsArticle(event) {
 
     event.preventDefault();
+    if (articleImageUploading) {
+    alert('Vui lòng đợi ảnh tải lên hoàn tất.');
+    return;
+}
 
     const btn = document
         .getElementById('article-save-btn');
@@ -3462,22 +3664,80 @@ document.getElementById('article-editor-dialog')
 
             </div>
 
-            <!-- ANH DAI DIEN -->
-            <div>
-                <label for="article-image"
-                    class="block font-bold mb-2">
-                    Đường dẫn ảnh đại diện
-                </label>
+            
+<!-- ANH DAI DIEN - SUPABASE STORAGE -->
+<div class="space-y-3">
 
-                <input type="url"
-                    id="article-image"
-                    placeholder="https://..."
-                    class="w-full border rounded-xl p-3">
+    <label class="block font-bold mb-2">
+        Ảnh đại diện bài viết
+    </label>
 
-                <p class="text-xs text-gray-500 mt-2">
-                    Tạm thời sử dụng đường dẫn ảnh HTTPS.
-                </p>
-            </div>
+    <div class="border-2 border-dashed border-gold rounded-2xl p-5 text-center bg-parchment">
+
+        <i class="fa-solid fa-image text-4xl text-gold mb-3"></i>
+
+        <p class="font-bold text-crimson">
+            Chọn ảnh đại diện
+        </p>
+
+        <p class="text-xs text-gray-500 mt-2 mb-4">
+            JPG, PNG, WEBP - Tối đa 5 MB
+        </p>
+
+        <input type="file"
+            id="article-image-file"
+            accept="image/jpeg,image/png,image/webp"
+            onchange="uploadArticleImage(event)"
+            class="hidden">
+
+        <button type="button"
+            id="article-upload-btn"
+            onclick="document.getElementById('article-image-file').click()"
+            class="bg-crimson text-white px-5 py-3 rounded-xl font-bold text-sm">
+
+            <i class="fa-solid fa-upload mr-2"></i>
+            Chọn ảnh từ thiết bị
+
+        </button>
+
+    </div>
+
+    <div id="article-image-preview-box"
+        class="hidden border rounded-xl p-3">
+
+        <img id="article-image-preview"
+            alt="Ảnh xem trước"
+            class="w-full max-h-64 object-contain rounded-lg">
+
+        <button type="button"
+            onclick="removeArticleImage()"
+            class="mt-3 text-red-700 font-bold text-sm">
+
+            <i class="fa-solid fa-trash mr-1"></i>
+            Bỏ ảnh đại diện
+
+        </button>
+
+    </div>
+
+    <p id="article-upload-status"
+        role="status"
+        class="text-sm font-medium">
+    </p>
+
+    <label for="article-image"
+        class="block text-xs text-gray-500">
+        Đường dẫn ảnh
+    </label>
+
+    <input type="url"
+        id="article-image"
+        placeholder="Đường dẫn được tạo tự động"
+        onchange="refreshArticleImagePreview()"
+        class="w-full border rounded-xl p-3 text-xs">
+
+</div>
+
 
             <!-- TOM TAT -->
             <div>
