@@ -108,6 +108,73 @@ href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 
       0%, 100% { height: 6px; }
       50% { height: 18px; }
     }
+    
+/* =================================
+   TOI UU GIAO DIEN DIEN THOAI
+   ================================= */
+
+@media (max-width: 767px) {
+
+  html, body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  /* Khong de thanh tien ich che menu */
+  body > .sticky {
+    position: relative;
+    top: auto;
+  }
+
+  #visitor-app > header {
+    position: sticky;
+    top: 0 !important;
+    z-index: 40;
+  }
+
+  /* Thu gon nut quan tri */
+  #mode-switch-btn {
+    font-size: 11px;
+    padding: 7px 10px;
+    white-space: nowrap;
+  }
+
+  #mode-switch-label {
+    font-size: 11px;
+  }
+
+  /* Thu gon lua chon ngon ngu */
+  #lang-select {
+    max-width: 115px;
+    font-size: 11px;
+  }
+
+  /* Cua so tro ly AI */
+  #ai-chat-window {
+    width: min(340px, calc(100vw - 24px));
+    max-height: 75vh;
+    overflow-y: auto;
+  }
+
+  #ai-messages {
+    height: 240px;
+  }
+
+  /* Thanh nghe doc bai viet */
+  #tts-player-bar {
+    position: relative;
+    top: auto !important;
+  }
+
+  /* Khoang trong phia cuoi trang */
+  #visitor-app {
+    padding-bottom: 65px;
+  }
+
+  input, select, textarea {
+    max-width: 100%;
+  }
+}
   </style>
 </head>
 <body class="antialiased min-h-screen flex flex-col">
