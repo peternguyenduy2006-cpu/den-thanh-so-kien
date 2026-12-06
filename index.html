@@ -265,6 +265,21 @@
   margin-top: 0 !important;
 }
   </style>
+ 
+<!-- SUPABASE CONNECTION -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+  const SUPABASE_URL = 'https://rtsgbaqfjlrfoxfbwlvl.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_pjYkJnwkpKNCEYtRwv9nvg_SkqdIezz';
+
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+  console.log('Supabase client initialized');
+</script>
 </head>
 <body class="antialiased min-h-screen flex flex-col">
 
