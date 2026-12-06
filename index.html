@@ -1208,6 +1208,141 @@ body:has(#tts-player-bar:not(.hidden)) {
     }
 }
 
+/* ==================================
+   CMS - THU VIEN TRUYEN THONG
+   ================================== */
+
+.media-stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 8px;
+    border: 1px solid #ded5c3;
+    border-radius: 12px;
+    background: #FAF7F2;
+    text-align: center;
+}
+
+.media-stat-card i {
+    color: #C59B27;
+    font-size: 24px;
+}
+
+.media-stat-card strong {
+    color: #7A1C1C;
+    font-size: 26px;
+}
+
+.media-stat-card span {
+    font-size: 12px;
+    color: #78716C;
+}
+
+.media-library-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.media-library-card {
+    border: 1px solid #ded5c3;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    min-width: 0;
+}
+
+.media-library-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: #FAF7F2;
+}
+
+.media-library-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.media-library-preview i {
+    font-size: 42px;
+    color: #C59B27;
+}
+
+.media-library-info {
+    padding: 12px;
+}
+
+.media-library-title {
+    color: #7A1C1C;
+    font-size: 14px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.media-library-meta {
+    font-size: 11px;
+    color: #78716C;
+    margin: 6px 0;
+}
+
+.media-library-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 10px;
+    border-top: 1px solid #eee7dc;
+}
+
+.media-library-actions button {
+    padding: 8px 10px;
+    border: 1px solid #ded5c3;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #7A1C1C;
+}
+
+.media-library-actions button:hover {
+    background: #FAF7F2;
+}
+
+@media (max-width: 1023px) {
+
+    .media-library-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 767px) {
+
+    .media-library-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .media-stat-card {
+        padding: 12px 4px;
+    }
+
+    .media-stat-card strong {
+        font-size: 22px;
+    }
+
+    .media-stat-card span {
+        font-size: 10px;
+    }
+
+    .media-library-info {
+        padding: 10px;
+    }
+
+}
+
   </style>
  
 <!-- SUPABASE CONNECTION -->
@@ -2566,6 +2701,157 @@ body:has(#tts-player-bar:not(.hidden)) {
     </div>
 
 </div>
+
+<!-- ==================================
+     CMS - THU VIEN TRUYEN THONG
+     ================================== -->
+
+<section id="cms-media-library"
+    class="bg-white border border-parchment-border
+    rounded-2xl p-5 space-y-5">
+
+    <div>
+
+        <h2 class="font-display text-2xl
+            font-bold text-crimson">
+
+            <i class="fa-solid fa-photo-film mr-2"></i>
+            Thư viện truyền thông
+
+        </h2>
+
+        <p class="text-sm text-gray-500 mt-2">
+            Quản lý hình ảnh, âm thanh và tài liệu.
+        </p>
+
+    </div>
+
+    <!-- THONG KE -->
+
+    <div class="grid grid-cols-3 gap-2">
+
+        <div class="media-stat-card">
+
+            <i class="fa-solid fa-image"></i>
+
+            <strong id="media-count-images">0</strong>
+
+            <span>Hình ảnh</span>
+
+        </div>
+
+        <div class="media-stat-card">
+
+            <i class="fa-solid fa-headphones"></i>
+
+            <strong id="media-count-audio">0</strong>
+
+            <span>Âm thanh</span>
+
+        </div>
+
+        <div class="media-stat-card">
+
+            <i class="fa-solid fa-file-pdf"></i>
+
+            <strong id="media-count-pdf">0</strong>
+
+            <span>Tài liệu</span>
+
+        </div>
+
+    </div>
+
+    <!-- DUNG LUONG -->
+
+    <div class="bg-parchment rounded-xl p-3">
+
+        <p class="text-xs text-gray-500">
+            Tổng dung lượng tài nguyên
+        </p>
+
+        <strong id="media-total-size"
+            class="text-crimson text-xl">
+            0 MB
+        </strong>
+
+    </div>
+
+    <!-- THANH CONG CU -->
+
+    <div class="flex flex-wrap gap-2">
+
+        <button type="button"
+            onclick="selectLibraryFiles()"
+            onclick="selectLibraryFiles()"
+disabled
+            class="bg-crimson text-white rounded-xl
+            px-4 py-3 font-bold text-sm">
+
+            <i class="fa-solid fa-upload mr-1"></i>
+            Tải tệp lên
+
+        </button>
+
+        <button type="button"
+            onclick="loadMediaLibrary()"
+            class="bg-gold rounded-xl
+            px-4 py-3 font-bold text-sm">
+
+            <i class="fa-solid fa-rotate mr-1"></i>
+            Làm mới
+
+        </button>
+
+    </div>
+
+    <input type="file"
+        id="media-library-files"
+        multiple
+        accept="image/jpeg,image/png,image/webp,audio/mpeg,application/pdf"
+        onchange="uploadLibraryFiles(event)"
+        class="hidden">
+
+    <p id="media-library-status"
+        role="status"
+        aria-live="polite"
+        class="text-sm font-medium">
+    </p>
+
+    <!-- TIM KIEM -->
+
+    <input type="search"
+        id="media-library-search"
+        oninput="renderMediaLibrary()"
+        placeholder="Tìm kiếm tài nguyên..."
+        class="w-full border rounded-xl p-3">
+
+    <!-- BO LOC -->
+
+    <select id="media-library-filter"
+        onchange="renderMediaLibrary()"
+        class="w-full border rounded-xl p-3">
+
+        <option value="all">Tất cả tài nguyên</option>
+        <option value="image">Hình ảnh</option>
+        <option value="audio">Âm thanh MP3</option>
+        <option value="pdf">Tài liệu PDF</option>
+
+    </select>
+
+    <!-- DANH SACH TAI NGUYEN -->
+
+    <div id="media-library-grid"
+        class="media-library-grid">
+
+        <p class="text-sm text-gray-500">
+            Chưa tải danh sách tài nguyên.
+        </p>
+
+    </div>
+
+</section>
+
 
             </div>
             <div class="p-3 rounded-xl bg-parchment">
@@ -6400,6 +6686,482 @@ document.addEventListener('DOMContentLoaded', () => {
 
 });
 
+// =====================================
+// CMS - QUAN LY THU VIEN TRUYEN THONG
+// =====================================
+
+let mediaLibraryItems = [];
+let mediaLibraryLoadVersion = 0;
+
+// DINH DANG DUNG LUONG TEP
+
+function formatLibrarySize(bytes) {
+
+    const size = Number(bytes) || 0;
+
+    if (size < 1000) {
+        return size + ' B';
+    }
+
+    if (size < 1000000) {
+        return (size / 1000).toFixed(1) + ' KB';
+    }
+
+    if (size < 1000000000) {
+        return (size / 1000000).toFixed(2) + ' MB';
+    }
+
+    return (size / 1000000000).toFixed(2) + ' GB';
+}
+
+// KIEM TRA DUONG DAN
+
+function getLibrarySafeUrl(value) {
+
+    try {
+
+        const url = new URL(value);
+
+        return url.protocol === 'https:'
+            ? url.href
+            : null;
+
+    } catch {
+
+        return null;
+
+    }
+}
+
+// NHAN DIEN LOAI TAI NGUYEN
+
+function getLibraryMediaType(item) {
+
+    if (
+        item.mime_type === 'application/pdf' ||
+        item.media_type === 'document' ||
+        item.media_type === 'pdf'
+    ) return 'pdf';
+
+    if (
+        item.media_type === 'audio'
+    ) return 'audio';
+
+    if (
+        item.media_type === 'image'
+    ) return 'image';
+
+    return 'other';
+}
+
+// TAI DANH SACH TAI NGUYEN
+
+async function loadMediaLibrary() {
+
+    if (!isAdminMode) return;
+
+    const version = ++mediaLibraryLoadVersion;
+
+    const grid = document.getElementById(
+        'media-library-grid'
+    );
+
+    const status = document.getElementById(
+        'media-library-status'
+    );
+
+    if (!grid || !status) return;
+
+    grid.textContent = 'Đang tải thư viện...';
+
+    status.textContent = '';
+
+    try {
+
+        await requireCmsAdmin();
+
+        const items = [];
+
+        let from = 0;
+        const pageSize = 100;
+
+        while (true) {
+
+            const { data, error } =
+                await supabaseClient
+                    .from('media')
+                    .select('*')
+                    .order('created_at', {
+                        ascending: false
+                    })
+                    .order('id', {
+                        ascending: true
+                    })
+                    .range(
+                        from,
+                        from + pageSize - 1
+                    );
+
+            if (error) throw error;
+
+            if (
+                version !== mediaLibraryLoadVersion ||
+                !isAdminMode
+            ) return;
+
+            items.push(...(data || []));
+
+            if (!data || data.length < pageSize) {
+                break;
+            }
+
+            from += pageSize;
+
+        }
+
+        mediaLibraryItems = items;
+
+        updateMediaLibraryStats();
+
+        renderMediaLibrary();
+
+    } catch (error) {
+
+        if (
+            version !== mediaLibraryLoadVersion ||
+            !isAdminMode
+        ) return;
+
+        console.error(error);
+
+        grid.textContent =
+            'Không thể tải thư viện.';
+
+        status.textContent = error.message;
+
+    }
+}
+
+// THONG KE THU VIEN
+
+function updateMediaLibraryStats() {
+
+    const count = type =>
+        mediaLibraryItems.filter(
+            item => getLibraryMediaType(item) === type
+        ).length;
+
+    document.getElementById(
+        'media-count-images'
+    ).textContent = count('image');
+
+    document.getElementById(
+        'media-count-audio'
+    ).textContent = count('audio');
+
+    document.getElementById(
+        'media-count-pdf'
+    ).textContent = count('pdf');
+
+    const totalSize = mediaLibraryItems.reduce(
+        (sum, item) =>
+            sum + (Number(item.file_size) || 0),
+        0
+    );
+
+    document.getElementById(
+        'media-total-size'
+    ).textContent = formatLibrarySize(totalSize);
+
+}
+
+// TIM KIEM VA LOC TAI NGUYEN
+
+function renderMediaLibrary() {
+
+    if (!isAdminMode) return;
+
+    const grid = document.getElementById(
+        'media-library-grid'
+    );
+
+    const keyword = normalizeNewsText(
+        document.getElementById(
+            'media-library-search'
+        ).value
+    );
+
+    const filter = document.getElementById(
+        'media-library-filter'
+    ).value;
+
+    const items = mediaLibraryItems.filter(item => {
+
+        const type = getLibraryMediaType(item);
+
+        const text = normalizeNewsText([
+            item.title,
+            item.description,
+            item.original_filename,
+            item.category
+        ].join(' '));
+
+        return (
+            filter === 'all' || filter === type
+        ) && text.includes(keyword);
+
+    });
+
+    grid.replaceChildren();
+
+    if (!items.length) {
+
+        grid.textContent =
+            'Không tìm thấy tài nguyên phù hợp.';
+
+        return;
+
+    }
+
+    items.forEach(item => {
+
+        grid.append(
+            createMediaLibraryCard(item)
+        );
+
+    });
+}
+
+// =====================================
+// HIEN THI THE TAI NGUYEN THU VIEN
+// =====================================
+
+function createMediaLibraryCard(item) {
+
+    const type = getLibraryMediaType(item);
+
+    const url = getLibrarySafeUrl(item.file_url);
+
+    const card = document.createElement('article');
+
+    card.className = 'media-library-card';
+
+    const preview = document.createElement('div');
+
+    preview.className = 'media-library-preview';
+
+    if (type === 'image' && url) {
+
+        const image = document.createElement('img');
+
+        image.src = url;
+
+        image.alt =
+            item.alt_text || item.title || '';
+
+        image.loading = 'lazy';
+
+        preview.append(image);
+
+    } else {
+
+        const icon = document.createElement('i');
+
+        icon.className =
+            type === 'audio'
+                ? 'fa-solid fa-headphones'
+                : type === 'pdf'
+                    ? 'fa-solid fa-file-pdf'
+                    : 'fa-solid fa-file';
+
+        preview.append(icon);
+
+    }
+
+    const info = document.createElement('div');
+
+    info.className = 'media-library-info';
+
+    const title = document.createElement('h4');
+
+    title.className = 'media-library-title';
+
+    title.textContent =
+        item.title || 'Tài nguyên';
+
+    const meta = document.createElement('p');
+
+    meta.className = 'media-library-meta';
+
+    const labels = {
+        image: 'Hình ảnh',
+        audio: 'MP3',
+        pdf: 'PDF',
+        other: 'Tài nguyên khác'
+    };
+
+    meta.textContent = [
+        labels[type],
+        formatLibrarySize(item.file_size)
+    ].join(' · ');
+
+    const category = document.createElement('p');
+
+    category.className =
+        'text-xs text-gray-500 mb-2';
+
+    category.textContent = item.category || '';
+
+    const actions = document.createElement('div');
+
+    actions.className = 'media-library-actions';
+
+    function addButton(label, handler) {
+
+        const button = document.createElement(
+            'button'
+        );
+
+        button.type = 'button';
+
+        button.textContent = label;
+
+        button.onclick = handler;
+
+        actions.append(button);
+
+    }
+
+    if (url) {
+
+        addButton('Xem', () => {
+
+            window.open(
+                url,
+                '_blank',
+                'noopener,noreferrer'
+            );
+
+        });
+
+        addButton('Sao chép', async () => {
+
+            try {
+
+                await navigator.clipboard.writeText(
+                    url
+                );
+
+                alert('Đã sao chép đường dẫn.');
+
+            } catch {
+
+                prompt('Sao chép đường dẫn:', url);
+
+            }
+
+        });
+    }
+
+    addButton('Chỉnh sửa', () => {
+
+        editLibraryMedia(item);
+
+    });
+
+    info.append(
+        title,
+        meta,
+        category,
+        actions
+    );
+
+    card.append(preview, info);
+
+    return card;
+
+}
+
+// CHINH SUA THONG TIN TAI NGUYEN
+
+async function editLibraryMedia(item) {
+
+    if (!isAdminMode) return;
+
+    const title = prompt(
+        'Tên tài nguyên:',
+        item.title || ''
+    );
+
+    if (title === null) return;
+
+    if (!title.trim()) {
+
+        alert('Tên tài nguyên không được để trống.');
+
+        return;
+
+    }
+
+    const description = prompt(
+        'Mô tả tài nguyên:',
+        item.description || ''
+    );
+
+    if (description === null) return;
+
+    const category = prompt(
+        'Chuyên mục tài nguyên:',
+        item.category || ''
+    );
+
+    if (category === null) return;
+
+    try {
+
+        await requireCmsAdmin();
+
+        if (!isAdminMode) return;
+
+        const { error } =
+            await supabaseClient
+                .from('media')
+                .update({
+
+                    title: title.trim().slice(0, 250),
+
+                    description:
+                        description.trim(),
+
+                    category:
+                        category.trim(),
+
+                    updated_at:
+                        new Date().toISOString()
+
+                })
+                .eq('id', item.id)
+                .select('id')
+                .single();
+
+        if (error) throw error;
+
+        await loadMediaLibrary();
+
+        alert('Đã cập nhật tài nguyên.');
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert(
+            'Không thể cập nhật: ' +
+            error.message
+        );
+
+    }
+}
+
 function initArticleEditor() {
 
     if (articleQuill) return articleQuill;
@@ -6992,10 +7754,26 @@ async function toggleAppMode() {
         switchLabel.textContent = 'Giao Diện Khách (Mục 1–11)';
         renderAdminData();
         loadCmsArticles();
+        loadMediaLibrary();
         showToast('Đã chuyển sang Bảng Điều Khiển Ban Quản Trị (Mục 12–19)', 'info');
       } else {
         cmsArticleLoadVersion++;
 cmsArticles = [];
+
+mediaLibraryLoadVersion++;
+
+mediaLibraryItems = [];
+
+document.getElementById(
+    'media-library-grid'
+)?.replaceChildren();
+
+updateMediaLibraryStats();
+
+document.getElementById(
+    'media-library-status'
+).textContent = '';
+
 document.getElementById('cms-article-list')
     .replaceChildren();
 document.getElementById('article-editor-form')
